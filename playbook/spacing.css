@@ -1,0 +1,5 @@
+.sp-stack{display:grid;gap:var(--s4);min-width:0}
+.sp-cluster{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.sp-chip{background:var(--fill);border-radius:99rem;padding:var(--s1) var(--s3)}
+.sp-grid{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}
+.sp-tile{background:var(--fill);border-radius:var(--radius);padding:var(--s4)}

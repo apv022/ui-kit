@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'">
+<title>Forms · UI playbook</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="doc.css">
+<link rel="stylesheet" href="forms.css">
+<script type="module" src="forms.js"></script>
+<body>
+<main class="doc">
+<nav aria-label="Playbook"><a href="index.html">Playbook index</a></nav>
+<header><h1>Forms</h1><p>Labels above fields, one visible input boundary, errors in text beside the field, one primary action.</p></header>
+<section class="example" aria-label="Example">
+<h2>Working example</h2>
+<form class="fm-form" id="form" novalidate>
+  <label class="fm-field">Name<input name="name" autocomplete="name" required aria-describedby="name-err"></label>
+  <p class="fm-error" id="name-err" role="alert" hidden>Enter a name.</p>
+  <label class="fm-field">Notes<textarea name="notes" rows="3"></textarea></label>
+  <div class="fm-actions"><button type="button" class="fm-btn">Cancel</button><button type="submit" class="fm-btn fm-primary">Save</button></div>
+  <p id="saved" class="fm-ok" role="status"></p>
+</form>
+</section>
+<section><h2>Use when</h2><ul><li>Any input of text, choices or settings.</li></ul></section>
+<section><h2>Avoid when</h2><ul><li>Placeholder as the only label. Floating labels. Red borders as the only error signal.</li></ul></section>
+<section><h2>Copy on its own</h2><ul><li><code>forms.css</code> rules <code>.fm-field</code>, <code>.fm-error</code>, <code>.fm-btn</code> and <code>.fm-primary</code>; needs <code>--boundary</code>, <code>--surface</code>, <code>--danger</code>, <code>--accent</code>, <code>--on-accent</code>, <code>--fill</code>.</li><li><code>forms.js</code> (about 15 lines) sets <code>aria-invalid</code> and shows the message. No dependencies.</li></ul></section>
+<section><h2>Mobile, keyboard and accessibility checks</h2><ul><li>Input boundary at least 3:1 against the surface (<code>--boundary</code>), separate from the lighter divider token.</li><li>Controls at least 48px tall; font-size 16px so iOS does not zoom.</li><li>Errors are text, announced (<code>role=alert</code>), linked by <code>aria-describedby</code>, and focus moves to the first invalid field.</li><li>Enter submits; Escape does not discard silently.</li></ul></section>
+</main>
+</body>
+</html>

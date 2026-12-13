@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'">
+<title>Harbor log · example app</title>
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+<body>
+<main class="hl">
+  <header class="hl-head">
+    <div><h1>Harbor log</h1><p>Tuesday crossing, Horseshoe Bay</p></div>
+    <div class="hl-anchor">
+      <!-- The one optional kit pattern: kit/sol-ui.js mountUI() for menu behaviour (see app.js). Everything else here is app-specific. -->
+      <button type="button" class="hl-icon" data-menu="more" aria-label="More actions">&hellip;</button>
+      <div role="menu" id="more" class="hl-menu" aria-label="More actions" hidden>
+        <button role="menuitem" tabindex="-1" id="clear">Clear log</button>
+        <button role="menuitem" tabindex="-1" id="export">Copy as text</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hl-tide" aria-labelledby="tide-title">
+    <h2 id="tide-title">Tide height, metres</h2>
+    <ol class="hl-bars" aria-label="Hourly tide height">
+      <li class="h2"><span>6</span><b>1.2</b></li><li class="h3"><span>8</span><b>2.1</b></li><li class="h5"><span>10</span><b>3.4</b></li><li class="h4"><span>12</span><b>2.9</b></li><li class="h2"><span>14</span><b>1.6</b></li><li class="h1"><span>16</span><b>0.8</b></li>
+    </ol>
+  </section>
+
+  <fieldset class="hl-seg">
+    <legend class="hl-sr">Vessel</legend>
+    <label><input type="radio" name="vessel" value="all" checked><span>All</span></label>
+    <label><input type="radio" name="vessel" value="ferry"><span>Ferry</span></label>
+    <label><input type="radio" name="vessel" value="kayak"><span>Kayak</span></label>
+  </fieldset>
+
+  <ul class="hl-log" id="log" aria-label="Log entries"></ul>
+  <p class="hl-empty" id="empty" role="status" hidden>No entries for this vessel.</p>
+
+  <form class="hl-add" id="add">
+    <label class="hl-sr" for="note">Note</label>
+    <input id="note" name="note" autocomplete="off" required maxlength="80" placeholder="Add a note">
+    <button type="submit">Add</button>
+  </form>
+</main>
+</body>
+</html>

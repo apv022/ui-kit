@@ -1,0 +1,27 @@
+/* Optional starter tokens for the playbook examples. Copy, rename or replace with your own palette.
+   Roles: --line separates (passive), --boundary outlines inputs (3:1), --focus rings focus.
+   --accent is for primary actions, selection and focus only. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f7f8fa, #111318);
+  --surface: light-dark(#fff, #181b21);
+  --ink: light-dark(#181c25, #f1f3f7);
+  --muted: light-dark(#566070, #afb8c8);
+  --line: light-dark(#e1e4eb, #303642);
+  --boundary: light-dark(#737e91, #8590a5);
+  --fill: light-dark(#eef0f4, #242831);
+  --fill-hover: light-dark(#e1e4eb, #303642);
+  --accent: light-dark(#3656b8, #a8bcff);
+  --on-accent: light-dark(#fff, #111b39);
+  --soft: light-dark(#eaf0ff, #253253);
+  --danger: light-dark(#b12b36, #ffb1b9);
+  --focus: var(--accent);
+  --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem;
+  --target: 48px;
+  --radius: 8px;
+  font: 1rem/1.5 system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }

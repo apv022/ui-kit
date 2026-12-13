@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'">
+<title>Accent customization · UI playbook</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="doc.css">
+<link rel="stylesheet" href="accent-base.css">
+<link rel="stylesheet" href="../kit/sol-accents.css">
+<link rel="stylesheet" href="accent.css">
+<script type="module" src="accent.js"></script>
+<body>
+<main class="doc">
+<nav aria-label="Playbook"><a href="index.html">Playbook index</a></nav>
+<header><h1>Accent customization</h1><p>One accent for primary actions, selection and focus. Containers stay neutral. Pick a preset, reset, or define your own with three variables.</p></header>
+<section class="example" aria-label="Example">
+<h2>Working example</h2>
+<div class="ac-controls">
+  <fieldset class="ui-swatches" id="accents"><legend>Accent colour</legend>
+    <label class="ui-swatch" data-ui-accent="indigo"><input type="radio" name="accent" value="indigo" checked>Indigo</label>
+    <label class="ui-swatch" data-ui-accent="teal"><input type="radio" name="accent" value="teal">Teal</label>
+    <label class="ui-swatch" data-ui-accent="plum"><input type="radio" name="accent" value="plum">Plum</label>
+    <label class="ui-swatch" data-ui-accent="rust"><input type="radio" name="accent" value="rust">Rust</label>
+    <label class="ui-swatch" data-ui-accent="forest"><input type="radio" name="accent" value="forest">Forest</label>
+    <label class="ui-swatch" data-ui-accent="graphite"><input type="radio" name="accent" value="graphite">Graphite</label>
+  </fieldset>
+  <div class="ac-row"><button type="button" class="ac-btn" id="reset">Reset</button>
+  <button type="button" class="ac-btn" id="theme" aria-label="Theme: system">Theme: system</button></div>
+</div>
+<div class="ac-preview">
+  <button type="button" class="ac-btn ac-primary">Primary action</button>
+  <ul class="ac-list"><li>Unselected row</li><li data-selected>Selected row</li></ul>
+  <a href="#preview" class="ac-link">Keyboard focus uses the accent ring</a>
+</div>
+<p id="status" role="status"></p>
+</section>
+<section><h2>Use when</h2><ul><li>A product wants brand colour, or users should choose a colour.</li><li>Presets in CSS, a data attribute on the root, and only the preset name stored.</li></ul></section>
+<section><h2>Avoid when</h2><ul><li>Tinting surfaces, cards, borders or backgrounds with the accent.</li><li>Free colour pickers: they cannot guarantee contrast. Offer vetted presets.</li></ul></section>
+<section><h2>Copy on its own</h2><ul><li><code>../kit/sol-accents.css</code> alone: it defines six presets (indigo, teal, plum, rust, forest, graphite) and the swatch picker. It sets only <code>--ui-accent</code>, <code>--ui-on-accent</code> and <code>--ui-soft</code>.</li><li><code>accent.js</code> (about 30 lines): sets <code>data-ui-accent</code> on the root, stores the name in localStorage, Reset removes both. No inline styles.</li><li>Rename the variables to your own; only the three values per theme matter.</li></ul></section>
+<section><h2>Mobile, keyboard and accessibility checks</h2><ul><li>Contrast per theme: accent as text on surface, bg, soft and fill at least 4.5:1; on-accent on accent at least 4.5:1; accent against surface at least 3:1 (focus ring and checkbox). The unit tests check every preset in light and dark.</li><li>Define a custom preset by supplying a light and a dark triple: <code>[data-ui-accent="mine"]{--ui-accent:#...;--ui-on-accent:#...;--ui-soft:#...}</code> and the dark twin under <code>:root[data-ui-theme="dark"]</code> and the <code>prefers-color-scheme:dark</code> block.</li><li>The dark accent is lighter than the light accent; on-accent flips to a dark colour there.</li><li>Keyboard: the swatches are a radio group (arrow keys); focus ring shows on the swatch. Selection is a check mark, not only colour.</li><li>Sol hosts: <code>kit/sol-adapter.css</code> maps these three roles from the host tint. Do not load presets there.</li></ul></section>
+</main>
+</body>
+</html>

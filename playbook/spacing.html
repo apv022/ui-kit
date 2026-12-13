@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'">
+<title>Spacing and layout · UI playbook</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="doc.css">
+<link rel="stylesheet" href="spacing.css">
+
+<body>
+<main class="doc">
+<nav aria-label="Playbook"><a href="index.html">Playbook index</a></nav>
+<header><h1>Spacing and layout</h1><p>One spacing scale, one gap per level, and layout that reflows without media-query ladders.</p></header>
+<section class="example" aria-label="Example">
+<h2>Working example</h2>
+<div class="sp-stack">
+  <div class="sp-cluster"><span class="sp-chip">Stack</span><span class="sp-chip">Cluster</span><span class="sp-chip">wraps</span><span class="sp-chip">without</span><span class="sp-chip">overflow</span></div>
+  <div class="sp-grid"><div class="sp-tile">One</div><div class="sp-tile">Two</div><div class="sp-tile">Three</div><div class="sp-tile">Four</div></div>
+  <p>Gaps come from the scale (4, 8, 12, 16, 24, 32). Padding sits inside surfaces; gaps sit between them.</p>
+</div>
+</section>
+<section><h2>Use when</h2><ul><li>Any screen: pick the scale first, then stack, cluster and grid with gaps instead of margins.</li><li>The grid must reflow from one column at 320px to several on desktop.</li></ul></section>
+<section><h2>Avoid when</h2><ul><li>You need pixel-exact art direction; write that layout locally.</li><li>Nesting boxes inside boxes to create hierarchy. Use space and weight instead.</li></ul></section>
+<section><h2>Copy on its own</h2><ul><li><code>spacing.css</code> rules <code>.sp-stack</code>, <code>.sp-cluster</code>, <code>.sp-grid</code> (about 8 lines). They need only <code>--s1..--s6</code> from tokens.css.</li></ul></section>
+<section><h2>Mobile, keyboard and accessibility checks</h2><ul><li>320px: no horizontal scroll, grid collapses to one column (auto-fit with min(100%, 9rem)).</li><li>Gutters of at least 1rem; add <code>env(safe-area-inset-*)</code> on edge-to-edge shells.</li><li>200% zoom: nothing clips; use rem and min-height, not fixed heights.</li><li>Keyboard: layout order equals reading and tab order.</li></ul></section>
+</main>
+</body>
+</html>

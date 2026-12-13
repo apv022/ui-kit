@@ -1,0 +1,31 @@
+/* Optional accent presets. Set data-ui-accent="<name>" on the root (or on a swatch element).
+   Absent or "indigo" is the kit default. Each preset keeps WCAG AA for accent text on
+   surface/bg/soft and on-accent text on accent, in light and dark. Load after sol-ui.css.
+   Not for Sol-hosted apps: there the adapter maps --ui-accent from the host tint. */
+[data-ui-accent="indigo"] {--ui-accent:#3656b8;--ui-on-accent:#ffffff;--ui-soft:#eaf0ff}
+:root[data-ui-theme="dark"] [data-ui-accent="indigo"],:root[data-ui-theme="dark"][data-ui-accent="indigo"] {--ui-accent:#a8bcff;--ui-on-accent:#111b39;--ui-soft:#253253}
+[data-ui-accent="teal"] {--ui-accent:#0b6b73;--ui-on-accent:#ffffff;--ui-soft:#e0f3f4}
+:root[data-ui-theme="dark"] [data-ui-accent="teal"],:root[data-ui-theme="dark"][data-ui-accent="teal"] {--ui-accent:#6fd3da;--ui-on-accent:#062a2d;--ui-soft:#173a3d}
+[data-ui-accent="plum"] {--ui-accent:#8a3a91;--ui-on-accent:#ffffff;--ui-soft:#f5e8f6}
+:root[data-ui-theme="dark"] [data-ui-accent="plum"],:root[data-ui-theme="dark"][data-ui-accent="plum"] {--ui-accent:#e3a6e8;--ui-on-accent:#3a1240;--ui-soft:#40254a}
+[data-ui-accent="rust"] {--ui-accent:#a3411a;--ui-on-accent:#ffffff;--ui-soft:#fbebe3}
+:root[data-ui-theme="dark"] [data-ui-accent="rust"],:root[data-ui-theme="dark"][data-ui-accent="rust"] {--ui-accent:#ffb08c;--ui-on-accent:#411a08;--ui-soft:#472b1f}
+[data-ui-accent="forest"] {--ui-accent:#2c6b2f;--ui-on-accent:#ffffff;--ui-soft:#e5f3e4}
+:root[data-ui-theme="dark"] [data-ui-accent="forest"],:root[data-ui-theme="dark"][data-ui-accent="forest"] {--ui-accent:#98d99a;--ui-on-accent:#10300f;--ui-soft:#223d23}
+[data-ui-accent="graphite"] {--ui-accent:#3f4a5c;--ui-on-accent:#ffffff;--ui-soft:#e8ebf0}
+:root[data-ui-theme="dark"] [data-ui-accent="graphite"],:root[data-ui-theme="dark"][data-ui-accent="graphite"] {--ui-accent:#c3cbd9;--ui-on-accent:#1a1f29;--ui-soft:#2d3442}
+@media(prefers-color-scheme:dark){
+  :root:not([data-ui-theme="light"]) [data-ui-accent="indigo"],:root:not([data-ui-theme="light"])[data-ui-accent="indigo"] {--ui-accent:#a8bcff;--ui-on-accent:#111b39;--ui-soft:#253253}
+  :root:not([data-ui-theme="light"]) [data-ui-accent="teal"],:root:not([data-ui-theme="light"])[data-ui-accent="teal"] {--ui-accent:#6fd3da;--ui-on-accent:#062a2d;--ui-soft:#173a3d}
+  :root:not([data-ui-theme="light"]) [data-ui-accent="plum"],:root:not([data-ui-theme="light"])[data-ui-accent="plum"] {--ui-accent:#e3a6e8;--ui-on-accent:#3a1240;--ui-soft:#40254a}
+  :root:not([data-ui-theme="light"]) [data-ui-accent="rust"],:root:not([data-ui-theme="light"])[data-ui-accent="rust"] {--ui-accent:#ffb08c;--ui-on-accent:#411a08;--ui-soft:#472b1f}
+  :root:not([data-ui-theme="light"]) [data-ui-accent="forest"],:root:not([data-ui-theme="light"])[data-ui-accent="forest"] {--ui-accent:#98d99a;--ui-on-accent:#10300f;--ui-soft:#223d23}
+  :root:not([data-ui-theme="light"]) [data-ui-accent="graphite"],:root:not([data-ui-theme="light"])[data-ui-accent="graphite"] {--ui-accent:#c3cbd9;--ui-on-accent:#1a1f29;--ui-soft:#2d3442}
+}
+/* Swatch picker: a radio per preset, colored by the preset on its own element. */
+.ui-swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.5rem,1fr));gap:var(--ui-space-2);border:0;margin:0;padding:0}
+.ui-swatch{position:relative;display:flex;align-items:center;gap:var(--ui-space-2);min-height:var(--ui-target);cursor:pointer}
+.ui-swatch input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.ui-swatch::before{content:"";flex:none;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--ui-accent)}
+.ui-swatch:has(:checked)::before{content:"\2713";display:grid;place-items:center;color:var(--ui-on-accent);font-weight:700}
+.ui-swatch:has(:focus-visible){outline:3px solid var(--ui-focus);outline-offset:2px;border-radius:var(--ui-radius)}

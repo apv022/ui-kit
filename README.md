@@ -10,14 +10,22 @@ The kit ships its own neutral palette with one blue-indigo accent, shared `--ui-
 
 ## Pick what you need
 
+Start with the [playbook catalog](playbook/index.html): one openable page per pattern (spacing, type, forms, lists, menus, dialogs, selection and bulk bar, states, accent) with use/avoid notes, what to copy and the checks, plus a [review checklist](playbook/checklist.html) and a [non-Sol example app](playbook/app/index.html) that uses its own CSS and one optional kit helper.
+
 | Want | Start with |
 | --- | --- |
 | Instructions for an agent | [AGENTS.md](AGENTS.md) |
+| Tiny copyable examples and checks | [Playbook](playbook/index.html) |
 | Spacing, color roles, forms or layout examples | [Kit CSS](kit/sol-ui.css) and the [demo source](demo/index.html) |
 | Menu, dialog, state, selection or adaptive panel behavior | [Optional vanilla JS helpers](kit/sol-ui.js) |
 | Compatibility with an existing Sol app | [Optional Sol adapter](kit/sol-adapter.css) |
 
 For an app-specific component, build it locally and apply the same checks for hierarchy, spacing, contrast, touch and focus. Using the entire kit is not an acceptance criterion.
+
+## Accent customization
+Three roles carry the accent: `--ui-accent` (primary actions, selection, focus ring, accent text), `--ui-on-accent` (text on an accent fill) and `--ui-soft` (selected-row and pressed fill). Each has a light and a dark value. Containers, borders and dividers stay neutral (`--ui-surface`, `--ui-fill`, `--ui-line`); `--ui-boundary` outlines inputs (3:1) and `--ui-focus` (default the accent) rings focus.
+
+Override in CSS, or load `kit/sol-accents.css` for six vetted presets (`indigo` default, `teal`, `plum`, `rust`, `forest`, `graphite`) and a swatch picker (`.ui-swatches`/`.ui-swatch`). Set `data-ui-accent="teal"` on the root; presets switch with light/dark automatically. The demo's More actions menu has the picker and a Reset button; only the preset name is stored in localStorage. Custom colour: `:root{--ui-accent:#...;--ui-on-accent:#fff;--ui-soft:#...}` plus a dark twin under `:root[data-ui-theme="dark"]` and the `prefers-color-scheme:dark` block. Keep accent text at 4.5:1 on surface, bg, soft and fill, on-accent at 4.5:1 on accent, and accent at 3:1 as a ring. Unit tests check every preset in both themes. In a Sol host, `kit/sol-adapter.css` maps the roles from the host tint (and `--ui-focus`); do not load the presets there.
 
 ## Behaviour helpers (kit/sol-ui.js)
 - `mountUI(root)` wires menus and dialogs and returns an unmount function. `unmount.dismiss()` closes an open menu or dialog and returns true, so a native host can route Back to it first and fall through on false.

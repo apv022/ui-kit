@@ -1,0 +1,8 @@
+.ls-list{list-style:none;margin:0;padding:0}
+.ls-list li{border-bottom:1px solid var(--line)}
+.ls-list li:last-child{border-bottom:0}
+.ls-row{display:grid;gap:var(--s1);min-height:var(--target);padding:var(--s3) var(--s2);color:var(--ink);text-decoration:none}
+.ls-row:hover{background:var(--fill)}
+.ls-row:focus-visible{outline-offset:-3px}
+.ls-title{font-weight:600}
+.ls-sub{color:var(--muted);font-size:.875rem}

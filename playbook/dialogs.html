@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'">
+<title>Dialogs and sheets · UI playbook</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="doc.css">
+<link rel="stylesheet" href="dialogs.css">
+<script type="module" src="dialogs.js"></script>
+<body>
+<main class="doc">
+<nav aria-label="Playbook"><a href="index.html">Playbook index</a></nav>
+<header><h1>Dialogs and sheets</h1><p>Use the native dialog element. Centered on desktop, a bottom sheet on phones. The browser handles focus, Escape and the inert background.</p></header>
+<section class="example" aria-label="Example">
+<h2>Working example</h2>
+<button type="button" class="dg-btn dg-primary" id="open">New item</button>
+<p id="result" role="status"></p>
+<dialog class="dg-dialog" id="dialog" aria-labelledby="dg-title">
+  <form method="dialog" class="dg-form">
+    <h2 id="dg-title">New item</h2>
+    <label class="dg-field">Name<input name="name" autocomplete="off" required autofocus></label>
+    <div class="dg-actions"><button class="dg-btn" value="cancel" formnovalidate>Cancel</button><button class="dg-btn dg-primary" value="save">Create</button></div>
+  </form>
+</dialog>
+</section>
+<section><h2>Use when</h2><ul><li>A short task that needs a decision or a few fields and blocks the rest of the screen.</li><li>Detail view on phones (the sheet form).</li></ul></section>
+<section><h2>Avoid when</h2><ul><li>Long forms or content people compare against the page: use a page or side pane.</li><li>Confirming harmless actions; offer undo instead.</li></ul></section>
+<section><h2>Copy on its own</h2><ul><li><code>dialogs.js</code> (about 10 lines) and <code>.dg-*</code> rules. The native <code>dialog</code> element needs no script to dismiss.</li><li>Needs <code>--surface</code>, <code>--boundary</code>, <code>--accent</code>, <code>--on-accent</code>, <code>--fill</code>.</li></ul></section>
+<section><h2>Mobile, keyboard and accessibility checks</h2><ul><li>Opened with <code>showModal()</code>: focus moves inside, Escape closes, focus returns to the trigger by default.</li><li>Labelled by its heading; first field has <code>autofocus</code>.</li><li>Below 36rem it is a bottom sheet respecting safe-area inset and <code>100dvh</code>, so the keyboard does not hide actions.</li><li>Primary and cancel at 48px; destructive confirmations name the action ("Delete 3 files").</li></ul></section>
+</main>
+</body>
+</html>

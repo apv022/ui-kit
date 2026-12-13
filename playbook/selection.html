@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'">
+<title>Selection and the contextual bulk bar · UI playbook</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="doc.css">
+<link rel="stylesheet" href="selection.css">
+<script type="module" src="selection.js"></script>
+<body>
+<main class="doc">
+<nav aria-label="Playbook"><a href="index.html">Playbook index</a></nav>
+<header><h1>Selection and the contextual bulk bar</h1><p>Rows with checkboxes. Selecting reveals one bar with the count and actions; clearing returns the normal toolbar.</p></header>
+<section class="example" aria-label="Example">
+<h2>Working example</h2>
+<div class="sl-wrap">
+  <div class="sl-toolbar" id="toolbar"><strong>Tasks</strong><button type="button" class="sl-btn" id="select">Select</button></div>
+  <div class="sl-bulk" id="bulk" role="group" aria-label="Selection actions" hidden>
+    <button type="button" class="sl-btn sl-quiet" id="cancel" aria-label="Cancel selection">&times;</button>
+    <strong id="count" role="status"></strong>
+    <button type="button" class="sl-btn" data-needs id="reopen">Reopen</button>
+    <button type="button" class="sl-btn sl-primary" data-needs id="complete">Complete</button>
+  </div>
+  <ul class="sl-list" id="list"></ul>
+</div>
+</section>
+<section><h2>Use when</h2><ul><li>Lists where people act on many items at once.</li><li>Show the bar only while selecting.</li></ul></section>
+<section><h2>Avoid when</h2><ul><li>Lists with one action per item: put it on the row.</li><li>Permanent toolbars of disabled buttons.</li></ul></section>
+<section><h2>Copy on its own</h2><ul><li><code>selection.js</code> (about 35 lines) and the <code>.sl-bulk</code> rules. Only needs <code>--soft</code>, <code>--accent</code>, <code>--on-accent</code>.</li></ul></section>
+<section><h2>Mobile, keyboard and accessibility checks</h2><ul><li>One row at 320px: icon cancel, live count, at most two actions, primary last; targets 48px.</li><li>Count is a <code>role=status</code> live region; actions disable at zero.</li><li>Checkboxes have names ("Select Book ferry"); the row is also a target; Escape cancels selection and returns focus to Select.</li><li>Selected rows use a soft fill plus the checked box, never color alone.</li></ul></section>
+</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+/* Page chrome for the catalog only. Not part of any example. */
+.doc { max-width: 46rem; margin: 0 auto; padding: var(--s4) max(var(--s4), env(safe-area-inset-right)) var(--s6) max(var(--s4), env(safe-area-inset-left)); display: grid; gap: var(--s5); }
+.doc h1 { font-size: 1.75rem; line-height: 1.2; margin: 0; letter-spacing: -.02em; }
+.doc h2 { font-size: 1.125rem; margin: 0 0 var(--s2); }
+.doc p, .doc ul { margin: 0; color: var(--muted); }
+.doc ul { padding-inline-start: 1.25rem; display: grid; gap: var(--s2); }
+.doc a { color: var(--ink); text-underline-offset: .2em; }
+.doc nav a { display: inline-flex; align-items: center; min-height: var(--target); }
+.doc code { font: .875em ui-monospace, monospace; background: var(--fill); padding: .1em .3em; border-radius: 4px; color: var(--ink); }
+.example { background: var(--surface); border-radius: 12px; padding: var(--s4); display: grid; gap: var(--s3); min-width: 0; }
+.example > h2 { color: var(--muted); font-size: .875rem; font-weight: 600; }
+.catalog { list-style: none; padding: 0; gap: 0; }
+.catalog li { border-bottom: 1px solid var(--line); }
+.catalog li:last-child { border-bottom: 0; }
+.catalog a { display: grid; gap: var(--s1); padding: var(--s3) 0; min-height: var(--target); text-decoration: none; }
+.catalog strong { color: var(--ink); }
+.catalog span { color: var(--muted); }

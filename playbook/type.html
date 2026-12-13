@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'">
+<title>Type · UI playbook</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="doc.css">
+<link rel="stylesheet" href="type.css">
+
+<body>
+<main class="doc">
+<nav aria-label="Playbook"><a href="index.html">Playbook index</a></nav>
+<header><h1>Type</h1><p>A small scale, a readable measure, and weight and size for hierarchy rather than caps, tracking or color.</p></header>
+<section class="example" aria-label="Example">
+<h2>Working example</h2>
+<article class="ty-article">
+  <h3 class="ty-title">Morning ferry to the island</h3>
+  <p class="ty-meta">Saturday · 7:40 · Terminal 2</p>
+  <p class="ty-body">Body text uses a 1rem size, 1.5 line height and a measure near 68 characters, so long paragraphs stay comfortable to read on a wide screen and wrap cleanly on a phone.</p>
+  <p class="ty-small">Secondary text is smaller, not paler than 4.5:1.</p>
+</article>
+</section>
+<section><h2>Use when</h2><ul><li>Any text-heavy screen: notes, documents, settings, chat.</li></ul></section>
+<section><h2>Avoid when</h2><ul><li>Using all caps, wide letter spacing or small bold labels above headings as decoration.</li><li>More than three sizes on one screen.</li></ul></section>
+<section><h2>Copy on its own</h2><ul><li><code>type.css</code> classes <code>.ty-*</code>. Needs <code>--ink</code>, <code>--muted</code> and the font stack on the root.</li></ul></section>
+<section><h2>Mobile, keyboard and accessibility checks</h2><ul><li>Body at least 16px so mobile browsers do not zoom on focus; muted text at 4.5:1 or more.</li><li>Max line length about 68ch; headings use <code>text-wrap:balance</code>.</li><li>200% zoom and long words: <code>overflow-wrap:anywhere</code> on containers.</li><li>Real heading levels (h1 to h3) in order, not styled divs.</li></ul></section>
+</main>
+</body>
+</html>

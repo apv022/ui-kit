@@ -1,0 +1,38 @@
+/* App-specific palette and components. Nothing here comes from the kit. */
+:root{color-scheme:light dark;--sand:light-dark(#f4efe6,#16181a);--paper:light-dark(#fffdf8,#1e2123);--ink:light-dark(#22262a,#ece8df);--muted:light-dark(#5d625f,#b4b2a8);--rule:light-dark(#e2dccf,#33373a);--edge:light-dark(#7a766b,#8d8a80);--sea:light-dark(#1f5f6b,#7cc7d3);--on-sea:light-dark(#fff,#0d2b31);--sea-soft:light-dark(#dcecee,#1d3a40);--hover:light-dark(#ebe5d8,#2a2e30);font:1rem/1.5 Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--ink);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+.hl{max-width:36rem;margin:auto;padding:max(1rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) max(1.5rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left));display:grid;gap:1.25rem}
+.hl-head{display:flex;justify-content:space-between;align-items:start;gap:.5rem}
+.hl h1{margin:0;font-size:1.75rem;line-height:1.15}
+.hl-head p{margin:.25rem 0 0;color:var(--muted)}
+.hl h2{margin:0 0 .5rem;font:600 .9375rem system-ui,sans-serif;color:var(--muted)}
+button,input{font:inherit}
+.hl-icon,.hl-menu button,.hl-add button{min-height:48px;min-width:48px;border:0;border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
+.hl-icon:hover,.hl-menu button:hover{background:var(--hover)}
+.hl-anchor{position:relative}
+.hl-menu{position:absolute;inset-inline-end:0;z-index:2;width:12rem;max-width:calc(100vw - 2rem);background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:.25rem}
+.hl-menu button{display:block;width:100%;text-align:start;padding:0 .75rem}
+/* Custom component: tide bars. Heights are classes, not inline styles. */
+.hl-bars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:.5rem;align-items:end;height:8rem}
+.hl-bars li{display:grid;grid-template-rows:1fr auto;justify-items:center;height:100%;font:.8125rem system-ui,sans-serif;color:var(--muted)}
+.hl-bars b{order:-1;align-self:end;width:100%;background:var(--sea-soft);color:var(--ink);border-radius:4px 4px 0 0;text-align:center;font-weight:600;padding-top:.125rem}
+.hl-bars .h1 b{height:20%}.hl-bars .h2 b{height:38%}.hl-bars .h3 b{height:60%}.hl-bars .h4 b{height:82%}.hl-bars .h5 b{height:100%}
+.hl-bars span::after{content:"h"}
+/* Custom component: segmented radio filter. */
+.hl-seg{display:flex;border:0;margin:0;padding:3px;border-radius:8px;background:var(--rule);min-width:0}
+.hl-seg label{flex:1;position:relative}
+.hl-seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.hl-seg span{display:grid;place-items:center;min-height:44px;border-radius:6px;font:600 .9375rem system-ui,sans-serif}
+.hl-seg input:checked+span{background:var(--paper)}
+.hl-seg label:has(:focus-visible){outline:3px solid var(--sea);outline-offset:2px;border-radius:8px}
+.hl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hl-log{list-style:none;margin:0;padding:0}
+.hl-log li{padding:.75rem 0;border-bottom:1px solid var(--rule);display:grid;gap:.125rem}
+.hl-log small{color:var(--muted);font:.8125rem system-ui,sans-serif}
+.hl-empty{color:var(--muted);margin:0}
+.hl-add{display:flex;gap:.5rem}
+.hl-add input{flex:1;min-width:0;min-height:48px;padding:0 .75rem;border:1px solid var(--edge);border-radius:6px;background:var(--paper);color:var(--ink)}
+.hl-add button{background:var(--sea);color:var(--on-sea);font-weight:600;padding:0 1rem}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}

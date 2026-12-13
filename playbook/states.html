@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'">
+<title>Empty, loading and error states · UI playbook</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="doc.css">
+<link rel="stylesheet" href="states.css">
+<script type="module" src="states.js"></script>
+<body>
+<main class="doc">
+<nav aria-label="Playbook"><a href="index.html">Playbook index</a></nav>
+<header><h1>Empty, loading and error states</h1><p>One live region that says what happened and offers the next step. Local data never shows a spinner.</p></header>
+<section class="example" aria-label="Example">
+<h2>Working example</h2>
+<div class="st-controls">
+  <button type="button" class="st-btn" data-state="empty">Empty</button>
+  <button type="button" class="st-btn" data-state="loading">Loading</button>
+  <button type="button" class="st-btn" data-state="error">Error</button>
+  <button type="button" class="st-btn" data-state="">Content</button>
+</div>
+<div class="st-region" id="region" role="status"></div>
+<ul class="st-list" id="content"><li>Book the morning ferry</li><li>Pick up trail snacks</li></ul>
+</section>
+<section><h2>Use when</h2><ul><li>Anything that can be empty, slow, offline or failing.</li></ul></section>
+<section><h2>Avoid when</h2><ul><li>Spinners for data already on the device. Full-screen error pages for a partial failure.</li></ul></section>
+<section><h2>Copy on its own</h2><ul><li><code>states.js</code> (about 20 lines) and <code>.st-region</code> rules. Needs <code>--fill</code>, <code>--danger</code>, <code>--muted</code>.</li></ul></section>
+<section><h2>Mobile, keyboard and accessibility checks</h2><ul><li>The region is persistent, <code>role=status</code>; update its text instead of inserting a new node so it is announced.</li><li>Message says what happened and the next step ("Could not load. Retry"); the Retry button is a real button at 48px.</li><li>Not color alone: text carries the meaning; error uses text plus an icon-free label.</li><li>Loading uses skeleton text or a short message, and respects reduced motion.</li></ul></section>
+</main>
+</body>
+</html>

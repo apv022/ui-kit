@@ -7,6 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#181b21">
 <link rel="stylesheet" href="../kit/sol-ui.css">
+<link rel="stylesheet" href="../kit/sol-accents.css">
 <link rel="stylesheet" href="demo.css">
 <script type="module" src="demo.js"></script>
 <body class="ui">
@@ -28,6 +29,7 @@
     <div class="ui-anchor"><button class="ui-btn ui-quiet" data-menu="actions" aria-label="More actions"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.5 M12 12h.5 M19 12h.5"/></svg></button>
       <div role="menu" class="ui-menu" aria-label="More actions" hidden id="actions">
         <button role="menuitem" tabindex="-1" data-dialog="new">Create item</button>
+        <button role="menuitem" tabindex="-1" data-dialog="accent">Accent colour</button>
         <button role="menuitem" tabindex="-1" id="refresh">Refresh</button>
         <button role="menuitem" tabindex="-1" data-preview="empty">Preview empty</button>
         <button role="menuitem" tabindex="-1" data-preview="loading">Preview loading</button>
@@ -90,6 +92,19 @@
   <h2 id="new-title">New item</h2>
   <label class="ui-field">Name<input name="name" autocomplete="off" required maxlength="100" autofocus></label>
   <div class="ui-actions"><button type="submit" class="ui-btn ui-quiet" value="cancel" formnovalidate>Cancel</button><button type="submit" class="ui-btn ui-primary" value="save">Create</button></div>
+</form></dialog>
+<dialog class="ui-dialog" id="accent" aria-labelledby="accent-title"><form method="dialog" class="ui-stack">
+  <h2 id="accent-title">Accent colour</h2>
+  <p>Used for primary actions, selection and focus. Saved on this device.</p>
+  <fieldset class="ui-swatches" id="accents"><legend class="ui-sr">Accent colour</legend>
+    <label class="ui-swatch" data-ui-accent="indigo"><input type="radio" name="accent" value="indigo" checked>Indigo</label>
+    <label class="ui-swatch" data-ui-accent="teal"><input type="radio" name="accent" value="teal">Teal</label>
+    <label class="ui-swatch" data-ui-accent="plum"><input type="radio" name="accent" value="plum">Plum</label>
+    <label class="ui-swatch" data-ui-accent="rust"><input type="radio" name="accent" value="rust">Rust</label>
+    <label class="ui-swatch" data-ui-accent="forest"><input type="radio" name="accent" value="forest">Forest</label>
+    <label class="ui-swatch" data-ui-accent="graphite"><input type="radio" name="accent" value="graphite">Graphite</label>
+  </fieldset>
+  <div class="ui-actions"><button type="button" class="ui-btn ui-quiet" id="accent-reset">Reset</button><button type="submit" class="ui-btn ui-primary" value="done">Done</button></div>
 </form></dialog>
 </main>
 </body>

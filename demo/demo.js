@@ -277,6 +277,32 @@ byId('theme').addEventListener('click',()=>{
   document.documentElement.dataset.uiTheme=themes[theme];
   byId('theme').title=byId('theme').querySelector('span').textContent='Theme: '+themes[theme];
 });
+// Accent choice: only the preset name is stored; the colors live in kit/sol-accents.css.
+const ACCENT_KEY='sol-ui-demo-accent';
+const accentInputs=[...document.querySelectorAll('#accents input')];
+function applyAccent(name) {
+  const known=accentInputs.some(input=>input.value===name) && name!=='indigo';
+  if (known) document.documentElement.dataset.uiAccent=name;
+  else delete document.documentElement.dataset.uiAccent;
+  for (const input of accentInputs) input.checked=input.value===(known?name:'indigo');
+}
+function storeAccent(name) {
+  try {
+    if (name) localStorage.setItem(ACCENT_KEY,name);
+    else localStorage.removeItem(ACCENT_KEY);
+  } catch {}
+}
+try {applyAccent(localStorage.getItem(ACCENT_KEY));} catch {}
+byId('accents').addEventListener('change',event=>{
+  applyAccent(event.target.value);
+  storeAccent(event.target.value);
+  status('Accent: '+event.target.value);
+});
+byId('accent-reset').addEventListener('click',()=>{
+  applyAccent(null);
+  storeAccent(null);
+  status('Accent reset');
+});
 render();
 // The demo PWA is opt-in via a hosting query flag; embedded apps don't run this.
 if (new URL(location.href).searchParams.has('pwa') && isSecureContext && 'serviceWorker' in navigator) {

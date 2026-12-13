@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'">
+<title>Review checklist · UI playbook</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="doc.css">
+<link rel="stylesheet" href="checklist.css">
+
+<body>
+<main class="doc">
+<nav aria-label="Playbook"><a href="index.html">Playbook index</a></nav>
+<header><h1>Review checklist</h1><p>Run this before shipping a screen. Informed by Deslop (reference only; nothing is installed).</p></header>
+<section class="example" aria-label="Example">
+<h2>Working example</h2>
+<ol class="ck-list">
+<li><strong>Task first.</strong> One primary action per screen, visibly the most prominent.</li>
+<li><strong>Flat surfaces.</strong> No card inside a card, no decorative borders, no repeated shadows. Hairlines only where structure needs them.</li>
+<li><strong>No tells.</strong> No side accent bars, all-caps eyebrows, gradient text, glow, emoji as icons, or pill badges on everything.</li>
+<li><strong>Accent is scarce.</strong> Primary action, selection, focus. Not containers, headings or icons.</li>
+<li><strong>Three border roles.</strong> Divider (passive, low), input boundary (3:1), focus ring (one, visible). Never one token for all three.</li>
+<li><strong>Real content.</strong> Long names, empty and failed states, 40-character words, 200 rows.</li>
+<li><strong>Touch.</strong> 48px targets, 8px between them, nothing important only on hover.</li>
+<li><strong>Keyboard.</strong> Tab order follows reading order; Escape closes transient UI; focus returns to the trigger.</li>
+<li><strong>Layout.</strong> 320, 360, 768 and 1440 wide; light and dark; 200% zoom; short viewport with the keyboard open.</li>
+<li><strong>Contrast.</strong> Text 4.5:1, input boundaries and focus 3:1, in both themes and every accent.</li>
+<li><strong>Copy.</strong> Plain verbs, sentence case, no filler. Say what happened and what to do next.</li>
+<li><strong>Honest.</strong> Do not claim device behaviour verified from a desktop browser.</li>
+</ol>
+</section>
+<section><h2>Use when</h2><ul><li>Before every PR that changes UI.</li><li>As the agent self-review after generating a screen.</li></ul></section>
+<section><h2>Avoid when</h2><ul><li>Treating it as a style police: an app with its own identity may break an item if the reason is written down.</li></ul></section>
+<section><h2>Copy on its own</h2><ul><li>The list above, as-is. It depends on nothing.</li></ul></section>
+<section><h2>Mobile, keyboard and accessibility checks</h2><ul><li>Tick each item with evidence (screenshot, test, measured ratio), not memory.</li></ul></section>
+</main>
+</body>
+</html>

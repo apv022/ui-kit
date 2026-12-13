@@ -48,18 +48,19 @@ function luminance(hex) {
   return .2126*r+.7152*g+.0722*b;
 }
 
-function contrast(doc,theme) {
+function contrast(doc,theme,preset='') {
   const style=doc.defaultView.getComputedStyle(doc.documentElement);
   const lightness=role=>luminance(style.getPropertyValue('--ui-'+role).trim());
   for (const [fg,bg,min=4.5] of [
-    ['ink','surface'],['muted','surface'],['muted','bg'],['muted','soft'],
+    ['ink','surface'],['muted','surface'],['muted','bg'],['muted','soft'],['muted','fill'],['ink','fill'],['accent','fill'],
     ['accent','surface'],['accent','soft'],['on-accent','accent'],
     ['danger','danger-bg'],['success','success-bg'],['warning','warning-bg'],
-    ['boundary','surface',3],['boundary','bg',3],['boundary','soft',3]
+    ['boundary','surface',3],['boundary','bg',3],['boundary','soft',3],
+    ['accent','surface',3],['accent','bg',3]
   ]) {
     const a=lightness(fg), b=lightness(bg);
     const ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
-    check(theme+' '+fg+'/'+bg+' '+ratio.toFixed(2),ratio>=min);
+    check((preset||'default')+' '+theme+' '+fg+'/'+bg+' '+ratio.toFixed(2),ratio>=min);
   }
 }
 
@@ -83,6 +84,11 @@ async function referenceChecks() {
     for (const theme of ['light','dark']) {
       doc.documentElement.dataset.uiTheme=theme;
       contrast(doc,theme);
+      for (const preset of ['indigo','teal','plum','rust','forest','graphite']) {
+        doc.documentElement.dataset.uiAccent=preset;
+        contrast(doc,theme,preset);
+      }
+      delete doc.documentElement.dataset.uiAccent;
       for (const width of [320,360,768,1440]) {
         frame.width=width;
         frame.getBoundingClientRect();
@@ -136,6 +142,17 @@ async function referenceChecks() {
       click('[data-close-panel]');
       check(label+' Close restores focus',find('#dock').hidden && doc.activeElement===find('[data-panel]'));
     }
+    // Accent picker: persists only the preset name, applies via data attribute, Reset clears both.
+    const storage=doc.defaultView.localStorage;
+    storage.removeItem('sol-ui-demo-accent');
+    click('[data-view=raygent]');
+    find('#accents input[value=teal]').click();
+    check('Picker sets the accent attribute and stores only its name',
+      doc.documentElement.dataset.uiAccent==='teal' && storage.getItem('sol-ui-demo-accent')==='teal');
+    check('Accent colors come from CSS, not inline styles',!doc.querySelector('[style]') && !doc.documentElement.hasAttribute('style'));
+    click('#accent-reset');
+    check('Reset clears attribute, storage and selection',!('uiAccent' in doc.documentElement.dataset) &&
+      storage.getItem('sol-ui-demo-accent')===null && find('#accents input[value=indigo]').checked);
     frame.width=1440;
     frame.height=720;
     click('[data-view=tasks]');

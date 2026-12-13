@@ -1,0 +1,13 @@
+/* Accent roles for the guide, in the kit's names so kit/sol-accents.css presets apply unchanged.
+   Load order: tokens.css, accent-base.css, ../kit/sol-accents.css, accent.css. */
+:root {
+  --ui-accent: light-dark(#3656b8, #a8bcff);
+  --ui-on-accent: light-dark(#fff, #111b39);
+  --ui-soft: light-dark(#eaf0ff, #253253);
+  --ui-focus: var(--ui-accent);
+  --ui-target: var(--target);
+  --ui-space-2: var(--s2);
+  --ui-radius: var(--radius);
+}
+:root[data-ui-theme="light"] { color-scheme: light; }
+:root[data-ui-theme="dark"] { color-scheme: dark; }

@@ -6,6 +6,9 @@
   --ui-muted:var(--label-2);
   --ui-line:var(--separator);
   --ui-boundary:var(--label);
+  --ui-fill:var(--surface-2);
+  --ui-fill-hover:var(--surface-hover);
+  --ui-focus:var(--tint);
   --ui-accent:var(--tint);
   --ui-on-accent:var(--on-tint);
   --ui-soft:var(--tint-subtle);

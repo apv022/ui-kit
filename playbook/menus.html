@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'">
+<title>Menus · UI playbook</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="doc.css">
+<link rel="stylesheet" href="menus.css">
+<script type="module" src="menus.js"></script>
+<body>
+<main class="doc">
+<nav aria-label="Playbook"><a href="index.html">Playbook index</a></nav>
+<header><h1>Menus</h1><p>A button that opens a short list of actions. Native buttons, arrow keys, Escape and focus return.</p></header>
+<section class="example" aria-label="Example">
+<h2>Working example</h2>
+<div class="mn-anchor">
+  <button type="button" class="mn-btn" id="trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="menu">Actions</button>
+  <div class="mn-menu" id="menu" role="menu" aria-labelledby="trigger" hidden>
+    <button type="button" role="menuitem" tabindex="-1">Rename</button>
+    <button type="button" role="menuitem" tabindex="-1">Duplicate</button>
+    <button type="button" role="menuitem" tabindex="-1" aria-disabled="true">Archive (unavailable)</button>
+    <button type="button" role="menuitem" tabindex="-1">Delete</button>
+  </div>
+</div>
+<p id="picked" role="status"></p>
+</section>
+<section><h2>Use when</h2><ul><li>Three to eight secondary actions that would clutter the screen.</li><li>Overflow actions on mobile toolbars.</li></ul></section>
+<section><h2>Avoid when</h2><ul><li>Navigation or choosing a value (use tabs, a select or radios).</li><li>A single action: show the button.</li><li>More than about eight items.</li></ul></section>
+<section><h2>Copy on its own</h2><ul><li><code>menus.js</code> (about 35 lines, no imports) plus <code>.mn-*</code> rules. Needs <code>--surface</code>, <code>--line</code>, <code>--fill</code>, <code>--target</code>.</li></ul></section>
+<section><h2>Mobile, keyboard and accessibility checks</h2><ul><li>Trigger has <code>aria-haspopup</code> and <code>aria-expanded</code>; items are real buttons at 48px.</li><li>ArrowDown/ArrowUp/Home/End move; Escape closes and returns focus to the trigger; Tab closes.</li><li>Menu width never exceeds the viewport (<code>max-width:calc(100vw - 2rem)</code>) and scrolls if tall.</li><li>Disabled items use <code>aria-disabled</code> and are skipped by arrows.</li></ul></section>
+</main>
+</body>
+</html>
