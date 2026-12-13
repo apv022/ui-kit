@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; manifest-src 'self'; worker-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'">
+<title>Sol UI · Reference</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#202821">
+<link rel="stylesheet" href="../kit/sol-ui.css">
+<script type="module" src="demo.js"></script>
+<body class="ui">
+<main class="ui-frame">
+<header class="ui-bar"><span class="ui-brand">Sol UI / 01</span><button type="button" class="ui-btn" id="theme">Theme: system</button></header>
+<section class="ui-card ui-stack">
+  <p class="ui-kicker">Component reference · Synthetic data</p>
+  <h1>One interface for Sol.</h1>
+  <p>Same toolbar, menu and responsive dialog. Start with Raygent and Tasks. Compare them against Files and Calendar to see what stays consistent.</p>
+</section>
+<nav class="ui-actions" aria-label="Demo apps"><button type="button" class="ui-btn" data-view="raygent" aria-current="page">Raygent</button><button type="button" class="ui-btn" data-view="tasks">Tasks</button><button type="button" class="ui-btn" data-view="files">Files</button><button type="button" class="ui-btn" data-view="calendar">Calendar</button></nav>
+<section class="ui-card ui-stack" aria-labelledby="title">
+  <header class="ui-bar"><h2 id="title">Files</h2><div class="ui-actions">
+    <button type="button" class="ui-btn ui-primary" data-dialog="new" id="create">New folder</button>
+    <div class="ui-anchor"><button type="button" class="ui-btn" data-menu="actions" aria-label="More actions">•••</button>
+      <div role="menu" class="ui-menu" aria-label="More actions" hidden id="actions">
+        <button type="button" role="menuitem" tabindex="-1" data-dialog="new">Create item</button>
+        <button type="button" role="menuitem" tabindex="-1" id="refresh">Refresh</button>
+      </div>
+    </div>
+  </div></header>
+  <div class="ui-actions" id="view-meta" hidden></div>
+  <ul class="ui-list" id="entries"></ul>
+  <form class="ui-stack" id="composer" hidden>
+    <label class="ui-field">Message<textarea name="message" rows="2" required maxlength="1000" placeholder="Try a draft message…"></textarea></label>
+    <div class="ui-actions"><button type="submit" class="ui-btn ui-primary">Add to demo chat</button></div>
+  </form>
+  <p class="ui-status" role="status" id="status">Demo data only</p>
+</section>
+<dialog class="ui-dialog" id="new" aria-labelledby="new-title"><form method="dialog" class="ui-stack">
+  <h2 id="new-title">New item</h2>
+  <label>Name<input name="name" autocomplete="off" required maxlength="100" autofocus></label>
+  <div class="ui-actions"><button type="submit" class="ui-btn" value="cancel" formnovalidate>Cancel</button><button type="submit" class="ui-btn ui-primary" value="save">Create</button></div>
+</form></dialog>
+</main>
+</body>
+</html>

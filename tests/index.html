@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Sol UI tests</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'">
+<link rel="stylesheet" href="../kit/sol-ui.css">
+<script type="module" src="tests.js"></script>
+<body class="ui">
+<main class="ui-frame">
+<h1>Sol UI browser tests</h1>
+<pre id="result">Running</pre>
+<button type="button" data-menu="test-menu" id="trigger">Actions</button>
+<div role="menu" id="test-menu" hidden>
+<button type="button" role="menuitem" tabindex="-1" data-dialog="test-dialog" id="first">Details</button>
+<button type="button" role="menuitem" tabindex="-1" disabled>Unavailable</button>
+<button type="button" role="menuitem" tabindex="-1" id="last">Print</button>
+</div>
+<button type="button" id="outside">Outside</button>
+<dialog id="test-dialog" aria-label="Details"><form method="dialog"><button autofocus>Done</button></form></dialog>
+</main>
+</body>
+</html>
