@@ -4,8 +4,8 @@
   "start_url":"./?pwa",
   "scope":"./",
   "display":"standalone",
-  "theme_color":"#202821",
-  "background_color":"#f1f2ee",
+  "theme_color":"#181b21",
+  "background_color":"#f7f8fa",
   "icons":[
     {"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
     {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}

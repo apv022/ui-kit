@@ -1,44 +1,95 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; manifest-src 'self'; worker-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self'">
 <title>Sol UI · Reference</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#202821">
+<meta name="theme-color" content="#181b21">
 <link rel="stylesheet" href="../kit/sol-ui.css">
+<link rel="stylesheet" href="demo.css">
 <script type="module" src="demo.js"></script>
 <body class="ui">
-<main class="ui-frame">
-<header class="ui-bar"><span class="ui-brand">Sol UI / 01</span><button type="button" class="ui-btn" id="theme">Theme: system</button></header>
-<section class="ui-card ui-stack">
-  <p class="ui-kicker">Component reference · Synthetic data</p>
-  <h1>One interface for Sol.</h1>
-  <p>Same toolbar, menu and responsive dialog. Start with Raygent and Tasks. Compare them against Files and Calendar to see what stays consistent.</p>
-</section>
-<nav class="ui-actions" aria-label="Demo apps"><button type="button" class="ui-btn" data-view="raygent" aria-current="page">Raygent</button><button type="button" class="ui-btn" data-view="tasks">Tasks</button><button type="button" class="ui-btn" data-view="files">Files</button><button type="button" class="ui-btn" data-view="calendar">Calendar</button></nav>
-<section class="ui-card ui-stack" aria-labelledby="title">
-  <header class="ui-bar"><h2 id="title">Files</h2><div class="ui-actions">
-    <button type="button" class="ui-btn ui-primary" data-dialog="new" id="create">New folder</button>
-    <div class="ui-anchor"><button type="button" class="ui-btn" data-menu="actions" aria-label="More actions">•••</button>
+<main class="ui-workspace">
+<header class="ui-rail">
+  <span class="ui-brand"><svg width="26" height="26" viewBox="0 0 26 26" fill="currentColor" aria-hidden="true"><path d="M1 13a12 12 0 0 1 24 0H1Zm1 3h22l-2 4H4Zm5 6h12a11 11 0 0 1-12 0Z"/></svg>Sol</span>
+  <nav class="ui-nav" aria-label="Demo apps"><button type="button" class="ui-btn ui-quiet" data-view="raygent" aria-current="page">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z"/></svg><span>Raygent</span></button><button type="button" class="ui-btn ui-quiet" data-view="tasks">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v6q0 3-3 3H6q-3 0-3-3V6q0-3 3-3h9 M8 11l4 4L22 4"/></svg><span>Tasks</span></button><button type="button" class="ui-btn ui-quiet" data-view="files">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7V5q0-2 2-2h5l3 3h8q2 0 2 2v10q0 2-2 2H4q-2 0-2-2Z M2 10h20"/></svg><span>Files</span></button><button type="button" class="ui-btn ui-quiet" data-view="calendar">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2Z M7 3v4 M17 3v4 M3 10h18 M8 15h2"/></svg><span>Calendar</span></button></nav>
+
+</header>
+<section class="ui-pane" id="screen" aria-labelledby="title">
+  <header class="ui-toolbar">
+    <h1 id="title">Raygent</h1>
+    <button class="ui-btn ui-primary" data-dialog="new" id="create">New chat</button>
+    <button class="ui-btn ui-quiet" id="theme" title="Theme: system"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18 M12 3v18 M15 5v14 M18 7v10"/></svg><span class="ui-sr">Theme: system</span></button>
+    <div class="ui-anchor"><button class="ui-btn ui-quiet" data-menu="actions" aria-label="More actions"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h.5 M12 12h.5 M19 12h.5"/></svg></button>
       <div role="menu" class="ui-menu" aria-label="More actions" hidden id="actions">
-        <button type="button" role="menuitem" tabindex="-1" data-dialog="new">Create item</button>
-        <button type="button" role="menuitem" tabindex="-1" id="refresh">Refresh</button>
+        <button role="menuitem" tabindex="-1" data-dialog="new">Create item</button>
+        <button role="menuitem" tabindex="-1" id="refresh">Refresh</button>
+        <button role="menuitem" tabindex="-1" data-preview="empty">Preview empty</button>
+        <button role="menuitem" tabindex="-1" data-preview="loading">Preview loading</button>
+        <button role="menuitem" tabindex="-1" data-preview="error">Preview error</button>
+        <button role="menuitem" tabindex="-1" data-preview="offline">Preview offline</button>
       </div>
     </div>
-  </div></header>
-  <div class="ui-actions" id="view-meta" hidden></div>
-  <ul class="ui-list" id="entries"></ul>
-  <form class="ui-stack" id="composer" hidden>
-    <label class="ui-field">Message<textarea name="message" rows="2" required maxlength="1000" placeholder="Try a draft message…"></textarea></label>
-    <div class="ui-actions"><button type="submit" class="ui-btn ui-primary">Add to demo chat</button></div>
+  </header>
+  <progress id="progress" hidden aria-label="Tasks completed"></progress>
+  <div id="modes" class="ui-actions">
+    <button class="ui-btn ui-quiet" aria-pressed="true" id="chat">Chat</button>
+    <button class="ui-btn ui-quiet" aria-pressed="false" id="coder">Coder</button>
+    <button class="ui-btn ui-quiet" data-panel="artifact"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H5V3h1 M14 3v6h5 M9 13h6 M9 17h4"/></svg> Notes</button>
+  </div>
+  <div id="filters" class="ui-actions" hidden>
+    <button class="ui-btn ui-quiet" data-filter="All">All</button>
+    <button class="ui-btn ui-quiet" data-filter="Open">Open</button>
+    <button class="ui-btn ui-quiet" data-filter="Done">Done</button>
+    <button class="ui-btn ui-quiet" id="select">Select</button>
+  </div>
+  <div id="selection" class="ui-selection ui-toolbar" role="group" aria-label="Selected tasks" hidden>
+    <button class="ui-btn ui-quiet" id="cancel" aria-label="Cancel selection" title="Cancel selection"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8"><path d="M4 4l12 12M4 16L16 4"/></svg></button>
+    <strong role="status"></strong>
+    <button class="ui-btn ui-quiet" data-needs-selection id="reopen">Reopen</button>
+    <button class="ui-btn ui-primary" data-needs-selection id="complete">Complete</button>
+  </div>
+  <div class="ui-state ui-sr" role="status" id="state"></div>
+  <button class="ui-btn ui-quiet" id="reset" hidden>Show list</button>
+  <ul class="ui-list ui-thread ui-scroll" id="entries" aria-labelledby="title"></ul>
+  <section class="ui-dock" id="dock" aria-labelledby="detail-title" tabindex="-1" hidden></section>
+  <form class="ui-actions ui-composer" id="composer">
+    <label class="ui-field"><span class="ui-sr">Message</span><textarea name="message" rows="1" required maxlength="1000" placeholder="Message Raygent…"></textarea></label>
+    <button class="ui-btn ui-primary" type="submit" aria-label="Send"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4 M5 11l7-7 7 7"/></svg></button>
   </form>
-  <p class="ui-status" role="status" id="status">Demo data only</p>
+  <p id="summary" class="ui-caption"></p>
+  <div role="status" class="ui-sr" id="status"></div>
 </section>
+<aside class="ui-panel" id="detail" aria-labelledby="detail-title" hidden>
+  <div class="ui-stack" id="detail-body">
+    <header class="ui-toolbar">
+      <h2 id="detail-title">Notes</h2>
+      <button class="ui-btn ui-quiet" aria-label="Close details" data-close-panel>
+        <svg width="20" height="20" aria-hidden="true" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8"><path d="M4 4l12 12M4 16L16 4"/></svg>
+      </button>
+    </header>
+    <section class="ui-stack" id="artifact">
+      <h3>Weekend packing list</h3>
+      <ul><li>Rain shell and a warm layer</li><li>Water bottle and trail snacks</li><li>Notebook and camera</li></ul>
+    </section>
+    <section class="ui-stack" id="task-detail" hidden>
+      <h3 id="task-title"></h3>
+      <p id="task-meta"></p>
+      <label class="ui-field">Notes<textarea rows="4" maxlength="1000" id="task-notes" placeholder="Add a note…"></textarea></label>
+      <button class="ui-btn ui-primary" id="save-note">Save note</button>
+    </section>
+  </div>
+</aside>
+<dialog class="ui-dialog" id="sheet" aria-labelledby="detail-title" data-panel-sheet></dialog>
 <dialog class="ui-dialog" id="new" aria-labelledby="new-title"><form method="dialog" class="ui-stack">
   <h2 id="new-title">New item</h2>
-  <label>Name<input name="name" autocomplete="off" required maxlength="100" autofocus></label>
-  <div class="ui-actions"><button type="submit" class="ui-btn" value="cancel" formnovalidate>Cancel</button><button type="submit" class="ui-btn ui-primary" value="save">Create</button></div>
+  <label class="ui-field">Name<input name="name" autocomplete="off" required maxlength="100" autofocus></label>
+  <div class="ui-actions"><button type="submit" class="ui-btn ui-quiet" value="cancel" formnovalidate>Cancel</button><button type="submit" class="ui-btn ui-primary" value="save">Create</button></div>
 </form></dialog>
 </main>
 </body>

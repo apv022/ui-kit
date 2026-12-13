@@ -1,5 +1,5 @@
-const CACHE = 'sol-ui-demo-v1';
-const assets = ['./','./?pwa','./demo.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','../kit/sol-ui.css','../kit/sol-ui.js']
+const CACHE = 'sol-ui-demo-v4';
+const assets = ['./','./?pwa','./demo.js','./demo.css','./manifest.webmanifest','./icon-192.png','./icon-512.png','../kit/sol-ui.css','../kit/sol-ui.js']
   .map(path=>new URL(path,self.location.href).href);
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(assets))));
 self.addEventListener('activate',event=>event.waitUntil(

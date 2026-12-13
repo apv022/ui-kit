@@ -1,0 +1,32 @@
+.ui-brand svg {color:var(--ui-accent)}
+#theme {padding-inline:0}
+#filters,#modes {
+  gap:var(--ui-space-1);
+  border-bottom:1px solid var(--ui-line);
+}
+:is(#filters,#modes) .ui-btn {
+  border:0;border-bottom:2px solid transparent;border-radius:0;
+  padding-inline:var(--ui-space-2);background:transparent;
+}
+:is(#filters,#modes) .ui-btn[aria-pressed=true] {border-color:var(--ui-accent);font-weight:650}
+#select,[data-panel] {margin-inline-start:auto}
+#summary {font-size:.8125rem;text-align:center;margin-inline:auto}
+#progress {appearance:none;height:var(--ui-space-1);border:none;background:var(--ui-line);accent-color:var(--ui-accent)}
+#progress::-webkit-progress-bar {background:var(--ui-line)}
+#progress::-webkit-progress-value {background:var(--ui-accent)}
+#progress::-moz-progress-bar {background:var(--ui-accent)}
+.conversation #entries li {border:0;padding-block:var(--ui-space-3)}
+#entries .ui-message {line-height:1.6}
+#entries .mine {padding-inline:var(--ui-space-4)}
+#detail-body h3 {margin:0;font-size:1.35rem;letter-spacing:-.025em}
+#detail-body ul {padding-inline-start:var(--ui-space-5);margin:0}
+#detail-body li {padding-block:var(--ui-space-2)}
+#detail-body .ui-btn {align-self:start}
+#detail-body .ui-toolbar button {padding:0}
+#detail-body :is(input,textarea) {font:inherit}
+@media(max-width:25rem){
+  #filters .ui-btn,#modes .ui-btn {padding-inline:var(--ui-space-1);font-size:.875rem}
+  #create {font-size:.875rem}
+  #title {font-size:1.25rem}
+  .conversation #entries li {padding-block:var(--ui-space-2)}
+}
