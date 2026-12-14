@@ -17,6 +17,15 @@ Checks run: tests/ in Chromium, 316 checks, 316 passed, 0 failed (menus, dialogs
 3. Add screenshot baselines in the repo (current ones live in ~/Documents/Codex/2026-12-13/chat-first/ui-kit/) and keep browser-only checks separate from device results. Get a working Firefox run (headless `--screenshot` writes nothing; try WebDriver BiDi); Firefox lacks `field-sizing`, so the composer will not auto-grow there. Move the out-of-repo `run-final`/`run-playbook` harness into the repo if APV agrees (it needs Playwright).
 4. Consider selectively reusing useful patterns in Files, Calendar and Notes after the Raygent/Tasks pilot. Keep each established primary branch; no production deploy or release without approval.
 
+## Sol appearance adapter for the post-QA polish pass
+
+- [ ] Map shared UI tokens to Sol Home appearance and its live change notifications for
+  integrated apps. Bundled Files, Notes, Tasks and Calendar follow the active Sol theme by
+  default; standalone Sol apps can opt into the same supported adapter via Settings.
+  Avoid hardcoded accents and second palette stores. Keep the general-purpose kit usable
+  without Sol. Check custom accent, light/dark, focus and contrast on desktop and mobile
+  against the paired-device acceptance in Sol's TASKS.md. Start only after workflow QA.
+
 ## Next visual pass: quieter surfaces and app-specific layouts
 
 - Pilot real Raygent first. Map from the [official ChatGPT mobile guide](https://help.openai.com/en/articles/20001723-using-the-new-experience-in-the-chatgpt-mobile-app) and [Android screenshots](https://play.google.com/store/apps/details?id=com.openai.chatgpt): chat/thread and composer front and center; history/search/archive in a drawer on phone; attachments in one action menu; Coder gets its own workspace; Canvas docks on narrow screens and uses the side pane on desktop. Use the layout principles only, not OpenAI branding or platform-specific features. Before fixing the general shell, reproduce and fix the live 360px short viewport where Send and Close drop out of view with an artifact open and a two-line draft. Validate keyboard, Back, safe areas and draft retention in the APK separately from browser viewport simulation.
