@@ -11,7 +11,7 @@
 
   /* Vertical navigation: a list of links. Current page = aria-current="page". */
   .ui-nav { display:flex; flex-direction:column; gap:2px; }
-  .ui-nav a { display:flex; align-items:center; gap:var(--ui-p-space-3); min-block-size:var(--ui-control); padding:var(--ui-p-space-2) var(--ui-p-space-3); border-radius:var(--ui-radius); color:var(--ui-text); text-decoration:none; }
+  .ui-nav a { display:flex; align-items:center; gap:var(--ui-p-space-3); min-block-size:var(--ui-control); padding:var(--ui-p-space-1) var(--ui-p-space-3); border-radius:var(--ui-radius); color:var(--ui-text); text-decoration:none; }
   .ui-nav a:hover { background:var(--ui-row-hover); }
   .ui-nav a[aria-current="page"], .ui-nav a[aria-current="true"] { background:var(--ui-accent-soft); font-weight:var(--ui-p-weight-bold); box-shadow:inset 3px 0 0 var(--ui-accent); }
   .ui-nav a[aria-current]:dir(rtl) { box-shadow:inset -3px 0 0 var(--ui-accent); }
@@ -20,7 +20,7 @@
 
   /* Tabs (in-page panels only; tabs that change the URL are links in .ui-nav or .ui-tablinks). */
   .ui-tablist, .ui-tablinks { display:flex; gap:var(--ui-p-space-1); border-block-end:1px solid var(--ui-border); overflow-x:auto; scrollbar-width:thin; overscroll-behavior-inline:contain; }
-  .ui-tablist [role="tab"], .ui-tablinks a { flex:none; display:inline-flex; align-items:center; gap:var(--ui-p-space-2); min-block-size:var(--ui-control); padding:var(--ui-p-space-2) var(--ui-p-space-3); border:0; border-block-end:3px solid transparent; background:none; color:var(--ui-muted); font-weight:var(--ui-p-weight-medium); text-decoration:none; }
+  .ui-tablist [role="tab"], .ui-tablinks a { flex:none; display:inline-flex; align-items:center; gap:var(--ui-p-space-2); min-block-size:var(--ui-control); padding:var(--ui-p-space-1) var(--ui-p-space-3) 0; border:0; border-block-end:3px solid transparent; background:none; color:var(--ui-muted); font-weight:var(--ui-p-weight-medium); text-decoration:none; }
   .ui-tablist [role="tab"]:hover, .ui-tablinks a:hover { color:var(--ui-text); }
   .ui-tablist [role="tab"][aria-selected="true"], .ui-tablinks a[aria-current] { color:var(--ui-text); border-block-end-color:var(--ui-accent); }
   .ui-tablist [role="tab"]:focus-visible, .ui-tablinks a:focus-visible { outline-offset:-3px; }

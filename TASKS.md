@@ -2,7 +2,7 @@
 
 ## v1 (`ui/`), built 2026-12-15 against UI-KIT-SPEC.md
 
-Done: design brief, research and decisions; tokens (light, dark, two densities, three text sizes, six accents); layered CSS bundled to `ui/dist/ui.css`; 13 ES modules; 38 icons; gallery with a state matrix; Tasks example flow (URL state, search, filters, bulk actions with confirm and undo, validation, server errors, edit conflicts, unsaved-changes guard, offline and stale states); Go package, bundler, static server and a server-rendered example that works without JavaScript; README, CHANGELOG, MIT licence, dependency inventory. Checks: 139 of 139 browser checks in headless Chromium, `go test ./...`, v0 suite 316 of 316. Evidence and gaps in `design/qa.md`.
+Done: design brief, research and decisions; tokens (light, dark, two densities, three text sizes, six accents); layered CSS bundled to `ui/dist/ui.css`; 13 ES modules; 38 icons; gallery with a state matrix; Tasks example flow (URL state, search, filters, bulk actions with confirm and undo, validation, server errors, edit conflicts, unsaved-changes guard, offline and stale states); Go package, bundler, static server and a server-rendered example that works without JavaScript; README, CHANGELOG, MIT licence, dependency inventory. Checks: 141 of 141 browser checks in headless Chromium, `go test ./...`, v0 suite 316 of 316. Evidence and gaps in `design/qa.md`.
 
 Open:
 1. Verify in Firefox, Safari and WebKit, and Android WebView on a phone (touch, on-screen keyboard, safe areas, rotation, system back through `dismissTop()`).

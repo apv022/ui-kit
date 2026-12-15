@@ -288,6 +288,17 @@ try { await testFlow(browser, origin, r); } catch (error) { r.check('flow: scrip
   const dur = await rm.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--ui-dur').trim());
   r.check('reduced motion: durations drop to zero', /^0(m?s)?$/.test(dur), dur);
   await rm.close();
+  // Density: controls follow --ui-control (44 px comfortable, 32 px compact).
+  const dn = await open(browser, origin + GALLERY);
+  const heights = await dn.evaluate(() => {
+    const sel = ['.ui-input', '.ui-select', '.ui-nav a', '.ui-tablist [role="tab"]'];
+    const h = () => sel.map(s => Math.round(document.querySelector(s).getBoundingClientRect().height));
+    const comfortable = h(); document.documentElement.dataset.uiDensity = 'compact'; return {comfortable, compact: h()};
+  });
+  r.check('density: fields, nav and tabs are 44 px comfortable and 32 px compact', heights.comfortable.every(x => x === 44) && heights.compact.every(x => x === 32), JSON.stringify(heights));
+  const sw = await dn.$eval('.ui-check > .ui-switch', el => Math.round(el.getBoundingClientRect().width));
+  r.check('switch: keeps its track width inside a check row', sw >= 40, `${sw}px`);
+  await dn.close();
 }
 
 // ---------- 6. Existing v0 browser tests still pass ----------

@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-15T02:45:44.380Z",
+  "date": "2026-12-15T02:56:26.532Z",
   "browser": "Chromium (headless, @sparticuz/chromium 158)",
   "puppeteer": "26.1.0",
-  "total": 139,
+  "total": 141,
   "failed": 0,
   "results": [
     {
@@ -223,7 +223,7 @@
     {
       "name": "flow: shows when data was updated",
       "pass": true,
-      "detail": "Updated 02:44 AM"
+      "detail": "Updated 02:55 AM"
     },
     {
       "name": "flow: opening a task puts it in the URL",
@@ -328,7 +328,7 @@
     {
       "name": "flow: data marked as not up to date",
       "pass": true,
-      "detail": "Not up to date. Last updated 02:44 AM"
+      "detail": "Not up to date. Last updated 02:55 AM"
     },
     {
       "name": "flow: offline save says so and keeps input",
@@ -428,7 +428,7 @@
     {
       "name": "flow: failed refresh keeps data and offers Retry",
       "pass": true,
-      "detail": "Not up to date. Last updated 02:44 AM / 6 tasks"
+      "detail": "Not up to date. Last updated 02:55 AM / 6 tasks"
     },
     {
       "name": "flow: no console errors on wide screens",
@@ -636,6 +636,16 @@
       "detail": "0ms"
     },
     {
+      "name": "density: fields, nav and tabs are 44 px comfortable and 32 px compact",
+      "pass": true,
+      "detail": "{\"comfortable\":[44,44,44,44],\"compact\":[32,32,32,32]}"
+    },
+    {
+      "name": "switch: keeps its track width inside a check row",
+      "pass": true,
+      "detail": "44px"
+    },
+    {
       "name": "v0 kit: existing browser tests",
       "pass": true,
       "detail": "TOTAL 316 checks, 316 passed, 0 failed"
@@ -683,12 +693,12 @@
     {
       "name": "long list: 2,000 rows build and lay out in under 500 ms",
       "pass": true,
-      "detail": "87 ms on this machine"
+      "detail": "105 ms on this machine"
     },
     {
       "name": "budget: dist/ui.css ≤ 30 KiB gzipped",
       "pass": true,
-      "detail": "8.8 KiB gzipped, 45.6 KiB raw"
+      "detail": "8.8 KiB gzipped, 45.7 KiB raw"
     },
     {
       "name": "budget: all JS modules ≤ 40 KiB gzipped",

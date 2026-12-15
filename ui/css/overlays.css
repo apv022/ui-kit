@@ -46,7 +46,7 @@
   .ui-popover { padding:var(--ui-p-space-4); }
   .ui-menu [role="menuitem"], .ui-menu [role="menuitemcheckbox"], .ui-menu [role="menuitemradio"] {
     display:flex; align-items:center; gap:var(--ui-p-space-3); inline-size:100%;
-    min-block-size:var(--ui-control); padding:var(--ui-p-space-2) var(--ui-p-space-3);
+    min-block-size:var(--ui-control); padding:var(--ui-p-space-1) var(--ui-p-space-3);
     border:0; border-radius:var(--ui-p-radius-sm); background:none; color:var(--ui-text); text-align:start; text-decoration:none;
   }
   .ui-menu [role^="menuitem"]:hover, .ui-menu [role^="menuitem"]:focus-visible { background:var(--ui-surface-2); }
