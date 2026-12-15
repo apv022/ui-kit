@@ -1,0 +1,17 @@
+/* UI kit v1 entry point for development. Production: link dist/ui.css (same rules, one request).
+   Layer order is fixed here; host CSS outside any layer always wins. */
+@layer ui.reset, ui.tokens, ui.base, ui.layout, ui.components, ui.utilities, ui.overrides;
+@import url("tokens/primitives.css");
+@import url("tokens/semantic.css");
+@import url("tokens/components.css");
+@import url("css/reset.css");
+@import url("css/base.css");
+@import url("css/layout.css");
+@import url("css/actions.css");
+@import url("css/forms.css");
+@import url("css/navigation.css");
+@import url("css/overlays.css");
+@import url("css/feedback.css");
+@import url("css/content.css");
+@import url("css/collections.css");
+@import url("css/utilities.css");

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" class="ui" data-ui-icons="../../icons/sprite.svg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Tasks · UI kit example</title>
+<script src="../../js/prefs-boot.js"></script>
+<link rel="stylesheet" href="../../ui.css">
+<script type="module" src="flow.js"></script>
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to content</a>
+<div class="ui-page">
+  <header class="ui-appbar">
+    <div class="ui-container">
+      <p class="ui-appbar-title"><a href="./">Tasks</a></p>
+      <span class="ui-status" data-tone="warning" data-net-chip hidden>Offline</span>
+      <button class="ui-button ui-icon-button" data-variant="quiet" type="button" data-refresh aria-label="Refresh tasks">
+        <svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#refresh"/></svg>
+      </button>
+      <button class="ui-button ui-icon-button" data-variant="quiet" type="button" data-ui-dialog="settings" aria-label="Settings">
+        <svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#settings"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="ui-main" tabindex="-1" data-ui-focus-fallback>
+    <div class="ui-container ui-stack">
+      <div class="ui-alert" data-tone="warning" data-offline-banner hidden>
+        <svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#offline"/></svg>
+        <p class="ui-alert-title">You're offline</p>
+        <p data-offline-text>Changes can't be saved until the connection is back. Your edits stay on this page.</p>
+      </div>
+
+      <div class="ui-listdetail" data-listdetail>
+        <section class="ui-list-pane ui-stack" data-gap="sm" aria-labelledby="list-h">
+          <div class="ui-cluster" data-justify="between">
+            <h1 id="list-h">Tasks</h1>
+            <button class="ui-button" data-variant="primary" type="button" data-ui-dialog="new-task">
+              <svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#plus"/></svg>New task
+            </button>
+          </div>
+          <form class="ui-search-form" role="search" action="./" method="get" data-search>
+            <label class="ui-visually-hidden" for="q">Search tasks</label>
+            <div class="ui-search">
+              <svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#search"/></svg>
+              <input class="ui-input" type="search" id="q" name="q" placeholder="Search tasks" enterkeyhint="search" autocomplete="off">
+            </div>
+            <input type="hidden" name="filter" value="open">
+          </form>
+          <nav class="ui-tablinks" aria-label="Show" data-filters>
+            <a href="?filter=open" data-filter="open">Open</a>
+            <a href="?filter=done" data-filter="done">Done</a>
+            <a href="?filter=all" data-filter="all">All</a>
+          </nav>
+          <p class="ui-meta" data-sync-meta role="status"></p>
+
+          <div data-ui-selection data-ui-count-template="{n} selected" data-selection>
+            <div class="ui-toolbar" data-ui-toolbar>
+              <label class="ui-row-select"><input type="checkbox" data-ui-select-all aria-label="Select all shown tasks"></label>
+              <span class="ui-muted ui-text-sm" data-count></span>
+            </div>
+            <div class="ui-bulkbar" data-ui-bulkbar role="region" aria-label="Selection actions" hidden>
+              <span class="ui-bulkbar-count" data-ui-count></span>
+              <button class="ui-button" type="button" data-ui-needs-selection data-bulk="done">Mark done</button>
+              <button class="ui-button" type="button" data-ui-needs-selection data-bulk="open">Mark open</button>
+              <button class="ui-button" data-variant="danger" type="button" data-ui-needs-selection data-bulk="delete">Delete</button>
+              <button class="ui-button" data-variant="quiet" type="button" data-ui-select-clear>Cancel</button>
+            </div>
+            <div data-list-region aria-live="off">
+              <ul class="ui-list" aria-label="Tasks" data-list aria-busy="true">
+                <li><div class="ui-row"><span class="ui-skeleton" data-shape="line"></span></div></li>
+                <li><div class="ui-row"><span class="ui-skeleton" data-shape="line"></span></div></li>
+                <li><div class="ui-row"><span class="ui-skeleton" data-shape="line"></span></div></li>
+              </ul>
+            </div>
+          </div>
+          <noscript><p class="ui-alert" data-tone="warning">This prototype needs JavaScript. The Go adapter example renders the same flow on the server.</p></noscript>
+        </section>
+
+        <section class="ui-detail" aria-label="Task details" data-detail>
+          <div class="ui-empty" data-detail-empty>
+            <h2>No task selected</h2>
+            <p>Choose a task to see and edit it.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<template data-detail-template>
+  <div class="ui-stack" data-gap="sm">
+    <a class="ui-button" data-variant="quiet" href="./" data-ui-back data-back>
+      <svg class="ui-icon" aria-hidden="true" data-ui-flip><use href="../../icons/sprite.svg#arrow-start"/></svg>Back to tasks
+    </a>
+    <form class="ui-form ui-card" data-ui-validate data-ui-async data-edit-form>
+      <div class="ui-cluster" data-justify="between">
+        <h2 tabindex="-1" data-detail-heading>Edit task</h2>
+        <span class="ui-status" data-save-state></span>
+      </div>
+      <div data-ui-error-summary hidden></div>
+      <div data-form-alert></div>
+      <div class="ui-field">
+        <label class="ui-label" for="edit-title">Title</label>
+        <input class="ui-input" id="edit-title" name="title" required maxlength="120" autocomplete="off" data-ui-msg-value-missing="Enter a task title">
+      </div>
+      <div class="ui-form-row">
+        <div class="ui-field">
+          <label class="ui-label" for="edit-due">Due date <span class="ui-optional">(optional)</span></label>
+          <input class="ui-input" id="edit-due" name="due" type="date" data-ui-msg-bad-input="Enter a real date">
+        </div>
+        <div class="ui-field">
+          <label class="ui-label" for="edit-list">List</label>
+          <select class="ui-select" id="edit-list" name="list"></select>
+        </div>
+      </div>
+      <div class="ui-field">
+        <label class="ui-label" for="edit-notes">Notes <span class="ui-optional">(optional)</span></label>
+        <textarea class="ui-textarea" id="edit-notes" name="notes" rows="3"></textarea>
+      </div>
+      <label class="ui-check"><input type="checkbox" name="done" value="on"><span>Done</span></label>
+      <div class="ui-actions" data-stack-compact>
+        <button class="ui-button" data-variant="primary" type="submit">Save changes</button>
+        <button class="ui-button" data-variant="quiet" data-tone="danger" type="button" data-delete>Delete task</button>
+      </div>
+    </form>
+  </div>
+</template>
+
+<dialog class="ui-dialog" id="new-task" data-ui-guard aria-labelledby="new-task-h">
+  <form class="ui-dialog-content" data-ui-validate data-ui-async data-new-form>
+    <div class="ui-dialog-header"><h2 id="new-task-h">New task</h2><button class="ui-button ui-icon-button" data-variant="quiet" type="button" data-ui-close aria-label="Close"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#close"/></svg></button></div>
+    <div class="ui-dialog-body ui-stack">
+      <div data-ui-error-summary hidden></div>
+      <div data-form-alert></div>
+      <div class="ui-field">
+        <label class="ui-label" for="new-title">Title</label>
+        <input class="ui-input" id="new-title" name="title" required maxlength="120" autocomplete="off" autofocus data-ui-msg-value-missing="Enter a task title">
+      </div>
+      <div class="ui-form-row">
+        <div class="ui-field">
+          <label class="ui-label" for="new-due">Due date <span class="ui-optional">(optional)</span></label>
+          <input class="ui-input" id="new-due" name="due" type="date">
+        </div>
+        <div class="ui-field">
+          <label class="ui-label" for="new-list">List</label>
+          <select class="ui-select" id="new-list" name="list"></select>
+        </div>
+      </div>
+    </div>
+    <div class="ui-dialog-footer"><button class="ui-button" type="button" data-ui-close>Cancel</button><button class="ui-button" data-variant="primary" type="submit">Add task</button></div>
+  </form>
+</dialog>
+
+<dialog class="ui-dialog" id="settings" data-ui-sheet aria-labelledby="settings-h">
+  <div class="ui-dialog-header"><h2 id="settings-h">Settings</h2><button class="ui-button ui-icon-button" data-variant="quiet" type="button" data-ui-close aria-label="Close"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#close"/></svg></button></div>
+  <div class="ui-dialog-body ui-stack">
+    <fieldset class="ui-fieldset" data-ui-pref="theme"><legend>Theme</legend>
+      <label class="ui-check"><input type="radio" name="s-theme" value="auto"><span>Match device</span></label>
+      <label class="ui-check"><input type="radio" name="s-theme" value="light"><span>Light</span></label>
+      <label class="ui-check"><input type="radio" name="s-theme" value="dark"><span>Dark</span></label>
+    </fieldset>
+    <div class="ui-field"><label class="ui-label" for="s-density">Density</label><select class="ui-select" id="s-density" data-ui-pref="density"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></div>
+    <div class="ui-field"><label class="ui-label" for="s-text">Text size</label><select class="ui-select" id="s-text" data-ui-pref="text"><option value="default">Default</option><option value="large">Large</option><option value="larger">Larger</option></select></div>
+    <div class="ui-field"><label class="ui-label" for="s-accent">Accent</label><select class="ui-select" id="s-accent" data-ui-pref="accent"><option value="indigo">Indigo</option><option value="teal">Teal</option><option value="plum">Plum</option><option value="rust">Rust</option><option value="forest">Forest</option><option value="graphite">Graphite</option></select></div>
+    <fieldset class="ui-fieldset" data-net-controls>
+      <legend>Prototype network</legend>
+      <p class="ui-hint">Simulates Sol over Tor. Demo data resets when you reload.</p>
+      <label class="ui-check"><input type="radio" name="net" value="normal" checked><span>Normal</span></label>
+      <label class="ui-check"><input type="radio" name="net" value="slow"><span>Slow (3 seconds a request)</span></label>
+      <label class="ui-check"><input type="radio" name="net" value="offline"><span>Offline</span></label>
+      <div class="ui-actions">
+        <button class="ui-button" type="button" data-sim="fail">Fail the next request</button>
+        <button class="ui-button" type="button" data-sim="conflict">Conflict on the next save</button>
+      </div>
+      <p class="ui-hint" data-sim-state role="status"></p>
+    </fieldset>
+  </div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,12 @@
+/* Reset, scoped to .ui so embedding the kit never restyles a host page. Zero specificity via :where(). */
+@layer ui.reset {
+  :where(.ui), :where(.ui) *, :where(.ui) ::before, :where(.ui) ::after { box-sizing:border-box; }
+  :where(.ui) :where(body, h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, pre) { margin:0; }
+  :where(.ui) :where(ul, ol)[class] { margin:0; padding:0; list-style:none; }
+  :where(.ui) :where(img, svg, video, canvas) { display:block; max-inline-size:100%; }
+  :where(.ui) :where(img, video) { block-size:auto; }
+  :where(.ui) :where(input, button, textarea, select) { font:inherit; color:inherit; letter-spacing:inherit; }
+  :where(.ui) :where(button) { cursor:pointer; }
+  :where(.ui) :where(table) { border-collapse:collapse; }
+  :where(.ui) [hidden]:not([hidden="until-found"]) { display:none !important; } /* the one !important: hidden must win */
+}

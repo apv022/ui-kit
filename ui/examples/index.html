@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en" class="ui" data-ui-icons="../icons/sprite.svg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Component gallery · UI kit</title>
+<script src="../js/prefs-boot.js"></script>
+<link rel="stylesheet" href="../ui.css">
+<link rel="stylesheet" href="gallery.css">
+<script type="module" src="gallery.js"></script>
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to content</a>
+<div class="ui-page">
+  <header class="ui-appbar">
+    <div class="ui-container">
+      <button class="ui-button ui-icon-button ui-compact-only" data-variant="quiet" data-ui-dialog="nav-sheet" aria-label="Sections">
+        <svg class="ui-icon" aria-hidden="true"><use href="../icons/sprite.svg#menu"/></svg>
+      </button>
+      <p class="ui-appbar-title"><a href="./">UI kit gallery</a></p>
+      <a class="ui-button" data-variant="quiet" href="flow/">Example flow</a>
+      <button class="ui-button ui-icon-button" data-variant="quiet" data-ui-dialog="appearance" aria-label="Appearance">
+        <svg class="ui-icon" aria-hidden="true"><use href="../icons/sprite.svg#settings"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="ui-container">
+    <div class="ui-sidebar-layout">
+      <nav class="ui-sidebar" aria-label="Gallery sections">
+        <div class="ui-nav" data-gallery-nav>
+          <a href="#appearance-section">Appearance</a>
+          <a href="#actions">Actions</a>
+          <a href="#forms">Forms</a>
+          <a href="#validation">Validation</a>
+          <a href="#navigation">Navigation</a>
+          <a href="#overlays">Overlays</a>
+          <a href="#feedback">Feedback</a>
+          <a href="#content">Content</a>
+          <a href="#collections">Collections</a>
+          <a href="#icons">Icons</a>
+          <a href="#states">State matrix</a>
+        </div>
+      </nav>
+
+      <main id="main" class="ui-main ui-stack" data-gap="lg" tabindex="-1" data-ui-focus-fallback>
+        <div class="ui-stack" data-gap="sm">
+          <h1>Component gallery</h1>
+          <p class="ui-measure ui-muted">Every kit component with its states. Use the appearance controls to check light and dark, density, text size, accent and right-to-left. Everything here works; nothing sends data anywhere.</p>
+        </div>
+
+        <!-- Appearance -->
+        <section id="appearance-section" class="ui-section" aria-labelledby="appearance-h">
+          <h2 id="appearance-h">Appearance</h2>
+          <div class="ui-grid" data-appearance-controls data-gallery-grid="narrow">
+            <div class="ui-field"><label class="ui-label" for="pref-theme">Theme</label>
+              <select class="ui-select" id="pref-theme" data-ui-pref="theme"><option value="auto">Match device</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+            <div class="ui-field"><label class="ui-label" for="pref-density">Density</label>
+              <select class="ui-select" id="pref-density" data-ui-pref="density"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></div>
+            <div class="ui-field"><label class="ui-label" for="pref-text">Text size</label>
+              <select class="ui-select" id="pref-text" data-ui-pref="text"><option value="default">Default</option><option value="large">Large</option><option value="larger">Larger</option></select></div>
+            <div class="ui-field"><label class="ui-label" for="pref-accent">Accent</label>
+              <select class="ui-select" id="pref-accent" data-ui-pref="accent"><option value="indigo">Indigo</option><option value="teal">Teal</option><option value="plum">Plum</option><option value="rust">Rust</option><option value="forest">Forest</option><option value="graphite">Graphite</option></select></div>
+            <div class="ui-field"><label class="ui-label" for="demo-dir">Direction</label>
+              <select class="ui-select" id="demo-dir" data-demo-dir><option value="ltr">Left to right</option><option value="rtl">Right to left</option></select>
+              <p class="ui-hint">Gallery only; not stored.</p></div>
+          </div>
+          <div><button class="ui-button" type="button" data-demo-reset>Reset appearance</button></div>
+        </section>
+
+        <!-- Actions -->
+        <section id="actions" class="ui-section" aria-labelledby="actions-h">
+          <h2 id="actions-h">Actions</h2>
+          <p class="ui-muted ui-measure">One primary action per task region. Neutral buttons for the rest, quiet buttons in dense toolbars. Hover styles apply to fine pointers only.</p>
+          <div class="ui-actions">
+            <button class="ui-button" data-variant="primary" type="button">Save task</button>
+            <button class="ui-button" type="button">Cancel</button>
+            <button class="ui-button" data-variant="quiet" type="button">Skip</button>
+            <button class="ui-button" data-variant="danger" type="button">Delete task</button>
+            <button class="ui-button" data-variant="quiet" data-tone="danger" type="button">Remove</button>
+          </div>
+          <h3>States</h3>
+          <div class="ui-actions">
+            <button class="ui-button" type="button" aria-pressed="false" data-demo-toggle>Pin (not pressed)</button>
+            <button class="ui-button" type="button" aria-pressed="true" data-demo-toggle>Pin (pressed)</button>
+            <button class="ui-button" data-variant="primary" type="button" disabled>Disabled</button>
+            <button class="ui-button" type="button" aria-disabled="true" aria-describedby="why-off">Unavailable</button>
+            <button class="ui-button" data-variant="primary" type="button" aria-busy="true">Saving…</button>
+            <button class="ui-button" data-variant="primary" type="button" data-demo-pending>Try pending state</button>
+          </div>
+          <p class="ui-hint" id="why-off">Unavailable stays focusable so its reason can be read: you need edit access.</p>
+          <h3>Icon buttons, sizes and groups</h3>
+          <div class="ui-actions">
+            <button class="ui-button ui-icon-button" type="button" aria-label="Edit"><svg class="ui-icon" aria-hidden="true"><use href="../icons/sprite.svg#edit"/></svg></button>
+            <button class="ui-button ui-icon-button" data-variant="quiet" type="button" aria-label="Copy link"><svg class="ui-icon" aria-hidden="true"><use href="../icons/sprite.svg#copy"/></svg></button>
+            <button class="ui-button" type="button"><svg class="ui-icon" aria-hidden="true"><use href="../icons/sprite.svg#plus"/></svg>New task</button>
+            <button class="ui-button" data-size="sm" type="button">Small</button>
+            <div class="ui-button-group" role="group" aria-label="Text alignment">
+              <button class="ui-button" type="button" aria-pressed="true">Start</button>
+              <button class="ui-button" type="button" aria-pressed="false">Center</button>
+              <button class="ui-button" type="button" aria-pressed="false">End</button>
+            </div>
+          </div>
+          <p>A link looks like a link: <a href="#forms">jump to forms</a>. Links navigate; buttons act.</p>
+        </section>
+
+        <!-- Forms -->
+        <section id="forms" class="ui-section" aria-labelledby="forms-h">
+          <h2 id="forms-h">Forms</h2>
+          <div class="ui-form" data-gallery-fields>
+            <div class="ui-form-row">
+              <div class="ui-field">
+                <label class="ui-label" for="g-name">Display name</label>
+                <p class="ui-hint" id="g-name-hint">Shown to people you share lists with.</p>
+                <input class="ui-input" id="g-name" name="name" autocomplete="nickname" aria-describedby="g-name-hint" value="Angad">
+              </div>
+              <div class="ui-field">
+                <label class="ui-label" for="g-email">Email <span class="ui-optional">(optional)</span></label>
+                <input class="ui-input" id="g-email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.org">
+              </div>
+            </div>
+            <div class="ui-form-row">
+              <div class="ui-field">
+                <label class="ui-label" for="g-ro">Device ID</label>
+                <input class="ui-input ui-mono" id="g-ro" readonly value="sol-7f3a9c21e04b">
+              </div>
+              <div class="ui-field">
+                <label class="ui-label" for="g-dis">Server address</label>
+                <input class="ui-input" id="g-dis" disabled value="Managed by Sol">
+              </div>
+            </div>
+            <div class="ui-field">
+              <label class="ui-label" for="g-err">Due date</label>
+              <p class="ui-field-error" id="g-err-error"><svg class="ui-icon" aria-hidden="true"><use href="../icons/sprite.svg#error"/></svg><span class="ui-visually-hidden">Error: </span>Due date must be today or later</p>
+              <input class="ui-input" id="g-err" type="date" aria-invalid="true" aria-describedby="g-err-error" value="2026-12-01">
+            </div>
+            <div class="ui-field">
+              <label class="ui-label" for="g-long">Long value</label>
+              <input class="ui-input" id="g-long" value="https://git.example.internal/apv/ritbox/commit/3f6c0e8b1a2d4c5e6f708192a3b4c5d6e7f80912">
+            </div>
+            <div class="ui-form-row">
+              <div class="ui-field">
+                <label class="ui-label" for="g-select">Repeat</label>
+                <select class="ui-select" id="g-select"><option>Never</option><option>Every day</option><option>Every weekday</option><option>Every week</option></select>
+              </div>
+              <div class="ui-field">
+                <label class="ui-label" for="g-file">Attachment <span class="ui-optional">(optional)</span></label>
+                <input class="ui-input" id="g-file" type="file">
+              </div>
+            </div>
+            <div class="ui-field">
+              <label class="ui-label" for="g-notes">Notes</label>
+              <textarea class="ui-textarea" id="g-notes">Grows with its content where the browser supports field-sizing.</textarea>
+            </div>
+            <div class="ui-form-row">
+              <fieldset class="ui-fieldset">
+                <legend>Priority</legend>
+                <label class="ui-check"><input type="radio" name="g-prio" value="low"><span>Low</span></label>
+                <label class="ui-check"><input type="radio" name="g-prio" value="normal" checked><span>Normal</span></label>
+                <label class="ui-check"><input type="radio" name="g-prio" value="high"><span>High <span class="ui-hint">Shown first in every list</span></span></label>
+                <label class="ui-check"><input type="radio" name="g-prio" value="x" disabled><span>Urgent (needs admin)</span></label>
+              </fieldset>
+              <fieldset class="ui-fieldset">
+                <legend>Sync</legend>
+                <label class="ui-check"><input class="ui-switch" type="checkbox" role="switch" checked><span>Sync over Sol</span></label>
+                <label class="ui-check"><input class="ui-switch" type="checkbox" role="switch"><span>Use mobile data</span></label>
+                <label class="ui-check"><input class="ui-switch" type="checkbox" role="switch" disabled><span>Background sync (not available here)</span></label>
+                <label class="ui-check"><input type="checkbox" checked><span>Notify me before due</span></label>
+              </fieldset>
+            </div>
+            <div class="ui-field">
+              <label class="ui-label" for="g-range">Reminder lead time</label>
+              <input class="ui-range" id="g-range" type="range" min="0" max="60" step="5" value="15" aria-describedby="g-range-out">
+              <output id="g-range-out" class="ui-hint" for="g-range">15 minutes</output>
+            </div>
+            <div class="ui-field">
+              <label class="ui-label" for="g-search">Search tasks</label>
+              <div class="ui-input-group">
+                <input class="ui-input" id="g-search" type="search" enterkeyhint="search">
+                <button class="ui-button" type="button">Search</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Validation -->
+        <section id="validation" class="ui-section" aria-labelledby="validation-h">
+          <h2 id="validation-h">Validation and error summary</h2>
+          <p class="ui-muted ui-measure">Submit empty to see the summary. Focus moves to it, each error links to its field, the page title gains "Error:" and your input stays. Without JavaScript the browser's own validation runs instead.</p>
+          <form class="ui-form ui-card" id="demo-form" data-ui-validate data-ui-async>
+            <div data-ui-error-summary hidden></div>
+            <div class="ui-field">
+              <label class="ui-label" for="v-title">Task title</label>
+              <input class="ui-input" id="v-title" name="title" required maxlength="120" autocomplete="off" data-ui-msg-value-missing="Enter a task title">
+            </div>
+            <div class="ui-field">
+              <label class="ui-label" for="v-email">Share with <span class="ui-optional">(optional)</span></label>
+              <p class="ui-hint" id="v-email-hint">An email address</p>
+              <input class="ui-input" id="v-email" name="email" type="email" autocomplete="email" aria-describedby="v-email-hint" data-ui-msg-type-mismatch="Enter an email address in the correct format, like name@example.org">
+            </div>
+            <fieldset class="ui-fieldset">
+              <legend>When is it due?</legend>
+              <label class="ui-check"><input type="radio" name="when" value="today" required data-ui-msg-value-missing="Select when the task is due"><span>Today</span></label>
+              <label class="ui-check"><input type="radio" name="when" value="week"><span>This week</span></label>
+            </fieldset>
+            <div class="ui-actions"><button class="ui-button" data-variant="primary" type="submit">Add task</button><button class="ui-button" type="reset">Clear</button></div>
+            <p class="ui-hint" data-demo-form-result role="status"></p>
+          </form>
+          <p class="ui-muted">Server-rendered summary (same markup, no script):</p>
+          <div class="ui-error-summary" role="region" aria-labelledby="static-sum-h" tabindex="-1">
+            <h2 id="static-sum-h">There is a problem</h2>
+            <ul><li><a href="#g-err">Due date must be today or later</a></li></ul>
+          </div>
+        </section>
+
+        <!-- Navigation -->
+        <section id="navigation" class="ui-section" aria-labelledby="navigation-h">
+          <h2 id="navigation-h">Navigation</h2>
+          <nav class="ui-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="#navigation">Files</a></li><li><a href="#navigation">Projects</a></li><li><span aria-current="page">sol-notes-2026-final-draft-with-a-long-name.md</span></li></ol></nav>
+          <h3>Tabs (in-page panels)</h3>
+          <div>
+            <div class="ui-tablist" role="tablist" aria-label="Task sections" data-ui-tabs>
+              <button role="tab" id="tab-a" aria-controls="panel-a" aria-selected="true">Details</button>
+              <button role="tab" id="tab-b" aria-controls="panel-b">Activity <span class="ui-badge">12</span></button>
+              <button role="tab" id="tab-c" aria-controls="panel-c">Attachments</button>
+            </div>
+            <div id="panel-a"><p>Arrow keys move between tabs; Enter or Space shows the panel.</p></div>
+            <div id="panel-b" hidden><p>12 changes in the last week.</p></div>
+            <div id="panel-c" hidden><div class="ui-empty"><h4>No attachments</h4><p>Files you attach to this task appear here.</p></div></div>
+          </div>
+          <h3>Tab links (change the URL)</h3>
+          <nav class="ui-tablinks" aria-label="Task filters"><a href="#navigation" aria-current="page">Open</a><a href="#navigation">Done</a><a href="#navigation">All</a></nav>
+          <h3>Navigation list</h3>
+          <div class="ui-nav gallery-narrow" aria-label="Example navigation" role="navigation">
+            <a href="#navigation" aria-current="page"><svg class="ui-icon" aria-hidden="true"><use href="../icons/sprite.svg#tasks"/></svg>Tasks<span class="ui-count">24</span></a>
+            <a href="#navigation"><svg class="ui-icon" aria-hidden="true"><use href="../icons/sprite.svg#calendar"/></svg>Calendar</a>
+            <a href="#navigation"><svg class="ui-icon" aria-hidden="true"><use href="../icons/sprite.svg#folder"/></svg>Files</a>
+          </div>
+          <h3>Pagination</h3>
+          <nav class="ui-pagination" aria-label="Pages">
+            <a href="#navigation" rel="prev"><svg class="ui-icon" aria-hidden="true" data-ui-flip><use href="../icons/sprite.svg#chevron-start"/></svg>Previous</a>
+            <a href="#navigation">1</a><a href="#navigation" aria-current="page">2</a><a href="#navigation">3</a><span aria-hidden="true">…</span><a href="#navigation">9</a>
+            <a href="#navigation" rel="next">Next<svg class="ui-icon" aria-hidden="true" data-ui-flip><use href="../icons/sprite.svg#chevron-end"/></svg></a>
+          </nav>
+          <h3>Disclosure</h3>
+          <div>
+            <details class="ui-disclosure"><summary>What does Sol sync?</summary><p>Only the lists you share. Notes stay on the device that wrote them.</p></details>
+            <details class="ui-disclosure" open><summary>Why is sync slow sometimes?</summary><p>Sol routes over Tor, so each request can take a few seconds.</p></details>
+          </div>
+          <h3>Bottom tab bar (compact widths)</h3>
+          <div class="gallery-phone">
+            <nav class="ui-tabbar" data-preview aria-label="Example app sections">
+              <a href="#navigation" aria-current="page"><svg class="ui-icon" aria-hidden="true"><use href="../icons/sprite.svg#tasks"/></svg>Tasks</a>
+              <a href="#navigation"><svg class="ui-icon" aria-hidden="true"><use href="../icons/sprite.svg#calendar"/></svg>Calendar</a>
+              <a href="#navigation"><svg class="ui-icon" aria-hidden="true"><use href="../icons/sprite.svg#folder"/></svg>Files</a>
+            </nav>
+          </div>
+        </section>
+
+        <!-- Overlays -->
+        <section id="overlays" class="ui-section" aria-labelledby="overlays-h">
+          <h2 id="overlays-h">Overlays</h2>
+          <div class="ui-actions">
+            <button class="ui-button" type="button" data-ui-dialog="edit-dialog">Rename list</button>
+            <button class="ui-button" data-variant="danger" type="button" data-demo-confirm>Delete list…</button>
+            <button class="ui-button" type="button" data-ui-dialog="filter-sheet"><svg class="ui-icon" aria-hidden="true"><use href="../icons/sprite.svg#filter"/></svg>Filters</button>
+            <button class="ui-button" type="button" data-ui-menu="demo-menu">Actions<svg class="ui-icon" aria-hidden="true"><use href="../icons/sprite.svg#chevron-down"/></svg></button>
+            <div class="ui-menu" id="demo-menu" role="menu" popover aria-label="Actions">
+              <button role="menuitem" data-value="rename" data-ui-dialog="edit-dialog">Rename…</button>
+              <button role="menuitem" data-value="duplicate">Duplicate</button>
+              <button role="menuitem" data-value="archive" aria-disabled="true">Archive (needs owner)</button>
+              <div role="separator"></div>
+              <div role="group" aria-labelledby="sort-label"><p class="ui-menu-label" id="sort-label">Sort by</p>
+                <button role="menuitemradio" aria-checked="true" data-value="due">Due date</button>
+                <button role="menuitemradio" aria-checked="false" data-value="title">Title</button>
+              </div>
+              <div role="separator"></div>
+              <button role="menuitem" data-value="delete" data-tone="danger">Delete</button>
+            </div>
+            <button class="ui-button ui-icon-button" type="button" data-ui-menu="end-menu" data-ui-align="end" aria-label="More actions"><svg class="ui-icon" aria-hidden="true"><use href="../icons/sprite.svg#more"/></svg></button>
+            <div class="ui-menu" id="end-menu" role="menu" popover aria-label="More actions">
+              <button role="menuitem">Copy link</button><button role="menuitem">Export as CSV</button>
+            </div>
+            <button class="ui-button" type="button" popovertarget="info-pop">What is this?</button>
+            <div class="ui-popover" id="info-pop" popover><p>A native popover: Escape and an outside click close it.</p></div>
+          </div>
+          <p class="ui-hint" data-demo-menu-result role="status"></p>
+        </section>
+
+        <!-- Feedback -->
+        <section id="feedback" class="ui-section" aria-labelledby="feedback-h">
+          <h2 id="feedback-h">Feedback</h2>
+          <div class="ui-alert" data-tone="info"><svg class="ui-icon" aria-hidden="true"><use href="../icons/sprite.svg#info"/></svg><p class="ui-alert-title">Sync runs over Tor</p><p>Saving can take a few seconds. You can keep working.</p></div>
+          <div class="ui-alert" data-tone="success"><svg class="ui-icon" aria-hidden="true"><use href="../icons/sprite.svg#success"/></svg><p class="ui-alert-title">List shared with Mira</p></div>
+          <div class="ui-alert" data-tone="warning"><svg class="ui-icon" aria-hidden="true"><use href="../icons/sprite.svg#offline"/></svg><p class="ui-alert-title">You're offline</p><p>Showing tasks as of 14:02. Changes save when the connection returns.</p></div>
+          <div class="ui-alert" data-tone="danger" role="alert"><svg class="ui-icon" aria-hidden="true"><use href="../icons/sprite.svg#error"/></svg><p class="ui-alert-title">Couldn't save "Pay rent"</p><p>The server didn't answer in time. Your changes are still here.</p><div class="ui-actions"><button class="ui-button" data-size="sm" type="button">Try again</button></div></div>
+          <div class="ui-cluster">
+            <span class="ui-status" data-tone="success">Synced</span><span class="ui-status" data-tone="pending">Saving</span><span class="ui-status" data-tone="warning">Stale</span><span class="ui-status" data-tone="danger">Failed</span><span class="ui-status">Draft</span>
+          </div>
+          <div class="ui-stack" data-gap="sm">
+            <label for="p1">Uploading backup (62%)</label><progress class="ui-progress" id="p1" max="100" value="62">62%</progress>
+            <label for="p2">Waiting for the server (unknown duration)</label><progress class="ui-progress" id="p2">Waiting</progress>
+            <p><span class="ui-spinner" aria-hidden="true"></span> <span>Loading inline content</span></p>
+          </div>
+          <div class="ui-stack" data-gap="sm" aria-hidden="true">
+            <span class="ui-skeleton" data-shape="line" data-w="60"></span>
+            <span class="ui-skeleton" data-shape="line" data-w="85"></span>
+            <span class="ui-skeleton" data-shape="line" data-w="40"></span>
+          </div>
+          <div class="ui-actions">
+            <button class="ui-button" type="button" data-demo-toast="plain">Show a toast</button>
+            <button class="ui-button" type="button" data-demo-toast="undo">Toast with Undo</button>
+            <button class="ui-button" type="button" data-demo-toast="error">Error toast</button>
+          </div>
+          <div class="ui-empty"><h3>No tasks due this week</h3><p>Tasks with a due date in the next 7 days appear here.</p><button class="ui-button" type="button">Add a task</button></div>
+        </section>
+
+        <!-- Content -->
+        <section id="content" class="ui-section" aria-labelledby="content-h">
+          <h2 id="content-h">Content</h2>
+          <div class="ui-grid">
+            <article class="ui-card ui-stack" data-gap="sm">
+              <div class="ui-cluster"><span class="ui-avatar" aria-hidden="true">MK</span><div><h3>Mira Kaur</h3><p class="ui-meta">Can edit · joined 3 Dec</p></div></div>
+              <p>A card holds one self-contained object. It is not a wrapper for every paragraph.</p>
+              <div class="ui-cluster"><span class="ui-badge">Shared</span><span class="ui-badge" data-tone="success">Verified</span><span class="ui-badge" data-tone="warning">Expires soon</span><span class="ui-badge" data-tone="danger">Revoked</span></div>
+            </article>
+            <div class="ui-stack" data-gap="sm">
+              <dl class="ui-dl ui-detail-body"><dt>Created</dt><dd>15 Dec 2026, 09:14 PST</dd><dt>Device</dt><dd class="ui-mono">arch-desktop</dd><dt>Size</dt><dd class="ui-num">1,204,331 bytes</dd></dl>
+              <p>Press <kbd class="ui-kbd">Ctrl</kbd> + <kbd class="ui-kbd">K</kbd> to search. Inline <code>sol pair --device phone</code> code.</p>
+            </div>
+          </div>
+          <pre class="ui-code"><code>git clone sol://ritbox.local/apv/ui-kit.git
+cd ui-kit &amp;&amp; go test ./...</code></pre>
+          <p class="ui-break">Unbroken strings wrap: 0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c4b5a69788796a5b4c3d2e1f0</p>
+          <p lang="ar" dir="rtl">نص عربي مختلط مع English داخل الجملة.</p>
+          <p lang="ja">日本語のテキストも折り返されます。長い行でもレイアウトが崩れないことを確認します。</p>
+        </section>
+
+        <!-- Collections -->
+        <section id="collections" class="ui-section" aria-labelledby="collections-h">
+          <h2 id="collections-h">Collections</h2>
+          <div data-ui-selection data-ui-count-template="{n} selected">
+            <div class="ui-toolbar" data-ui-toolbar>
+              <label class="ui-row-select" title="Select all"><input type="checkbox" data-ui-select-all aria-label="Select all tasks"></label>
+              <div class="ui-search"><svg class="ui-icon" aria-hidden="true"><use href="../icons/sprite.svg#search"/></svg><input class="ui-input" type="search" aria-label="Filter tasks"></div>
+              <button class="ui-button" type="button">Sort</button>
+            </div>
+            <div class="ui-bulkbar" data-ui-bulkbar role="region" aria-label="Selection actions" hidden>
+              <span class="ui-bulkbar-count" data-ui-count></span>
+              <button class="ui-button" type="button" data-ui-needs-selection>Mark done</button>
+              <button class="ui-button" data-variant="danger" type="button" data-ui-needs-selection>Delete</button>
+              <button class="ui-button" data-variant="quiet" type="button" data-ui-select-clear>Cancel</button>
+            </div>
+            <ul class="ui-list" aria-label="Tasks">
+              <li><div class="ui-row"><label class="ui-row-select"><input type="checkbox" data-ui-select-item value="1" aria-label="Select: Renew passport photos"></label><a class="ui-row-link" href="#collections"><span class="ui-row-main"><span class="ui-row-title">Renew passport photos</span><span class="ui-row-meta">Due Thu 17 Dec</span></span></a><span class="ui-row-end"><span class="ui-badge" data-tone="warning">Soon</span></span></div></li>
+              <li><div class="ui-row"><label class="ui-row-select"><input type="checkbox" data-ui-select-item value="2" aria-label="Select: Move Forgejo repos to Ritbox"></label><a class="ui-row-link" href="#collections" aria-current="page"><span class="ui-row-main"><span class="ui-row-title">Move Forgejo repos to Ritbox (current)</span><span class="ui-row-meta">No due date · 4 subtasks</span></span></a></div></li>
+              <li data-state="pending"><div class="ui-row"><label class="ui-row-select"><input type="checkbox" data-ui-select-item value="3" aria-label="Select: Back up APK signing keys"></label><a class="ui-row-link" href="#collections"><span class="ui-row-main"><span class="ui-row-title">Back up APK signing keys</span><span class="ui-row-meta"><span class="ui-status" data-tone="pending">Saving</span></span></span></a></div></li>
+              <li><div class="ui-row"><label class="ui-row-select"><input type="checkbox" data-ui-select-item value="4" aria-label="Select: long title"></label><a class="ui-row-link" href="#collections"><span class="ui-row-main"><span class="ui-row-title">Investigate why the Sol beta.6 SDK reconnect loop never backs off when the Tor circuit drops mid-handshake on Android</span><span class="ui-row-meta">Due 2 Jan 2027</span></span></a></div></li>
+            </ul>
+          </div>
+          <h3>Table</h3>
+          <div class="ui-table-wrap" role="region" aria-labelledby="devices-cap" tabindex="0">
+            <table class="ui-table" data-ui-sortable>
+              <caption id="devices-cap">Paired devices</caption>
+              <thead><tr><th scope="col" aria-sort="ascending"><button class="ui-sort" type="button">Device</button></th><th scope="col" aria-sort="none"><button class="ui-sort" type="button">Last seen</button></th><th scope="col" aria-sort="none" data-align="end"><button class="ui-sort" type="button">Data synced</button></th><th scope="col">Status</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">arch-desktop</th><td data-sort-value="2026-12-15T09:10">15 Dec, 09:10</td><td data-align="end" data-sort-value="1204">1,204 MB</td><td><span class="ui-status" data-tone="success">Online</span></td></tr>
+                <tr><th scope="row">pixel-phone</th><td data-sort-value="2026-12-14T22:41">14 Dec, 22:41</td><td data-align="end" data-sort-value="318">318 MB</td><td><span class="ui-status" data-tone="warning">Stale</span></td></tr>
+                <tr><th scope="row">homeserver</th><td data-sort-value="2026-12-15T09:12">15 Dec, 09:12</td><td data-align="end" data-sort-value="20480">20,480 MB</td><td><span class="ui-status" data-tone="success">Online</span></td></tr>
+                <tr><th scope="row">old-thinkpad-with-a-very-long-hostname</th><td data-sort-value="2026-10-02T11:00">2 Oct, 11:00</td><td data-align="end" data-sort-value="0">0 MB</td><td><span class="ui-status" data-tone="danger">Revoked</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Empty collection</h3>
+          <ul class="ui-list" aria-label="Archived tasks"></ul>
+          <div class="ui-empty"><h4>Nothing archived</h4><p>Archived tasks stay here for 30 days.</p></div>
+        </section>
+
+        <!-- Icons -->
+        <section id="icons" class="ui-section" aria-labelledby="icons-h">
+          <h2 id="icons-h">Icons</h2>
+          <p class="ui-muted">Original, MIT-licensed, 24 px grid. Decorative by default; text carries meaning.</p>
+          <ul class="gallery-icons" data-gallery-icons></ul>
+        </section>
+
+        <!-- State matrix -->
+        <section id="states" class="ui-section" aria-labelledby="states-h">
+          <h2 id="states-h">State matrix</h2>
+          <p class="ui-muted ui-measure">Y = shown in this gallery, – = not applicable, R = roadmap (not built). Hover applies to fine pointers only.</p>
+          <div class="ui-table-wrap" role="region" aria-labelledby="matrix-cap" tabindex="0">
+            <table class="ui-table">
+              <caption id="matrix-cap">States per component</caption>
+              <thead><tr><th scope="col">Component</th><th scope="col">Default</th><th scope="col">Hover</th><th scope="col">Focus</th><th scope="col">Pressed / selected</th><th scope="col">Disabled</th><th scope="col">Read-only</th><th scope="col">Loading</th><th scope="col">Error</th><th scope="col">Empty</th><th scope="col">Expanded</th><th scope="col">Offline / stale</th><th scope="col">Overflow</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Button</th><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td>–</td><td>Y</td><td>–</td><td>–</td><td>–</td><td>–</td><td>Y (wraps)</td></tr>
+                <tr><th scope="row">Text input</th><td>Y</td><td>–</td><td>Y</td><td>–</td><td>Y</td><td>Y</td><td>–</td><td>Y</td><td>Y</td><td>–</td><td>–</td><td>Y</td></tr>
+                <tr><th scope="row">Checkbox, radio, switch</th><td>Y</td><td>–</td><td>Y</td><td>Y</td><td>Y</td><td>–</td><td>–</td><td>Y</td><td>–</td><td>–</td><td>–</td><td>Y</td></tr>
+                <tr><th scope="row">Menu</th><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td>–</td><td>–</td><td>–</td><td>–</td><td>Y</td><td>–</td><td>Y (scrolls)</td></tr>
+                <tr><th scope="row">Dialog, sheet</th><td>Y</td><td>–</td><td>Y</td><td>–</td><td>–</td><td>–</td><td>Y (flow)</td><td>Y (flow)</td><td>–</td><td>Y</td><td>–</td><td>Y (scrolls)</td></tr>
+                <tr><th scope="row">Tabs</th><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td>–</td><td>–</td><td>–</td><td>–</td><td>Y</td><td>–</td><td>–</td><td>Y (scrolls)</td></tr>
+                <tr><th scope="row">List and bulk bar</th><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td>–</td><td>–</td><td>Y</td><td>Y (flow)</td><td>Y</td><td>–</td><td>Y (flow)</td><td>Y</td></tr>
+                <tr><th scope="row">Table</th><td>Y</td><td>–</td><td>Y</td><td>Y (sorted)</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>Y</td><td>Y (scrolls)</td></tr>
+                <tr><th scope="row">Alert, toast, status</th><td>Y</td><td>–</td><td>Y</td><td>–</td><td>–</td><td>–</td><td>Y</td><td>Y</td><td>–</td><td>–</td><td>Y</td><td>Y</td></tr>
+                <tr><th scope="row">Tooltip, combobox, data grid, tree, carousel, chart, split pane, command palette</th><td>R</td><td>R</td><td>R</td><td>R</td><td>R</td><td>R</td><td>R</td><td>R</td><td>R</td><td>R</td><td>R</td><td>R</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</div>
+
+<dialog class="ui-dialog" id="appearance" data-ui-sheet aria-labelledby="appearance-dlg-h">
+  <div class="ui-dialog-header"><h2 id="appearance-dlg-h">Appearance</h2><button class="ui-button ui-icon-button" data-variant="quiet" type="button" data-ui-close aria-label="Close"><svg class="ui-icon" aria-hidden="true"><use href="../icons/sprite.svg#close"/></svg></button></div>
+  <div class="ui-dialog-body">
+    <p>The same controls live in the <a href="#appearance-section" data-ui-close>Appearance section</a>. Your choice is stored on this device only.</p>
+  </div>
+</dialog>
+
+<dialog class="ui-dialog" id="nav-sheet" data-ui-sheet="start" data-ui-light-dismiss aria-labelledby="nav-sheet-h">
+  <div class="ui-dialog-header"><h2 id="nav-sheet-h">Sections</h2><button class="ui-button ui-icon-button" data-variant="quiet" type="button" data-ui-close aria-label="Close"><svg class="ui-icon" aria-hidden="true"><use href="../icons/sprite.svg#close"/></svg></button></div>
+  <div class="ui-dialog-body"><nav class="ui-nav" aria-label="Gallery sections" data-gallery-nav-copy></nav></div>
+</dialog>
+
+<dialog class="ui-dialog" id="edit-dialog" data-ui-guard aria-labelledby="edit-dialog-h">
+  <form method="dialog" class="ui-dialog-content">
+    <div class="ui-dialog-header"><h2 id="edit-dialog-h">Rename list</h2><button class="ui-button ui-icon-button" data-variant="quiet" type="button" data-ui-close aria-label="Close"><svg class="ui-icon" aria-hidden="true"><use href="../icons/sprite.svg#close"/></svg></button></div>
+    <div class="ui-dialog-body">
+      <div class="ui-field"><label class="ui-label" for="rename-input">List name</label><input class="ui-input" id="rename-input" name="name" value="Errands" autofocus></div>
+      <p class="ui-hint">Edit the name, then press Escape: you'll be asked before your edit is discarded.</p>
+    </div>
+    <div class="ui-dialog-footer"><button class="ui-button" type="button" data-ui-close>Cancel</button><button class="ui-button" data-variant="primary" value="save">Save name</button></div>
+  </form>
+</dialog>
+
+<dialog class="ui-dialog" id="filter-sheet" data-ui-sheet aria-labelledby="filter-sheet-h">
+  <form method="dialog" class="ui-dialog-content">
+    <div class="ui-dialog-header"><h2 id="filter-sheet-h">Filters</h2><button class="ui-button ui-icon-button" data-variant="quiet" type="button" data-ui-close aria-label="Close"><svg class="ui-icon" aria-hidden="true"><use href="../icons/sprite.svg#close"/></svg></button></div>
+    <div class="ui-dialog-body">
+      <fieldset class="ui-fieldset"><legend>Status</legend><label class="ui-check"><input type="checkbox" checked><span>Open</span></label><label class="ui-check"><input type="checkbox"><span>Done</span></label></fieldset>
+      <div class="ui-field"><label class="ui-label" for="f-list">List</label><select class="ui-select" id="f-list"><option>All lists</option><option>Errands</option><option>Sol</option></select></div>
+    </div>
+    <div class="ui-dialog-footer"><button class="ui-button" type="button" data-ui-close>Cancel</button><button class="ui-button" data-variant="primary" value="apply">Apply filters</button></div>
+  </form>
+</dialog>
+</body>
+</html>

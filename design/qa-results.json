@@ -1,0 +1,704 @@
+{
+  "date": "2026-12-15T02:45:44.380Z",
+  "browser": "Chromium (headless, @sparticuz/chromium 158)",
+  "puppeteer": "26.1.0",
+  "total": 139,
+  "failed": 0,
+  "results": [
+    {
+      "name": "axe: gallery light",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe: gallery dark",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe: gallery compact + larger text",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe: gallery dark rust",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe: flow light",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe: flow dark",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe: gallery right-to-left",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe: flow with task open, offline and errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe: flow settings sheet open",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe: flow new task dialog open",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe: gallery menu open",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe: gallery confirm dialog open",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard: Enter opens the menu and focuses the first item",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"Rename…\",\"role\":\"menuitem\",\"id\":\"\"}"
+    },
+    {
+      "name": "keyboard: trigger reports aria-expanded=true",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard: ArrowDown moves to the next item",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"Duplicate\",\"role\":\"menuitem\",\"id\":\"\"}"
+    },
+    {
+      "name": "keyboard: End moves to the last item",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"Delete\",\"role\":\"menuitem\",\"id\":\"\"}"
+    },
+    {
+      "name": "keyboard: arrows wrap around",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"Rename…\",\"role\":\"menuitem\",\"id\":\"\"}"
+    },
+    {
+      "name": "keyboard: typing a letter jumps to a matching item",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"Duplicate\",\"role\":\"menuitem\",\"id\":\"\"}"
+    },
+    {
+      "name": "keyboard: Escape closes the menu and returns focus",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"Actions\",\"role\":null,\"id\":\"\"}"
+    },
+    {
+      "name": "keyboard: Enter on an item runs it",
+      "pass": true,
+      "detail": "Chose \"Duplicate\""
+    },
+    {
+      "name": "keyboard: menu item opens its dialog",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard: dialog focuses its autofocus field",
+      "pass": true,
+      "detail": "{\"tag\":\"INPUT\",\"text\":\"\",\"role\":null,\"id\":\"rename-input\"}"
+    },
+    {
+      "name": "keyboard: Escape on an untouched dialog closes it and returns focus to the menu trigger",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"Actions\",\"role\":null,\"id\":\"\"}"
+    },
+    {
+      "name": "keyboard: Escape on an edited dialog asks before discarding",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard: Keep editing keeps the dialog open",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard: Tab stays inside the open dialog",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard: ArrowRight moves between tabs",
+      "pass": true,
+      "detail": "{\"tag\":\"BUTTON\",\"text\":\"Activity 12\",\"role\":\"tab\",\"id\":\"tab-b\"}"
+    },
+    {
+      "name": "keyboard: manual activation leaves the panel until Enter",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard: Enter shows the tab panel",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard: Home moves to the first tab",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "form: invalid submit focuses the error summary",
+      "pass": true,
+      "detail": "{\"tag\":\"DIV\",\"text\":\"There is a problemEnter a task titleSelect when the task is \",\"role\":\"region\",\"id\":\"\"}"
+    },
+    {
+      "name": "form: summary lists every error in order",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "form: fields carry aria-invalid and a described error",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "form: type mismatch uses the custom message",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "toast: action toast is announced politely and offers Undo",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "toast: toast with an action stays until dismissed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "selection: shift-click selects a range and the bulk bar counts it",
+      "pass": true,
+      "detail": "1 selected"
+    },
+    {
+      "name": "selection: Escape clears the selection",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "sort: clicking a header sorts and sets aria-sort",
+      "pass": true,
+      "detail": "old-thinkpad-with-a-very-long-hostname,pixel-phone,arch-desktop,homeserver"
+    },
+    {
+      "name": "popover: Escape closes it",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "host back: uiDismissTop closes the top sheet",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "gallery: no console errors during keyboard checks",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: loads and lists open tasks",
+      "pass": true,
+      "detail": "5 tasks"
+    },
+    {
+      "name": "flow: shows when data was updated",
+      "pass": true,
+      "detail": "Updated 02:44 AM"
+    },
+    {
+      "name": "flow: opening a task puts it in the URL",
+      "pass": true,
+      "detail": "?task=3"
+    },
+    {
+      "name": "flow: focus moves to the task heading",
+      "pass": true,
+      "detail": "{\"tag\":\"H2\",\"text\":\"Edit task\",\"role\":null,\"id\":\"\"}"
+    },
+    {
+      "name": "flow: page title names the task",
+      "pass": true,
+      "detail": "Back up APK signing keys · Tasks · UI kit example"
+    },
+    {
+      "name": "flow: empty title shows the error summary and focuses it",
+      "pass": true,
+      "detail": "{\"tag\":\"DIV\",\"text\":\"There is a problemEnter a task title\",\"role\":\"region\",\"id\":\"\"}"
+    },
+    {
+      "name": "flow: page title gains \"Error:\"",
+      "pass": true,
+      "detail": "Error: Back up APK signing keys · Tasks · UI kit example"
+    },
+    {
+      "name": "flow: summary link moves focus to the field",
+      "pass": true,
+      "detail": "{\"tag\":\"INPUT\",\"text\":\"\",\"role\":null,\"id\":\"edit-title\"}"
+    },
+    {
+      "name": "flow: save shows a pending state",
+      "pass": true,
+      "detail": "true"
+    },
+    {
+      "name": "flow: saved title appears in the list",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: error summary cleared after a good save",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: failed save explains and keeps input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: failure alert takes focus",
+      "pass": true,
+      "detail": "{\"tag\":\"DIV\",\"text\":\"Couldn't save your changesThe server didn't answer in time. \",\"role\":\"alert\",\"id\":\"\"}"
+    },
+    {
+      "name": "flow: Try again saves",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: conflict shows both choices",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: Keep mine saves my version",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: server validation error shows in the summary",
+      "pass": true,
+      "detail": "There is a problemA task called \"Move Forgejo repos to Ritbox\" is already in Sol"
+    },
+    {
+      "name": "flow: leaving with unsaved edits asks first",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: Keep editing is focused by default",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: Escape keeps the edits",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: Discard changes navigates",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: offline banner appears",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: data marked as not up to date",
+      "pass": true,
+      "detail": "Not up to date. Last updated 02:44 AM"
+    },
+    {
+      "name": "flow: offline save says so and keeps input",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: retry after reconnecting saves",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: bulk bar shows the count",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: toolbar hides while selecting",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: mark done removes from Open optimistically",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: Undo brings them back",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: failed bulk update rolls back with Retry",
+      "pass": true,
+      "detail": "5 tasks / [\"2 tasks marked openUndo\",\"Couldn't update 1 task. The server didn't answer in time.Retry\"]"
+    },
+    {
+      "name": "flow: delete asks first with Cancel focused",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: delete then Undo restores",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: search filters and updates the URL",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: no results says so with a way out",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: Back restores the previous search",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: filter from URL survives reload",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: unknown task shows not found with a way back",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: new task dialog focuses the title",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: empty new task shows the summary",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: Escape with typed text asks before discarding",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: Keep editing keeps the dialog and text",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: created task opens in the detail",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow: failed refresh keeps data and offers Retry",
+      "pass": true,
+      "detail": "Not up to date. Last updated 02:44 AM / 6 tasks"
+    },
+    {
+      "name": "flow: no console errors on wide screens",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow (390px): detail hidden until a task is chosen",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow (390px): detail replaces the list",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "flow (390px): Back returns focus to the task row",
+      "pass": true,
+      "detail": "{\"tag\":\"A\",\"text\":\"Back up APK signing keysSol · Due Wed, Dec 16\",\"role\":null,\"id\":\"\"}"
+    },
+    {
+      "name": "flow (390px): no console errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "contrast: light indigo (text 4.5:1, focus and control edges 3:1)",
+      "pass": true,
+      "detail": "min text 5.92"
+    },
+    {
+      "name": "contrast: light teal (text 4.5:1, focus and control edges 3:1)",
+      "pass": true,
+      "detail": "min text 5.92"
+    },
+    {
+      "name": "contrast: light plum (text 4.5:1, focus and control edges 3:1)",
+      "pass": true,
+      "detail": "min text 5.92"
+    },
+    {
+      "name": "contrast: light rust (text 4.5:1, focus and control edges 3:1)",
+      "pass": true,
+      "detail": "min text 5.92"
+    },
+    {
+      "name": "contrast: light forest (text 4.5:1, focus and control edges 3:1)",
+      "pass": true,
+      "detail": "min text 5.92"
+    },
+    {
+      "name": "contrast: light graphite (text 4.5:1, focus and control edges 3:1)",
+      "pass": true,
+      "detail": "min text 5.92"
+    },
+    {
+      "name": "contrast: dark indigo (text 4.5:1, focus and control edges 3:1)",
+      "pass": true,
+      "detail": "min text 6.94"
+    },
+    {
+      "name": "contrast: dark teal (text 4.5:1, focus and control edges 3:1)",
+      "pass": true,
+      "detail": "min text 6.94"
+    },
+    {
+      "name": "contrast: dark plum (text 4.5:1, focus and control edges 3:1)",
+      "pass": true,
+      "detail": "min text 6.94"
+    },
+    {
+      "name": "contrast: dark rust (text 4.5:1, focus and control edges 3:1)",
+      "pass": true,
+      "detail": "min text 6.94"
+    },
+    {
+      "name": "contrast: dark forest (text 4.5:1, focus and control edges 3:1)",
+      "pass": true,
+      "detail": "min text 6.94"
+    },
+    {
+      "name": "contrast: dark graphite (text 4.5:1, focus and control edges 3:1)",
+      "pass": true,
+      "detail": "min text 6.94"
+    },
+    {
+      "name": "no horizontal overflow: gallery 320px light",
+      "pass": true,
+      "detail": "{\"scroll\":0,\"bad\":[]}"
+    },
+    {
+      "name": "no horizontal overflow: gallery 390px light",
+      "pass": true,
+      "detail": "{\"scroll\":0,\"bad\":[]}"
+    },
+    {
+      "name": "no horizontal overflow: gallery 768px light",
+      "pass": true,
+      "detail": "{\"scroll\":0,\"bad\":[]}"
+    },
+    {
+      "name": "no horizontal overflow: gallery 1024px light",
+      "pass": true,
+      "detail": "{\"scroll\":0,\"bad\":[]}"
+    },
+    {
+      "name": "no horizontal overflow: gallery 1440px light",
+      "pass": true,
+      "detail": "{\"scroll\":0,\"bad\":[]}"
+    },
+    {
+      "name": "no horizontal overflow: gallery 320px dark",
+      "pass": true,
+      "detail": "{\"scroll\":0,\"bad\":[]}"
+    },
+    {
+      "name": "no horizontal overflow: gallery 390px dark",
+      "pass": true,
+      "detail": "{\"scroll\":0,\"bad\":[]}"
+    },
+    {
+      "name": "no horizontal overflow: gallery 768px dark",
+      "pass": true,
+      "detail": "{\"scroll\":0,\"bad\":[]}"
+    },
+    {
+      "name": "no horizontal overflow: gallery 1024px dark",
+      "pass": true,
+      "detail": "{\"scroll\":0,\"bad\":[]}"
+    },
+    {
+      "name": "no horizontal overflow: gallery 1440px dark",
+      "pass": true,
+      "detail": "{\"scroll\":0,\"bad\":[]}"
+    },
+    {
+      "name": "no horizontal overflow: flow 320px light",
+      "pass": true,
+      "detail": "{\"scroll\":0,\"bad\":[]}"
+    },
+    {
+      "name": "no horizontal overflow: flow 390px light",
+      "pass": true,
+      "detail": "{\"scroll\":0,\"bad\":[]}"
+    },
+    {
+      "name": "no horizontal overflow: flow 768px light",
+      "pass": true,
+      "detail": "{\"scroll\":0,\"bad\":[]}"
+    },
+    {
+      "name": "no horizontal overflow: flow 1024px light",
+      "pass": true,
+      "detail": "{\"scroll\":0,\"bad\":[]}"
+    },
+    {
+      "name": "no horizontal overflow: flow 1440px light",
+      "pass": true,
+      "detail": "{\"scroll\":0,\"bad\":[]}"
+    },
+    {
+      "name": "no horizontal overflow: flow 320px dark",
+      "pass": true,
+      "detail": "{\"scroll\":0,\"bad\":[]}"
+    },
+    {
+      "name": "no horizontal overflow: flow 390px dark",
+      "pass": true,
+      "detail": "{\"scroll\":0,\"bad\":[]}"
+    },
+    {
+      "name": "no horizontal overflow: flow 768px dark",
+      "pass": true,
+      "detail": "{\"scroll\":0,\"bad\":[]}"
+    },
+    {
+      "name": "no horizontal overflow: flow 1024px dark",
+      "pass": true,
+      "detail": "{\"scroll\":0,\"bad\":[]}"
+    },
+    {
+      "name": "no horizontal overflow: flow 1440px dark",
+      "pass": true,
+      "detail": "{\"scroll\":0,\"bad\":[]}"
+    },
+    {
+      "name": "no horizontal overflow: gallery at 200% text, 320px",
+      "pass": true,
+      "detail": "{\"scroll\":0,\"bad\":[]}"
+    },
+    {
+      "name": "no horizontal overflow: flow at 200% text, 320px",
+      "pass": true,
+      "detail": "{\"scroll\":0,\"bad\":[]}"
+    },
+    {
+      "name": "forced colours: buttons keep a visible border and focus outline",
+      "pass": true,
+      "detail": "{\"outline\":\"solid\",\"width\":\"3px\",\"border\":\"solid\"}"
+    },
+    {
+      "name": "reduced motion: durations drop to zero",
+      "pass": true,
+      "detail": "0ms"
+    },
+    {
+      "name": "v0 kit: existing browser tests",
+      "pass": true,
+      "detail": "TOTAL 316 checks, 316 passed, 0 failed"
+    },
+    {
+      "name": "axe: Go example list",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe: Go example edit",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Go example without JavaScript: server error summary with links, input kept",
+      "pass": true,
+      "detail": "Error: New task · Tasks"
+    },
+    {
+      "name": "Go example with JavaScript: summary shown before submit, no console errors",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "targets: interactive controls are at least 24 by 24 px (WCAG 2.5.8)",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "network: gallery and flow make no third-party requests",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "first view: flow HTML + CSS + JS + icons ≤ 100 KiB compressed",
+      "pass": true,
+      "detail": "41.5 KiB gzipped across 29 files (development build with @import; dist/ui.css is smaller)"
+    },
+    {
+      "name": "security: markup in user input renders as text",
+      "pass": true,
+      "detail": "{\"img\":0,\"text\":true}"
+    },
+    {
+      "name": "long list: 2,000 rows build and lay out in under 500 ms",
+      "pass": true,
+      "detail": "87 ms on this machine"
+    },
+    {
+      "name": "budget: dist/ui.css ≤ 30 KiB gzipped",
+      "pass": true,
+      "detail": "8.8 KiB gzipped, 45.6 KiB raw"
+    },
+    {
+      "name": "budget: all JS modules ≤ 40 KiB gzipped",
+      "pass": true,
+      "detail": "12.5 KiB gzipped, 42.7 KiB raw"
+    },
+    {
+      "name": "budget: icon sprite ≤ 12 KiB gzipped",
+      "pass": true,
+      "detail": "1.4 KiB gzipped"
+    }
+  ]
+}

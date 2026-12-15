@@ -1,0 +1,15 @@
+{
+  "name": "ui-kit-qa",
+  "private": true,
+  "description": "Development-only acceptance checks for the UI kit (axe, keyboard, flows, screenshots, budgets). Not shipped; the kit has no runtime dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "qa": "node run.mjs"
+  },
+  "devDependencies": {
+    "@sparticuz/chromium": "158.0.1",
+    "axe-core": "4.14.1",
+    "puppeteer-core": "26.1.0"
+  }
+}

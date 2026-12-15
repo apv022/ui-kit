@@ -1,0 +1,60 @@
+@layer ui.components {
+  .ui-skip { position:absolute; inset-inline-start:var(--ui-p-space-2); inset-block-start:var(--ui-p-space-2); z-index:var(--ui-z-toast); padding:var(--ui-p-space-2) var(--ui-p-space-4); border-radius:var(--ui-radius); background:var(--ui-surface); color:var(--ui-text); translate:0 -200%; }
+  .ui-skip:focus { translate:0 0; }
+
+  /* App bar: sticky, padded for the status bar inset; sets --ui-sticky-top so focus is never hidden under it. */
+  .ui-appbar { position:sticky; inset-block-start:0; z-index:var(--ui-z-sticky); background:var(--ui-appbar-bg); border-block-end:1px solid var(--ui-border); padding-block-start:var(--ui-inset-top); }
+  .ui-appbar > .ui-container { display:flex; align-items:center; gap:var(--ui-p-space-2); min-block-size:3.5rem; }
+  .ui-appbar-title { font-size:var(--ui-p-size-lg); font-weight:var(--ui-p-weight-bold); margin-inline-end:auto; min-inline-size:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .ui-appbar-title a { color:inherit; text-decoration:none; }
+  html:has(.ui-appbar) { --ui-sticky-top:calc(3.5rem + 1px + var(--ui-inset-top)); }
+
+  /* Vertical navigation: a list of links. Current page = aria-current="page". */
+  .ui-nav { display:flex; flex-direction:column; gap:2px; }
+  .ui-nav a { display:flex; align-items:center; gap:var(--ui-p-space-3); min-block-size:var(--ui-control); padding:var(--ui-p-space-2) var(--ui-p-space-3); border-radius:var(--ui-radius); color:var(--ui-text); text-decoration:none; }
+  .ui-nav a:hover { background:var(--ui-row-hover); }
+  .ui-nav a[aria-current="page"], .ui-nav a[aria-current="true"] { background:var(--ui-accent-soft); font-weight:var(--ui-p-weight-bold); box-shadow:inset 3px 0 0 var(--ui-accent); }
+  .ui-nav a[aria-current]:dir(rtl) { box-shadow:inset -3px 0 0 var(--ui-accent); }
+  .ui-nav-heading { margin-block:var(--ui-p-space-4) var(--ui-p-space-1); padding-inline:var(--ui-p-space-3); font-size:var(--ui-p-size-sm); font-weight:var(--ui-p-weight-bold); color:var(--ui-muted); }
+  .ui-nav .ui-count { margin-inline-start:auto; color:var(--ui-muted); font-variant-numeric:tabular-nums; }
+
+  /* Tabs (in-page panels only; tabs that change the URL are links in .ui-nav or .ui-tablinks). */
+  .ui-tablist, .ui-tablinks { display:flex; gap:var(--ui-p-space-1); border-block-end:1px solid var(--ui-border); overflow-x:auto; scrollbar-width:thin; overscroll-behavior-inline:contain; }
+  .ui-tablist [role="tab"], .ui-tablinks a { flex:none; display:inline-flex; align-items:center; gap:var(--ui-p-space-2); min-block-size:var(--ui-control); padding:var(--ui-p-space-2) var(--ui-p-space-3); border:0; border-block-end:3px solid transparent; background:none; color:var(--ui-muted); font-weight:var(--ui-p-weight-medium); text-decoration:none; }
+  .ui-tablist [role="tab"]:hover, .ui-tablinks a:hover { color:var(--ui-text); }
+  .ui-tablist [role="tab"][aria-selected="true"], .ui-tablinks a[aria-current] { color:var(--ui-text); border-block-end-color:var(--ui-accent); }
+  .ui-tablist [role="tab"]:focus-visible, .ui-tablinks a:focus-visible { outline-offset:-3px; }
+  [role="tabpanel"] { padding-block:var(--ui-p-space-4); }
+
+  .ui-breadcrumb ol { display:flex; flex-wrap:wrap; gap:var(--ui-p-space-1) var(--ui-p-space-2); margin:0; padding:0; list-style:none; font-size:var(--ui-p-size-sm); }
+  .ui-breadcrumb li + li::before { content:"/"; margin-inline-end:var(--ui-p-space-2); color:var(--ui-muted); }
+  .ui-breadcrumb a { color:var(--ui-muted); }
+  .ui-breadcrumb [aria-current] { color:var(--ui-text); font-weight:var(--ui-p-weight-medium); }
+
+  .ui-pagination { display:flex; flex-wrap:wrap; gap:var(--ui-p-space-2); align-items:center; }
+  .ui-pagination a, .ui-pagination span { display:inline-flex; align-items:center; justify-content:center; gap:var(--ui-p-space-1); min-block-size:var(--ui-control); min-inline-size:var(--ui-control); padding-inline:var(--ui-p-space-3); border-radius:var(--ui-radius); color:var(--ui-text); text-decoration:none; font-variant-numeric:tabular-nums; }
+  .ui-pagination a:hover { background:var(--ui-row-hover); }
+  .ui-pagination [aria-current="page"] { background:var(--ui-accent); color:var(--ui-on-accent); font-weight:var(--ui-p-weight-bold); }
+
+  /* Bottom tab bar: compact widths only, few peer destinations, padded for the gesture inset. */
+  .ui-tabbar { position:sticky; inset-block-end:0; z-index:var(--ui-z-sticky); display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); background:var(--ui-surface); border-block-start:1px solid var(--ui-border); padding-block-end:var(--ui-inset-bottom); padding-inline:var(--ui-inset-left) var(--ui-inset-right); }
+  .ui-tabbar a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-block-size:3.5rem; padding:var(--ui-p-space-1); color:var(--ui-muted); text-decoration:none; font-size:.8125rem; font-weight:var(--ui-p-weight-medium); }
+  .ui-tabbar a[aria-current] { color:var(--ui-accent); }
+  .ui-tabbar a[aria-current] .ui-icon { stroke-width:2.25; }
+  html:has(.ui-tabbar:not([data-preview])) { --ui-sticky-bottom:calc(3.5rem + 1px + var(--ui-inset-bottom)); }
+  @media (min-width:52.5rem) { .ui-tabbar { display:none; } html:has(.ui-tabbar:not([data-preview])) { --ui-sticky-bottom:0px; } }
+
+  /* Disclosure and accordion: native <details>. */
+  .ui-disclosure { border-block-end:1px solid var(--ui-border); }
+  .ui-disclosure > summary { display:flex; align-items:center; gap:var(--ui-p-space-2); min-block-size:var(--ui-control); padding-block:var(--ui-p-space-2); cursor:pointer; font-weight:var(--ui-p-weight-medium); list-style:none; }
+  .ui-disclosure > summary::-webkit-details-marker { display:none; }
+  .ui-disclosure > summary::before { content:""; flex:none; inline-size:.5rem; block-size:.5rem; border:solid currentColor; border-width:0 2px 2px 0; rotate:-45deg; transition:rotate var(--ui-dur-fast) var(--ui-ease); margin-inline:.25rem .5rem; }
+  .ui-disclosure > summary:dir(rtl)::before { rotate:135deg; }
+  .ui-disclosure[open] > summary::before { rotate:45deg; }
+  .ui-disclosure > :not(summary) { padding-block-end:var(--ui-p-space-4); }
+
+  @media (forced-colors:active) {
+    .ui-nav a[aria-current] { outline:2px solid Highlight; }
+    .ui-tablist [role="tab"][aria-selected="true"], .ui-tablinks a[aria-current] { border-block-end-color:Highlight; }
+  }
+}

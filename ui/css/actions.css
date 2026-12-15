@@ -1,0 +1,55 @@
+@layer ui.components {
+  /* Button. Default is the neutral secondary action; one primary per task region. */
+  .ui-button {
+    display:inline-flex; align-items:center; justify-content:center; gap:var(--ui-p-space-2);
+    min-block-size:var(--ui-control); min-inline-size:var(--ui-control);
+    padding:var(--ui-p-space-2) var(--ui-p-space-4);
+    border:1px solid transparent; border-radius:var(--ui-radius);
+    background:var(--ui-button-bg); color:var(--ui-button-text);
+    font-weight:var(--ui-p-weight-medium); line-height:1.25; text-align:center; text-decoration:none;
+    cursor:pointer; user-select:none; -webkit-tap-highlight-color:transparent;
+    transition:background-color var(--ui-dur-fast) var(--ui-ease), color var(--ui-dur-fast) var(--ui-ease);
+  }
+  .ui-button[data-variant="primary"] { --ui-button-bg:var(--ui-accent); --ui-button-bg-hover:color-mix(in srgb, var(--ui-accent) 86%, var(--ui-text)); --ui-button-text:var(--ui-on-accent); }
+  .ui-button[data-variant="danger"] { --ui-button-bg:var(--ui-danger); --ui-button-bg-hover:color-mix(in srgb, var(--ui-danger) 86%, var(--ui-text)); --ui-button-text:var(--ui-on-danger); }
+  .ui-button[data-variant="quiet"] { --ui-button-bg:transparent; --ui-button-bg-hover:var(--ui-surface-2); }
+  .ui-button[data-variant="quiet"][data-tone="danger"] { --ui-button-text:var(--ui-danger); }
+  @media (hover:hover) and (pointer:fine) {
+    .ui-button:hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) { background:var(--ui-button-bg-hover); }
+  }
+  .ui-button:active:not(:disabled, [aria-disabled="true"]) { background:var(--ui-button-bg-hover); }
+  .ui-button[aria-pressed="true"] { --ui-button-bg:var(--ui-accent-soft); --ui-button-text:var(--ui-text); box-shadow:inset 0 0 0 1px var(--ui-accent); }
+  .ui-button:disabled, .ui-button[aria-disabled="true"] { opacity:.55; cursor:not-allowed; }
+  /* Pending: keeps its label and width; a spinner replaces nothing so geometry stays stable. */
+  .ui-button[aria-busy="true"] { cursor:progress; }
+  .ui-button[aria-busy="true"]::before {
+    content:""; inline-size:1em; block-size:1em; border-radius:50%;
+    border:2px solid currentColor; border-inline-end-color:transparent;
+    animation:ui-spin .8s linear infinite;
+  }
+  .ui-button[aria-busy="true"] > .ui-icon { display:none; }
+  .ui-button[data-size="sm"] { min-block-size:max(32px, calc(var(--ui-control) - 12px)); padding-inline:var(--ui-p-space-3); font-size:var(--ui-p-size-sm); }
+  .ui-button[data-block] { inline-size:100%; }
+
+  .ui-icon-button { padding:0; inline-size:var(--ui-control); min-inline-size:var(--ui-control); }
+  .ui-icon-button > .ui-icon { inline-size:1.25rem; block-size:1.25rem; }
+
+  /* Group: related actions joined; wraps on narrow screens rather than overflowing. */
+  .ui-button-group { display:inline-flex; flex-wrap:wrap; gap:1px; border-radius:var(--ui-radius); background:var(--ui-border); }
+  .ui-button-group > .ui-button { border-radius:0; }
+  .ui-button-group > .ui-button:first-child { border-start-start-radius:var(--ui-radius); border-end-start-radius:var(--ui-radius); }
+  .ui-button-group > .ui-button:last-child { border-start-end-radius:var(--ui-radius); border-end-end-radius:var(--ui-radius); }
+
+  .ui-actions { display:flex; flex-wrap:wrap; gap:var(--ui-p-space-2); align-items:center; }
+  .ui-actions[data-align="end"] { justify-content:flex-end; }
+  @media (max-width:37.49rem) { .ui-actions[data-stack-compact] { flex-direction:column; align-items:stretch; } }
+
+  @keyframes ui-spin { to { transform:rotate(1turn); } }
+  @media (prefers-reduced-motion:reduce) { .ui-button[aria-busy="true"]::before { animation-duration:2.4s; } }
+
+  @media (forced-colors:active) {
+    .ui-button { border-color:ButtonText; }
+    .ui-button[data-variant="primary"] { border-width:2px; }
+    .ui-button[aria-pressed="true"] { outline:2px solid Highlight; }
+  }
+}

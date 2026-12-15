@@ -1,5 +1,20 @@
 # Tasks
 
+## v1 (`ui/`), built 2026-12-15 against UI-KIT-SPEC.md
+
+Done: design brief, research and decisions; tokens (light, dark, two densities, three text sizes, six accents); layered CSS bundled to `ui/dist/ui.css`; 13 ES modules; 38 icons; gallery with a state matrix; Tasks example flow (URL state, search, filters, bulk actions with confirm and undo, validation, server errors, edit conflicts, unsaved-changes guard, offline and stale states); Go package, bundler, static server and a server-rendered example that works without JavaScript; README, CHANGELOG, MIT licence, dependency inventory. Checks: 139 of 139 browser checks in headless Chromium, `go test ./...`, v0 suite 316 of 316. Evidence and gaps in `design/qa.md`.
+
+Open:
+1. Verify in Firefox, Safari and WebKit, and Android WebView on a phone (touch, on-screen keyboard, safe areas, rotation, system back through `dismissTop()`).
+2. Manual screen-reader pass (TalkBack, Orca or NVDA; VoiceOver when a Mac or iPhone is available).
+3. APV to decide: keep the npm-based check harness in `tools/qa` (development only, never shipped), or replace it.
+4. APV to decide: licence for `ui/` (MIT drafted with "Copyright (c) 2026 APV").
+5. Pilot v1 in one real app (Tasks or Raygent), then write a v1 Sol adapter mapping Sol appearance onto the semantic tokens.
+6. Remove v0 (`kit/`, `playbook/`, `demo/`, `tests/`) once no app uses it; APV's call.
+7. Not built yet (decisions D12): combobox, multi-select, data grid, tree, timeline, carousel, charts, resizable panes, command palette, scripted tooltips, native Android and iOS hosts, service worker.
+
+# v0
+
 ## Verified state (2026-12-13, desktop Chromium headless shell only)
 Flat surfaces: buttons, chips, status and the Raygent dock use neutral fills; hairlines remain only on lists, menus and rails. Three separate tokens: `--ui-line` (passive dividers), `--ui-boundary` (input boundaries, 3:1) and `--ui-focus` (one ring; the composer shows its ring on the container, not on the textarea too). Accent only for primary actions, selection and focus. Accent presets (`kit/sol-accents.css`: indigo default, teal, plum, rust, forest, graphite) set `data-ui-accent` on the root; the demo has a picker and Reset in the More actions menu and stores only the preset name. `playbook/` is the pick-and-choose catalog (spacing, type, forms, lists, menus, dialogs, selection, states, accent, checklist) plus a non-Sol example app (`playbook/app/`, one optional kit helper).
 

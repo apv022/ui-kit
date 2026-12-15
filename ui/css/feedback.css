@@ -1,0 +1,66 @@
+@layer ui.components {
+  /* Inline message. Tone is carried by an icon and a heading or prefix too, never by colour alone. */
+  .ui-alert { display:grid; grid-template-columns:auto minmax(0,1fr); gap:var(--ui-p-space-1) var(--ui-p-space-3); align-items:start; padding:var(--ui-p-space-3) var(--ui-p-space-4); border-radius:var(--ui-radius); background:var(--ui-surface-2); color:var(--ui-text); border-inline-start:4px solid var(--ui-alert-edge, var(--ui-boundary)); }
+  .ui-alert > .ui-icon { color:var(--ui-alert-edge, var(--ui-muted)); margin-block-start:.15em; }
+  .ui-alert > :not(.ui-icon) { grid-column:2; }
+  .ui-alert-title { font-weight:var(--ui-p-weight-bold); }
+  .ui-alert .ui-actions { margin-block-start:var(--ui-p-space-2); }
+  .ui-alert[data-tone="info"] { --ui-alert-edge:var(--ui-accent); background:var(--ui-accent-soft); }
+  .ui-alert[data-tone="success"] { --ui-alert-edge:var(--ui-success); background:var(--ui-success-soft); }
+  .ui-alert[data-tone="warning"] { --ui-alert-edge:var(--ui-warning); background:var(--ui-warning-soft); }
+  .ui-alert[data-tone="danger"] { --ui-alert-edge:var(--ui-danger); background:var(--ui-danger-soft); }
+
+  /* Status indicator: dot + text label. */
+  .ui-status { display:inline-flex; align-items:center; gap:var(--ui-p-space-2); font-size:var(--ui-p-size-sm); color:var(--ui-muted); }
+  .ui-status:empty { display:none; }
+  .ui-status::before { content:""; flex:none; inline-size:.625rem; block-size:.625rem; border-radius:50%; background:var(--ui-status, var(--ui-boundary)); }
+  .ui-status[data-tone="success"] { --ui-status:var(--ui-success); }
+  .ui-status[data-tone="warning"] { --ui-status:var(--ui-warning); }
+  .ui-status[data-tone="danger"] { --ui-status:var(--ui-danger); }
+  .ui-status[data-tone="info"] { --ui-status:var(--ui-accent); }
+  .ui-status[data-tone="pending"]::before { background:none; border:2px solid var(--ui-muted); border-inline-end-color:transparent; animation:ui-spin 1s linear infinite; }
+
+  /* Progress: native <progress>. Without a value it is indeterminate; never fake a percentage. */
+  .ui-progress { appearance:none; inline-size:100%; block-size:.5rem; border:0; border-radius:var(--ui-p-radius-full); background:var(--ui-surface-3); overflow:hidden; color:var(--ui-accent); }
+  .ui-progress::-webkit-progress-bar { background:var(--ui-surface-3); }
+  .ui-progress::-webkit-progress-value { background:var(--ui-accent); border-radius:inherit; }
+  .ui-progress::-moz-progress-bar { background:var(--ui-accent); border-radius:inherit; }
+  .ui-progress:indeterminate { background:linear-gradient(90deg, var(--ui-surface-3) 0 30%, var(--ui-accent) 30% 55%, var(--ui-surface-3) 55%) 0 0 / 300% 100%; animation:ui-indeterminate 1.4s linear infinite; }
+  .ui-progress:indeterminate::-webkit-progress-bar { background:transparent; }
+  .ui-progress:indeterminate::-moz-progress-bar { background:transparent; }
+  @keyframes ui-indeterminate { from { background-position:100% 0; } to { background-position:0 0; } }
+
+  .ui-spinner { display:inline-block; inline-size:1.25rem; block-size:1.25rem; border-radius:50%; border:2px solid var(--ui-muted); border-inline-end-color:transparent; animation:ui-spin .8s linear infinite; vertical-align:middle; }
+
+  /* Skeleton: reserves the final geometry; shimmer only without reduced motion. */
+  .ui-skeleton { display:block; block-size:1em; border-radius:var(--ui-p-radius-sm); background:var(--ui-surface-3); }
+  .ui-skeleton[data-shape="line"] { block-size:.875em; margin-block:.3em; }
+  @media (prefers-reduced-motion:no-preference) {
+    .ui-skeleton { background:linear-gradient(90deg, var(--ui-surface-3) 0 40%, var(--ui-surface-2) 50%, var(--ui-surface-3) 60%) 0 0 / 250% 100%; animation:ui-shimmer 1.6s linear infinite; }
+  }
+  @keyframes ui-shimmer { from { background-position:100% 0; } to { background-position:-50% 0; } }
+  @media (prefers-reduced-motion:reduce) { .ui-spinner, .ui-status[data-tone="pending"]::before, .ui-progress:indeterminate { animation-duration:3s; } }
+
+  /* Empty state: what is empty, why, and the next action. No mascot. */
+  .ui-empty { display:flex; flex-direction:column; align-items:flex-start; gap:var(--ui-p-space-2); padding:var(--ui-p-space-6) 0; color:var(--ui-muted); }
+  .ui-empty > h2, .ui-empty > h3 { color:var(--ui-text); font-size:var(--ui-p-size-lg); }
+
+  /* Toasts: a polite live region; one stack, bottom on compact, end corner on wider screens, above the tab bar. */
+  .ui-toasts { position:fixed; z-index:var(--ui-z-toast); inset-inline:max(var(--ui-p-space-3), var(--ui-inset-left)) max(var(--ui-p-space-3), var(--ui-inset-right)); inset-block-end:calc(var(--ui-sticky-bottom, 0px) + max(var(--ui-p-space-3), var(--ui-inset-bottom))); display:flex; flex-direction:column; gap:var(--ui-p-space-2); align-items:stretch; pointer-events:none; }
+  @media (min-width:37.5rem) { .ui-toasts { inset-inline:auto max(var(--ui-p-space-5), var(--ui-inset-right)); inline-size:24rem; } }
+  .ui-toast { pointer-events:auto; display:flex; align-items:center; gap:var(--ui-p-space-3); padding:var(--ui-p-space-2) var(--ui-p-space-2) var(--ui-p-space-2) var(--ui-p-space-4); border-radius:var(--ui-radius); background:var(--ui-text); color:var(--ui-surface); box-shadow:var(--ui-shadow); }
+  .ui-toast > .ui-toast-text { flex:1 1 auto; min-inline-size:0; padding-block:var(--ui-p-space-2); }
+  .ui-toast .ui-button { --ui-button-bg:transparent; --ui-button-bg-hover:color-mix(in srgb, var(--ui-surface) 18%, transparent); --ui-button-text:var(--ui-surface); }
+  .ui-toast .ui-button[data-variant="primary"] { text-decoration:underline; text-underline-offset:.2em; }
+  .ui-toast:focus-visible, .ui-toast .ui-button:focus-visible { outline-color:var(--ui-surface); }
+  .ui-toast[data-tone="danger"] { background:var(--ui-danger); color:var(--ui-on-danger); }
+  .ui-toast[data-tone="danger"] .ui-button { --ui-button-text:var(--ui-on-danger); }
+  @media (prefers-reduced-motion:no-preference) { .ui-toast { animation:ui-fade-in var(--ui-dur) var(--ui-ease); } }
+
+  @media (forced-colors:active) {
+    .ui-alert, .ui-toast { border:1px solid CanvasText; }
+    .ui-status:empty { display:none; }
+  .ui-status::before { forced-color-adjust:none; background:CanvasText; }
+    .ui-progress::-webkit-progress-value { background:Highlight; }
+  }
+}

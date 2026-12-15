@@ -1,0 +1,12 @@
+/* Gallery-only presentation helpers. Not part of the kit. */
+@layer ui.overrides {
+  [data-gallery-grid="narrow"] { --ui-grid-min: 12rem; }
+  .ui-skeleton[data-w="40"] { inline-size: 40%; }
+  .ui-skeleton[data-w="60"] { inline-size: 60%; }
+  .ui-skeleton[data-w="85"] { inline-size: 85%; }
+  .gallery-narrow { max-inline-size: 20rem; }
+  .gallery-phone { max-inline-size: 24rem; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-group); overflow: hidden; }
+  .gallery-phone .ui-tabbar[data-preview] { position: static; display: grid; }
+  .gallery-icons { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ui-p-space-2); grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); }
+  .gallery-icons li { display: flex; align-items: center; gap: var(--ui-p-space-2); padding: var(--ui-p-space-2); border: 1px solid var(--ui-border); border-radius: var(--ui-radius); font-size: var(--ui-p-size-sm); min-inline-size: 0; overflow-wrap: anywhere; }
+}

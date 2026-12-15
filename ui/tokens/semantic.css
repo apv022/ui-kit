@@ -1,0 +1,74 @@
+/* Layer 2: semantic roles. Components read only these (and component aliases).
+   Light and dark come from color-scheme + light-dark(); the root or any subtree may set data-ui-theme. */
+@layer ui.tokens {
+  :root { color-scheme:light dark; }
+  [data-ui-theme="light"] { color-scheme:light; }
+  [data-ui-theme="dark"] { color-scheme:dark; }
+
+  :root, [data-ui-accent] {
+    --ui-accent-l:var(--ui-p-indigo); --ui-accent-l-on:var(--ui-p-indigo-on); --ui-accent-l-soft:var(--ui-p-indigo-soft);
+    --ui-accent-d:var(--ui-p-indigo-d); --ui-accent-d-on:var(--ui-p-indigo-d-on); --ui-accent-d-soft:var(--ui-p-indigo-d-soft);
+  }
+  [data-ui-accent="teal"] { --ui-accent-l:var(--ui-p-teal); --ui-accent-l-on:var(--ui-p-teal-on); --ui-accent-l-soft:var(--ui-p-teal-soft); --ui-accent-d:var(--ui-p-teal-d); --ui-accent-d-on:var(--ui-p-teal-d-on); --ui-accent-d-soft:var(--ui-p-teal-d-soft); }
+  [data-ui-accent="plum"] { --ui-accent-l:var(--ui-p-plum); --ui-accent-l-on:var(--ui-p-plum-on); --ui-accent-l-soft:var(--ui-p-plum-soft); --ui-accent-d:var(--ui-p-plum-d); --ui-accent-d-on:var(--ui-p-plum-d-on); --ui-accent-d-soft:var(--ui-p-plum-d-soft); }
+  [data-ui-accent="rust"] { --ui-accent-l:var(--ui-p-rust); --ui-accent-l-on:var(--ui-p-rust-on); --ui-accent-l-soft:var(--ui-p-rust-soft); --ui-accent-d:var(--ui-p-rust-d); --ui-accent-d-on:var(--ui-p-rust-d-on); --ui-accent-d-soft:var(--ui-p-rust-d-soft); }
+  [data-ui-accent="forest"] { --ui-accent-l:var(--ui-p-forest); --ui-accent-l-on:var(--ui-p-forest-on); --ui-accent-l-soft:var(--ui-p-forest-soft); --ui-accent-d:var(--ui-p-forest-d); --ui-accent-d-on:var(--ui-p-forest-d-on); --ui-accent-d-soft:var(--ui-p-forest-d-soft); }
+  [data-ui-accent="graphite"] { --ui-accent-l:var(--ui-p-graphite); --ui-accent-l-on:var(--ui-p-graphite-on); --ui-accent-l-soft:var(--ui-p-graphite-soft); --ui-accent-d:var(--ui-p-graphite-d); --ui-accent-d-on:var(--ui-p-graphite-d-on); --ui-accent-d-soft:var(--ui-p-graphite-d-soft); }
+
+  :root, [data-ui-accent], [data-ui-theme] {
+    --ui-bg:light-dark(var(--ui-p-gray-25),var(--ui-p-ink-950));
+    --ui-surface:light-dark(var(--ui-p-gray-0),var(--ui-p-ink-900));
+    --ui-surface-2:light-dark(var(--ui-p-gray-50),var(--ui-p-ink-800));
+    --ui-surface-3:light-dark(var(--ui-p-gray-100),var(--ui-p-ink-750));
+    --ui-text:light-dark(var(--ui-p-gray-900),var(--ui-p-ink-50));
+    --ui-muted:light-dark(var(--ui-p-gray-600),var(--ui-p-ink-200));
+    --ui-border:light-dark(var(--ui-p-gray-150),var(--ui-p-ink-850));
+    --ui-boundary:light-dark(var(--ui-p-gray-400),var(--ui-p-ink-350));
+    --ui-accent:light-dark(var(--ui-accent-l),var(--ui-accent-d));
+    --ui-on-accent:light-dark(var(--ui-accent-l-on),var(--ui-accent-d-on));
+    --ui-accent-soft:light-dark(var(--ui-accent-l-soft),var(--ui-accent-d-soft));
+    --ui-danger:light-dark(var(--ui-p-red-700),var(--ui-p-red-300));
+    --ui-on-danger:light-dark(var(--ui-p-gray-0),var(--ui-p-red-990));
+    --ui-danger-soft:light-dark(var(--ui-p-red-50),var(--ui-p-red-950));
+    --ui-success:light-dark(var(--ui-p-green-700),var(--ui-p-green-300));
+    --ui-success-soft:light-dark(var(--ui-p-green-50),var(--ui-p-green-950));
+    --ui-warning:light-dark(var(--ui-p-amber-700),var(--ui-p-amber-300));
+    --ui-warning-soft:light-dark(var(--ui-p-amber-50),var(--ui-p-amber-950));
+    --ui-focus:var(--ui-accent);
+    --ui-selected:var(--ui-accent-soft);
+    --ui-scrim:light-dark(#0f111566,#000000a6);
+    --ui-shadow:var(--ui-p-shadow-2);
+  }
+
+  :root {
+    /* Density (separate from theme): comfortable default, compact opt-in, coarse pointers stay comfortable */
+    --ui-control:var(--ui-p-control-comfortable);
+    --ui-row-pad:var(--ui-p-space-3);
+    --ui-gap:var(--ui-p-space-4);
+    /* Font scale (separate from density); multiplies the user's own browser text size, never replaces it */
+    --ui-text-scale:1;
+    --ui-font:var(--ui-p-font-sans);
+    --ui-font-mono:var(--ui-p-font-mono);
+    --ui-radius:var(--ui-p-radius-md);
+    --ui-radius-group:var(--ui-p-radius-lg);
+    --ui-radius-sheet:var(--ui-p-radius-xl);
+    --ui-gutter:var(--ui-p-space-4);
+    --ui-measure:68ch;
+    --ui-dur-fast:var(--ui-p-dur-1); --ui-dur:var(--ui-p-dur-2); --ui-dur-slow:var(--ui-p-dur-3); --ui-ease:var(--ui-p-ease);
+    /* Stacking scale: sticky < dropdown fallback < toast. Native top layer (dialog, popover) sits above all. */
+    --ui-z-sticky:10; --ui-z-raised:20; --ui-z-toast:30;
+    /* Safe areas: the page owns them unless a native host sets data-ui-insets="host" */
+    --ui-inset-top:env(safe-area-inset-top,0px); --ui-inset-right:env(safe-area-inset-right,0px);
+    --ui-inset-bottom:env(safe-area-inset-bottom,0px); --ui-inset-left:env(safe-area-inset-left,0px);
+  }
+  [data-ui-insets="host"] { --ui-inset-top:0px; --ui-inset-right:0px; --ui-inset-bottom:0px; --ui-inset-left:0px; }
+  [data-ui-density="compact"] { --ui-control:var(--ui-p-control-compact); --ui-row-pad:var(--ui-p-space-2); --ui-gap:var(--ui-p-space-3); }
+  @media (pointer:coarse) {
+    [data-ui-density="compact"] { --ui-control:var(--ui-p-control-comfortable); --ui-row-pad:var(--ui-p-space-3); }
+  }
+  [data-ui-text="large"] { --ui-text-scale:1.125; }
+  [data-ui-text="larger"] { --ui-text-scale:1.25; }
+  @media (min-width:75rem) { :root { --ui-gutter:var(--ui-p-space-6); } }
+  @media (max-width:22rem) { :root { --ui-gutter:var(--ui-p-space-3); } }
+  @media (prefers-reduced-motion:reduce) { :root { --ui-dur-fast:0ms; --ui-dur:0ms; --ui-dur-slow:0ms; } }
+}

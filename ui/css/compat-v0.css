@@ -1,0 +1,10 @@
+/* Migration aid: maps v0 role names (kit/sol-ui.css) onto v1 tokens. Load after ui.css only while migrating. */
+@layer ui.overrides {
+  :root, [data-ui-accent], [data-ui-theme] {
+    --ui-ink:var(--ui-text); --ui-line:var(--ui-border); --ui-fill:var(--ui-surface-2); --ui-fill-hover:var(--ui-surface-3);
+    --ui-soft:var(--ui-accent-soft); --ui-danger-bg:var(--ui-danger-soft); --ui-warning-bg:var(--ui-warning-soft); --ui-success-bg:var(--ui-success-soft);
+    --ui-space-1:var(--ui-p-space-1); --ui-space-2:var(--ui-p-space-2); --ui-space-3:var(--ui-p-space-3); --ui-space-4:var(--ui-p-space-4);
+    --ui-space-5:var(--ui-p-space-5); --ui-space-6:var(--ui-p-space-6); --ui-space-7:var(--ui-p-space-7);
+    --ui-target:var(--ui-control); --ui-group:var(--ui-radius-group); --ui-sheet:var(--ui-radius-sheet);
+  }
+}

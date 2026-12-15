@@ -1,0 +1,51 @@
+/* Layer 1: primitive values. Raw steps only; components never read these directly. */
+@layer ui.tokens {
+  :root {
+    /* Neutral (slightly cool) */
+    --ui-p-gray-0:#ffffff; --ui-p-gray-25:#f6f7f9; --ui-p-gray-50:#eef0f3; --ui-p-gray-100:#e2e5ea;
+    --ui-p-gray-150:#dde1e7; --ui-p-gray-400:#78818f; --ui-p-gray-600:#535c6a; --ui-p-gray-900:#171a21;
+    --ui-p-ink-50:#eef1f6; --ui-p-ink-200:#a7b0bf; --ui-p-ink-350:#838d9f; --ui-p-ink-750:#2c313b;
+    --ui-p-ink-800:#22262e; --ui-p-ink-850:#2d323c; --ui-p-ink-900:#171a20; --ui-p-ink-950:#0f1115;
+
+    /* Status */
+    --ui-p-red-700:#b02331; --ui-p-red-50:#fcebed; --ui-p-red-300:#ff9da7; --ui-p-red-950:#3c1f25; --ui-p-red-990:#2a0b10;
+    --ui-p-green-700:#156239; --ui-p-green-50:#e1f3e8; --ui-p-green-300:#7cd9aa; --ui-p-green-950:#15342a;
+    --ui-p-amber-700:#875200; --ui-p-amber-50:#fdf1d8; --ui-p-amber-300:#f3c46f; --ui-p-amber-950:#372b17;
+
+    /* Accent presets: [light fill, light on-fill, light soft, dark fill, dark on-fill, dark soft].
+       Every pair is checked by tests/contrast (text ≥ 4.5:1 on bg, surface, surface-2, surface-3 and soft). */
+    --ui-p-indigo:#3550b0; --ui-p-indigo-on:#ffffff; --ui-p-indigo-soft:#e8edfb;
+    --ui-p-indigo-d:#9fb3ff; --ui-p-indigo-d-on:#0e1633; --ui-p-indigo-d-soft:#232d4c;
+    --ui-p-teal:#0b6670; --ui-p-teal-on:#ffffff; --ui-p-teal-soft:#def2f3;
+    --ui-p-teal-d:#6fd3dc; --ui-p-teal-d-on:#062226; --ui-p-teal-d-soft:#163639;
+    --ui-p-plum:#7a3a8c; --ui-p-plum-on:#ffffff; --ui-p-plum-soft:#f4e8f7;
+    --ui-p-plum-d:#e0a9ee; --ui-p-plum-d-on:#2a0f33; --ui-p-plum-d-soft:#3a2442;
+    --ui-p-rust:#a2401a; --ui-p-rust-on:#ffffff; --ui-p-rust-soft:#fbe9e1;
+    --ui-p-rust-d:#ffab88; --ui-p-rust-d-on:#341306; --ui-p-rust-d-soft:#42261c;
+    --ui-p-forest:#2e6b2f; --ui-p-forest-on:#ffffff; --ui-p-forest-soft:#e4f2e3;
+    --ui-p-forest-d:#94d98f; --ui-p-forest-d-on:#0d2a0e; --ui-p-forest-d-soft:#1f3820;
+    --ui-p-graphite:#3c4350; --ui-p-graphite-on:#ffffff; --ui-p-graphite-soft:#e8eaee;
+    --ui-p-graphite-d:#c9cfda; --ui-p-graphite-d-on:#171a20; --ui-p-graphite-d-soft:#30353f;
+
+    /* Space: 4 px base (spec §4) */
+    --ui-p-space-1:.25rem; --ui-p-space-2:.5rem; --ui-p-space-3:.75rem; --ui-p-space-4:1rem;
+    --ui-p-space-5:1.5rem; --ui-p-space-6:2rem; --ui-p-space-7:3rem; --ui-p-space-8:4rem;
+
+    /* Type */
+    --ui-p-font-sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Ubuntu,Cantarell,sans-serif;
+    --ui-p-font-mono:ui-monospace,"SF Mono","Cascadia Mono","JetBrains Mono","DejaVu Sans Mono",Menlo,Consolas,monospace;
+    --ui-p-size-sm:.875rem; --ui-p-size-md:1rem; --ui-p-size-lg:1.125rem; --ui-p-size-xl:1.375rem; --ui-p-size-2xl:1.75rem;
+    --ui-p-leading-tight:1.25; --ui-p-leading:1.5;
+    --ui-p-weight-medium:550; --ui-p-weight-bold:650;
+
+    /* Shape and depth */
+    --ui-p-radius-sm:4px; --ui-p-radius-md:6px; --ui-p-radius-lg:10px; --ui-p-radius-xl:16px; --ui-p-radius-full:999px;
+    --ui-p-shadow-1:0 1px 2px #0f11151a; --ui-p-shadow-2:0 8px 28px #0f111526,0 1px 4px #0f111514;
+
+    /* Time */
+    --ui-p-dur-1:120ms; --ui-p-dur-2:200ms; --ui-p-dur-3:280ms; --ui-p-ease:cubic-bezier(.2,0,0,1);
+
+    /* Control sizes */
+    --ui-p-control-comfortable:44px; --ui-p-control-compact:32px;
+  }
+}

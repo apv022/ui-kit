@@ -1,0 +1,154 @@
+{{define "page"}}<!doctype html>
+<html lang="en" class="ui" data-ui-icons="/ui/icons/sprite.svg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{.Title}}</title>
+<script src="/ui/js/prefs-boot.js"></script>
+<link rel="stylesheet" href="/ui/dist/ui.css">
+<script type="module" src="/ui/js/auto.js"></script>
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to content</a>
+<div class="ui-page">
+  <header class="ui-appbar"><div class="ui-container"><p class="ui-appbar-title"><a href="/">Tasks</a></p></div></header>
+  <main id="main" class="ui-main" tabindex="-1">
+    <div class="ui-container ui-stack">
+      {{with .Flash}}<div class="ui-alert" data-tone="success" role="status">{{template "icon" "success"}}<p class="ui-alert-title">{{.}}</p></div>{{end}}
+      {{if .NewTask}}{{template "new" .}}
+      {{else if .Delete}}{{template "delete" .}}
+      {{else}}
+      <div class="ui-listdetail"{{if or .Current .Missing}} data-ui-view="detail"{{end}}>
+        {{template "list" .}}
+        <section class="ui-detail" aria-label="Task details">
+          {{if .Current}}{{template "edit" .}}
+          {{else if .Missing}}<div class="ui-empty"><h2>This task isn't here</h2><p>It may have been deleted, or the link is wrong.</p><a href="{{.BackHref}}">Back to tasks</a></div>
+          {{else}}<div class="ui-empty"><h2>No task selected</h2><p>Choose a task to see and edit it.</p></div>{{end}}
+        </section>
+      </div>
+      {{end}}
+    </div>
+  </main>
+</div>
+</body>
+</html>{{end}}
+
+{{define "icon"}}<svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/ui/icons/sprite.svg#{{.}}"/></svg>{{end}}
+
+{{define "list"}}
+<section class="ui-list-pane ui-stack" data-gap="sm" aria-labelledby="list-h">
+  <div class="ui-cluster" data-justify="between">
+    <h1 id="list-h">Tasks</h1>
+    <a class="ui-button" data-variant="primary" href="/tasks/new">{{template "icon" "plus"}}New task</a>
+  </div>
+  <form role="search" action="/" method="get">
+    <input type="hidden" name="filter" value="{{.Filter}}">
+    <label class="ui-visually-hidden" for="q">Search tasks</label>
+    <div class="ui-input-group">
+      <input class="ui-input" type="search" id="q" name="q" value="{{.Q}}" enterkeyhint="search">
+      <button class="ui-button" type="submit">Search</button>
+    </div>
+  </form>
+  <nav class="ui-tablinks" aria-label="Show">{{range .Filters}}<a href="{{.Href}}"{{if .Current}} aria-current="page"{{end}}>{{.Label}}</a>{{end}}</nav>
+  {{if .Tasks}}
+  <ul class="ui-list" aria-label="Tasks">
+    {{range .Tasks}}
+    <li><div class="ui-row"><a class="ui-row-link" href="?{{if ne $.Filter "open"}}filter={{$.Filter}}&amp;{{end}}{{if $.Q}}q={{$.Q}}&amp;{{end}}task={{.ID}}"{{if and $.Current (eq $.Current.ID .ID)}} aria-current="page"{{end}}>
+      <span class="ui-row-main"><span class="ui-row-title">{{.Title}}</span><span class="ui-row-meta">{{.List}}{{with due .Due}} · {{.}}{{end}}</span></span></a>
+      {{if .Done}}<span class="ui-row-end"><span class="ui-status" data-tone="success">Done</span></span>{{end}}
+    </div></li>
+    {{end}}
+  </ul>
+  {{else if .Q}}
+  <div class="ui-empty"><h2>No tasks match "{{.Q}}"</h2><p>Check the spelling or search all tasks.</p><a href="/">Clear search</a></div>
+  {{else}}
+  <div class="ui-empty"><h2>Nothing here</h2><p>Add a task to get started.</p></div>
+  {{end}}
+</section>
+{{end}}
+
+{{define "summary"}}
+{{if .Errors}}
+<div class="ui-error-summary" data-ui-error-summary role="region" aria-labelledby="summary-h" tabindex="-1" autofocus>
+  <h2 id="summary-h">There is a problem</h2>
+  <ul>{{range .Errors}}<li><a href="#{{.ID}}">{{.Message}}</a></li>{{end}}</ul>
+</div>
+{{else}}<div data-ui-error-summary hidden></div>{{end}}
+{{end}}
+
+{{define "field-error"}}{{with .}}<p class="ui-field-error" id="{{.ID}}-error">{{template "icon" "error"}}<span class="ui-visually-hidden">Error: </span>{{.Message}}</p>{{end}}{{end}}
+
+{{define "fields"}}
+{{$p := .Prefix}}{{$v := .View}}
+<div class="ui-field">
+  <label class="ui-label" for="{{$p}}title">Title</label>
+  {{range $v.Errors}}{{if eq .Field "title"}}{{template "field-error" .}}{{end}}{{end}}
+  <input class="ui-input" id="{{$p}}title" name="title" value="{{$v.Form.Title}}" required maxlength="120" autocomplete="off" data-ui-msg-value-missing="Enter a task title"{{with $v.Errors.For "title"}} aria-invalid="true" aria-describedby="{{$p}}title-error"{{end}}>
+</div>
+<div class="ui-form-row">
+  <div class="ui-field">
+    <label class="ui-label" for="{{$p}}due">Due date <span class="ui-optional">(optional)</span></label>
+    {{range $v.Errors}}{{if eq .Field "due"}}{{template "field-error" .}}{{end}}{{end}}
+    <input class="ui-input" id="{{$p}}due" name="due" type="date" value="{{$v.Form.Due}}"{{with $v.Errors.For "due"}} aria-invalid="true" aria-describedby="{{$p}}due-error"{{end}}>
+  </div>
+  <div class="ui-field">
+    <label class="ui-label" for="{{$p}}list">List</label>
+    {{range $v.Errors}}{{if eq .Field "list"}}{{template "field-error" .}}{{end}}{{end}}
+    <select class="ui-select" id="{{$p}}list" name="list"{{with $v.Errors.For "list"}} aria-invalid="true" aria-describedby="{{$p}}list-error"{{end}}>{{range $v.Lists}}<option{{if eq . $v.Form.List}} selected{{end}}>{{.}}</option>{{end}}</select>
+  </div>
+</div>
+<div class="ui-field">
+  <label class="ui-label" for="{{$p}}notes">Notes <span class="ui-optional">(optional)</span></label>
+  <textarea class="ui-textarea" id="{{$p}}notes" name="notes" rows="3">{{$v.Form.Notes}}</textarea>
+</div>
+{{end}}
+
+{{define "edit"}}
+<div class="ui-stack" data-gap="sm">
+  <a class="ui-button" data-variant="quiet" href="{{.BackHref}}" data-ui-back>{{template "icon" "arrow-start"}}Back to tasks</a>
+  <form class="ui-form ui-card" method="post" action="/tasks/{{.Current.ID}}?{{if ne .Filter "open"}}filter={{.Filter}}&amp;{{end}}q={{.Q}}" data-ui-validate>
+    <h2>Edit task</h2>
+    {{template "summary" .}}
+    {{with .Conflict}}
+    <div class="ui-alert" data-tone="warning" role="alert">{{template "icon" "sync"}}
+      <p class="ui-alert-title">This task changed on another device</p>
+      <p>Their version: "{{.Title}}"{{with due .Due}}, {{.}}{{end}}. Save again to keep yours, or reload to use theirs.</p>
+      <div class="ui-actions"><button class="ui-button" name="resolve" value="mine">Keep mine</button><a class="ui-button" href="?task={{.ID}}">Use their version</a></div>
+    </div>
+    {{end}}
+    <input type="hidden" name="csrf" value="{{.CSRF}}">
+    <input type="hidden" name="version" value="{{.Version}}">
+    {{template "fields" (dict "Prefix" "edit-" "View" .)}}
+    <label class="ui-check"><input type="checkbox" name="done"{{if .Form.Done}} checked{{end}}><span>Done</span></label>
+    <div class="ui-actions" data-stack-compact>
+      <button class="ui-button" data-variant="primary" type="submit">Save changes</button>
+      <a class="ui-button" data-variant="quiet" data-tone="danger" href="/tasks/{{.Current.ID}}/delete">Delete task</a>
+    </div>
+  </form>
+</div>
+{{end}}
+
+{{define "new"}}
+<div class="ui-stack ui-measure">
+  <a href="/">{{template "icon" "arrow-start"}}Back to tasks</a>
+  <form class="ui-form ui-card" method="post" action="/tasks" data-ui-validate>
+    <h1>New task</h1>
+    {{template "summary" .}}
+    <input type="hidden" name="csrf" value="{{.CSRF}}">
+    {{template "fields" (dict "Prefix" "new-" "View" .)}}
+    <div class="ui-actions"><button class="ui-button" data-variant="primary" type="submit">Add task</button><a class="ui-button" href="/">Cancel</a></div>
+  </form>
+</div>
+{{end}}
+
+{{define "delete"}}
+<div class="ui-stack ui-measure">
+  <h1>Delete "{{.Delete.Title}}"?</h1>
+  <p>This can't be undone.</p>
+  <form method="post" action="/tasks/{{.Delete.ID}}/delete" class="ui-actions">
+    <input type="hidden" name="csrf" value="{{.CSRF}}">
+    <button class="ui-button" data-variant="danger" type="submit">Delete task</button>
+    <a class="ui-button" href="/?task={{.Delete.ID}}">Cancel</a>
+  </form>
+</div>
+{{end}}

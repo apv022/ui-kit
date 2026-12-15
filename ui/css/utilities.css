@@ -1,0 +1,13 @@
+@layer ui.utilities {
+  .ui-visually-hidden:not(:focus, :active) { position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .ui-muted { color:var(--ui-muted); }
+  .ui-mono { font-family:var(--ui-font-mono); }
+  .ui-num { font-variant-numeric:tabular-nums; }
+  .ui-truncate { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-inline-size:0; }
+  .ui-break { overflow-wrap:anywhere; }
+  .ui-text-sm { font-size:var(--ui-p-size-sm); }
+  .ui-danger-text { color:var(--ui-danger); }
+  /* Hidden at expanded width (840px+). [data-ui-back] is the list/detail back link; [data-ui-compact-only] the sidebar layout's sheet opener. */
+  @media (min-width:52.5rem) { .ui-compact-only, .ui-listdetail [data-ui-back], .ui-sidebar-layout [data-ui-compact-only] { display:none !important; } }
+  @media (max-width:52.49rem) { .ui-expanded-only { display:none !important; } }
+}

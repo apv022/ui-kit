@@ -1,0 +1,12 @@
+/* Layer 3: component aliases. Only where a component needs to be re-themed on its own. */
+@layer ui.tokens {
+  :root, [data-ui-accent], [data-ui-theme] {
+    --ui-button-bg:var(--ui-surface-2);
+    --ui-button-bg-hover:var(--ui-surface-3);
+    --ui-button-text:var(--ui-text);
+    --ui-field-bg:var(--ui-surface);
+    --ui-field-border:var(--ui-boundary);
+    --ui-row-hover:var(--ui-surface-2);
+    --ui-appbar-bg:var(--ui-surface);
+  }
+}

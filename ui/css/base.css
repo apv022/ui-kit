@@ -1,0 +1,32 @@
+@layer ui.base {
+  /* Text size scales the user's own browser size; it never replaces it. */
+  html:where([data-ui-text]) { font-size:calc(100% * var(--ui-text-scale)); }
+  html:where(.ui) { scroll-padding-block:var(--ui-sticky-top, 0px) var(--ui-sticky-bottom, 0px); -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  :where(.ui) {
+    font:400 var(--ui-p-size-md)/var(--ui-p-leading) var(--ui-font);
+    color:var(--ui-text);
+    background:var(--ui-bg);
+    overflow-wrap:break-word;
+    accent-color:var(--ui-accent);
+  }
+  :where(.ui) :where(h1, h2, h3, h4) { line-height:var(--ui-p-leading-tight); font-weight:var(--ui-p-weight-bold); text-wrap:balance; }
+  :where(.ui) :where(h1) { font-size:var(--ui-p-size-2xl); }
+  :where(.ui) :where(h2) { font-size:var(--ui-p-size-xl); }
+  :where(.ui) :where(h3) { font-size:var(--ui-p-size-lg); }
+  :where(.ui) :where(h4) { font-size:var(--ui-p-size-md); }
+  :where(.ui) :where(p, li) { text-wrap:pretty; }
+  :where(.ui) :where(a) { color:var(--ui-accent); text-underline-offset:.18em; text-decoration-thickness:1px; }
+  :where(.ui) :where(a:hover) { text-decoration-thickness:2px; }
+  :where(.ui) :where(code, kbd, samp, pre) { font-family:var(--ui-font-mono); font-size:.9em; }
+  :where(.ui) :where(small) { font-size:var(--ui-p-size-sm); }
+  :where(.ui) :where(hr) { border:0; border-block-start:1px solid var(--ui-border); margin:var(--ui-gap) 0; }
+  :where(.ui) :where(strong, b) { font-weight:var(--ui-p-weight-bold); }
+  :where(.ui) :focus-visible { outline:3px solid var(--ui-focus); outline-offset:2px; }
+  :where(.ui) ::selection { background:var(--ui-accent-soft); color:var(--ui-text); }
+  :where(.ui) :where(svg.ui-icon) { inline-size:1.25em; block-size:1.25em; flex:none; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
+  :where(.ui) :where(:dir(rtl)) .ui-icon[data-ui-flip] { transform:scaleX(-1); }
+
+  @media (forced-colors:active) {
+    :where(.ui) :focus-visible { outline-color:Highlight; }
+  }
+}
