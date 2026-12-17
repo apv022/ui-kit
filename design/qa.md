@@ -1,5 +1,9 @@
 # QA record: UI kit v1
 
+## Dec 17: bulk toolbar wrapping
+
+A long count and a compound action label overflowed the v1 selection bar in Firefox at 500 and 1440 px. After the fix, a focused Firefox check at both widths and Chromium at 320 px (simulated touch) and 1440 px found no toolbar overflow, retained focus, and measured a target at least 44 px tall with larger text. Go tests passed. Not a physical device, Safari, or a full Firefox suite run.
+
 Run on 2026-12-15 against `UI-KIT-SPEC.md` §15. The raw results are in [qa-results.json](qa-results.json) and the screenshots in [screenshots/](screenshots/).
 
 **Conditions.** One cloud Linux machine (Intel Xeon 2.3 GHz, 4 cores, 15 GiB). Headless Chromium 158 from `@sparticuz/chromium`, driven by puppeteer-core 26.1.0, with axe-core 4.14.1. Pages served over loopback HTTP: the static kit by a small Node server in `tools/qa/lib.mjs`, the Go example by `go run ./ui/adapters/go/example`. Go 1.27.5. Nothing ran on a phone, a tablet, Firefox, Safari or WebKit, and no screen reader was used.

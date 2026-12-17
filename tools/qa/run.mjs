@@ -220,6 +220,25 @@ async function overflow(page, label) {
 }
 
 // ---------- 3. Flow end to end ----------
+for (const width of [320, 1440]) {
+  const page = await open(browser, origin + FLOW, {width});
+  if (width === 320) await page.setViewport({width, height: 640, hasTouch: true});
+  await setPrefs(page, {text: 'larger'});
+  const fits = await page.evaluate(() => {
+    const bar = document.querySelector('.ui-bulkbar');
+    bar.hidden = false;
+    bar.querySelector('.ui-bulkbar-count').textContent = '9'.repeat(72) + ' selected';
+    const action = document.createElement('button');
+    action.className = 'ui-button';
+    action.textContent = 'langeszusammengesetztesaktionswort'.repeat(4);
+    bar.append(action);
+    action.focus();
+    return bar.scrollWidth <= bar.clientWidth + 1 &&
+      action.offsetHeight >= 44 && document.activeElement === action;
+  });
+  r.check(`bulk bar: long labels fit with large text at ${width}px`, fits);
+  await page.close();
+}
 try { await testFlow(browser, origin, r); } catch (error) { r.check('flow: script ran to the end', false, error.message.split('\n')[0]); }
 
 // ---------- 4. Contrast from computed colours, every preset and theme ----------

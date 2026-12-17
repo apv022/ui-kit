@@ -22,6 +22,7 @@
   /* Bulk action bar: replaces the toolbar while selecting (Carbon batch actions, research #11). */
   .ui-toolbar, .ui-bulkbar { display:flex; flex-wrap:wrap; gap:var(--ui-p-space-2); align-items:center; min-block-size:calc(var(--ui-control) + var(--ui-p-space-2) * 2); padding-block:var(--ui-p-space-2); }
   .ui-bulkbar { position:sticky; inset-block-start:var(--ui-sticky-top, 0px); z-index:var(--ui-z-sticky); padding-inline:var(--ui-p-space-3); border-radius:var(--ui-radius); background:var(--ui-accent-soft); }
+  .ui-bulkbar > :is(.ui-bulkbar-count, .ui-button) { max-inline-size:100%; overflow-wrap:anywhere; }
   .ui-bulkbar-count { font-weight:var(--ui-p-weight-bold); margin-inline-end:auto; font-variant-numeric:tabular-nums; }
   .ui-search { position:relative; flex:1 1 14rem; min-inline-size:0; }
   .ui-search > .ui-icon { position:absolute; inset-inline-start:var(--ui-p-space-3); inset-block-start:50%; translate:0 -50%; color:var(--ui-muted); pointer-events:none; }
