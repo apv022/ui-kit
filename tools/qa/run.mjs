@@ -1,3 +1,4 @@
+import {checkSelection} from './selection.mjs';
 // UI kit acceptance checks (spec section 15), run in headless Chromium.
 //   cd tools/qa && npm ci && node run.mjs [--example http://127.0.0.1:8090] [--no-shots]
 // Writes design/qa-results.json and, unless --no-shots, screenshots to design/screenshots/.
@@ -224,6 +225,10 @@ for (const width of [320, 1440]) {
   const page = await open(browser, origin + FLOW, {width});
   if (width === 320) await page.setViewport({width, height: 640, hasTouch: true});
   await setPrefs(page, {text: 'larger'});
+  try {
+    await checkSelection(page);
+    r.check(`selection: keyboard focus and bulk targets at ${width}px`, true);
+  } catch (error) { r.check(`selection: keyboard focus and bulk targets at ${width}px`, false, error.message); }
   const fits = await page.evaluate(() => {
     const bar = document.querySelector('.ui-bulkbar');
     bar.hidden = false;

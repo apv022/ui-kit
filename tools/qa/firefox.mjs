@@ -1,3 +1,4 @@
+import {checkSelection} from './selection.mjs';
 // Run with the existing dev-only dependencies: FIREFOX=/path/to/firefox node firefox.mjs
 import assert from 'node:assert/strict';
 import puppeteer from 'puppeteer-core';
@@ -14,6 +15,7 @@ try {
     await page.setViewport({width, height: 900});
     await page.goto(origin + '/ui/examples/flow/');
     await page.waitForSelector('.ui-bulkbar');
+    await checkSelection(page);
     const layout = await page.evaluate(() => {
       document.documentElement.dataset.uiText = 'larger';
       const bar = document.querySelector('.ui-bulkbar');

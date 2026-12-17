@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" class="ui" data-ui-density="compact">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>Reading list</title>
+  <link rel="stylesheet" href="/ui/dist/ui.css">
+  <script type="module" src="/ui/js/auto.js"></script>
+</head>
+<body>
+  <main class="ui-container" data-ui-selection>
+    <h1>Reading list</h1>
+    <div class="ui-toolbar" data-ui-toolbar>
+      <label class="ui-row-select"><input type="checkbox" data-ui-select-all aria-label="Select all articles"></label>
+    </div>
+    <div class="ui-bulkbar" data-ui-bulkbar role="region" aria-label="Selection actions" hidden>
+      <span class="ui-bulkbar-count" data-ui-count></span>
+      <button class="ui-button" data-ui-select-clear>Clear selection</button>
+    </div>
+    <ul class="ui-list">
+      <li><label class="ui-row"><span class="ui-row-select"><input type="checkbox" data-ui-select-item value="1"></span>Night trains in Europe</label></li>
+      <li><label class="ui-row"><span class="ui-row-select"><input type="checkbox" data-ui-select-item value="2"></span>Walking the coast</label></li>
+      <li><label class="ui-row"><span class="ui-row-select"><input type="checkbox" data-ui-select-item value="3"></span>Island ferry routes</label></li>
+    </ul>
+  </main>
+</body>
+</html>

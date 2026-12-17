@@ -37,15 +37,18 @@ function setup(scope, signal) {
       all.indeterminate = n > 0 && n < list.length;
     }
     if (bar) {
-      const wasHidden = bar.hidden;
+      const active = scope.ownerDocument.activeElement;
+      const entering = n > 0 && toolbar?.contains(active);
+      const leaving = !n && bar.contains(active);
+      if (toolbar) toolbar.hidden = n > 0;
       bar.hidden = n === 0;
       const count = bar.querySelector('[data-ui-count]');
       if (count) count.textContent = template.replace('{n}', n.toLocaleString());
       for (const b of bar.querySelectorAll('[data-ui-needs-selection]')) b.disabled = n === 0;
       // Keep keyboard focus inside the region that remains visible.
-      if (n === 0 && !wasHidden && bar.contains(scope.ownerDocument.activeElement)) (all ?? list[0])?.focus();
+      if (entering) (bar.querySelector('button:enabled:not([hidden])') ?? checked[0]).focus();
+      if (leaving) (all?.matches(':enabled') ? all : list[0])?.focus();
     }
-    if (toolbar) toolbar.hidden = n > 0 && Boolean(bar);
     if (announceIt && n !== lastCount) announce(n ? template.replace('{n}', n.toLocaleString()) : 'Selection cleared', {doc: scope.ownerDocument});
     lastCount = n;
     scope.dispatchEvent(new CustomEvent('ui:selection-change', {bubbles: true, detail: {count: n, values: checked.map(b => b.value)}}));

@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-15T02:56:26.532Z",
+  "date": "2026-12-17T22:21:10.091Z",
   "browser": "Chromium (headless, @sparticuz/chromium 158)",
   "puppeteer": "26.1.0",
-  "total": 141,
+  "total": 145,
   "failed": 0,
   "results": [
     {
@@ -216,6 +216,26 @@
       "detail": ""
     },
     {
+      "name": "selection: keyboard focus and bulk targets at 320px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "bulk bar: long labels fit with large text at 320px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "selection: keyboard focus and bulk targets at 1440px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "bulk bar: long labels fit with large text at 1440px",
+      "pass": true,
+      "detail": ""
+    },
+    {
       "name": "flow: loads and lists open tasks",
       "pass": true,
       "detail": "5 tasks"
@@ -223,7 +243,7 @@
     {
       "name": "flow: shows when data was updated",
       "pass": true,
-      "detail": "Updated 02:55 AM"
+      "detail": "Updated 10:20 PM"
     },
     {
       "name": "flow: opening a task puts it in the URL",
@@ -328,7 +348,7 @@
     {
       "name": "flow: data marked as not up to date",
       "pass": true,
-      "detail": "Not up to date. Last updated 02:55 AM"
+      "detail": "Not up to date. Last updated 10:20 PM"
     },
     {
       "name": "flow: offline save says so and keeps input",
@@ -428,7 +448,7 @@
     {
       "name": "flow: failed refresh keeps data and offers Retry",
       "pass": true,
-      "detail": "Not up to date. Last updated 02:55 AM / 6 tasks"
+      "detail": "Not up to date. Last updated 10:20 PM / 6 tasks"
     },
     {
       "name": "flow: no console errors on wide screens",
@@ -448,7 +468,7 @@
     {
       "name": "flow (390px): Back returns focus to the task row",
       "pass": true,
-      "detail": "{\"tag\":\"A\",\"text\":\"Back up APK signing keysSol · Due Wed, Dec 16\",\"role\":null,\"id\":\"\"}"
+      "detail": "{\"tag\":\"A\",\"text\":\"Back up APK signing keysSol · Due Fri, Dec 18\",\"role\":null,\"id\":\"\"}"
     },
     {
       "name": "flow (390px): no console errors",
@@ -683,7 +703,7 @@
     {
       "name": "first view: flow HTML + CSS + JS + icons ≤ 100 KiB compressed",
       "pass": true,
-      "detail": "41.5 KiB gzipped across 29 files (development build with @import; dist/ui.css is smaller)"
+      "detail": "41.6 KiB gzipped across 29 files (development build with @import; dist/ui.css is smaller)"
     },
     {
       "name": "security: markup in user input renders as text",
@@ -693,17 +713,17 @@
     {
       "name": "long list: 2,000 rows build and lay out in under 500 ms",
       "pass": true,
-      "detail": "105 ms on this machine"
+      "detail": "114 ms on this machine"
     },
     {
       "name": "budget: dist/ui.css ≤ 30 KiB gzipped",
       "pass": true,
-      "detail": "8.8 KiB gzipped, 45.7 KiB raw"
+      "detail": "8.9 KiB gzipped, 45.8 KiB raw"
     },
     {
       "name": "budget: all JS modules ≤ 40 KiB gzipped",
       "pass": true,
-      "detail": "12.5 KiB gzipped, 42.7 KiB raw"
+      "detail": "12.5 KiB gzipped, 42.9 KiB raw"
     },
     {
       "name": "budget: icon sprite ≤ 12 KiB gzipped",

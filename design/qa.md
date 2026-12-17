@@ -1,10 +1,21 @@
 # QA record: UI kit v1
 
+## Dec 17: selection focus and standalone handoff
+
+In Chromium, pressing Space on Select all hid the focused checkbox and dropped focus to the document. Clearing from the bulk bar also attempted to focus a still-hidden toolbar. The kit now shows the destination before moving focus. On the Tasks page, Space moves to Mark done, Tab reaches Cancel, and both Escape and activating Cancel return to Select all.
+
+- Go 1.24.6 passed `go test ./...` and `go vet ./...`. Chromium passed [145/145](qa-results.json) with the Go example running, including the 316 v0 checks. The new Tasks checks cover focus and 44 px bulk targets at 320 and 1440 px. The focused Firefox ESR 153.5.1 run passed at 500 and 1440 px.
+- Run `cd tools/qa && npm ci && node handoff.mjs` to check the standalone reading list. It uses the bundled CSS and automatic loader under a self-only CSP. Chromium passed at 320, 1440 and 640 px (the last with 2× CSS zoom). Checks include simulated touch with compact requested, 44 px targets, Shift-click range, mixed selection, row focus, bulk focus and clearing.
+- Separate Linux Playwright 1.66.0 WebKit 27.2 spot check with simulated coarse pointer at 320 dark, 1440 light and 640 dark with 2× CSS zoom. Ran the shared selection check on Tasks, tapped a row checkbox and Cancel, and checked gallery menu navigation and confirmation Escape with focus return. All passed. axe-core reported no violations on those three Tasks views after clearing. Playwright was local to the test machine.
+- CSS zoom does not exercise the browser zoom controls. Full Firefox and WebKit suites, Safari, physical devices, screen readers and a consuming app pilot remain open.
+
 ## Dec 17: browser regressions
 
 A long count and a compound action label overflowed the v1 selection bar in Firefox at 500 and 1440 px. After the fix, a focused Firefox check at both widths and Chromium at 320 px (simulated touch) and 1440 px found no toolbar overflow, retained focus, and measured a target at least 44 px tall with larger text. Go tests passed. The complete Chromium rerun passed 143/143, including the Go example. The focused Firefox gate now also exercises Enter, arrow navigation, Escape and focus restoration for menus and confirmation dialogs at both widths. Run it with `cd tools/qa && npm ci && FIREFOX=/path/to/firefox node firefox.mjs`. This is not a full Firefox suite, Safari check, or physical device test.
 
-Run on 2026-12-15 against `UI-KIT-SPEC.md` §15. The raw results are in [qa-results.json](qa-results.json) and the screenshots in [screenshots/](screenshots/).
+## Dec 15: original acceptance run
+
+Run against `UI-KIT-SPEC.md` §15. See the [original screenshots](screenshots/).
 
 **Conditions.** One cloud Linux machine (Intel Xeon 2.3 GHz, 4 cores, 15 GiB). Headless Chromium 158 from `@sparticuz/chromium`, driven by puppeteer-core 26.1.0, with axe-core 4.14.1. Pages served over loopback HTTP: the static kit by a small Node server in `tools/qa/lib.mjs`, the Go example by `go run ./ui/adapters/go/example`. Go 1.27.5. Nothing ran on a phone, a tablet, Firefox, Safari or WebKit, and no screen reader was used.
 

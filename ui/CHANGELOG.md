@@ -2,6 +2,10 @@
 
 The kit follows semantic versioning. Public contracts are the `ui-` classes and `data-ui-*` attributes, the semantic `--ui-*` tokens, module exports and `ui:*` events, and the Go `ui` package. Primitive tokens (`--ui-p-*`) are internal and can change in any release.
 
+## Unreleased
+
+- Keep keyboard focus when Select all swaps the toolbar for bulk actions and when Cancel or Escape clears the selection.
+
 ## 1.0.0 (2026-12-15)
 
 First release of v1, built against `UI-KIT-SPEC.md` 1.0. v0 (`kit/`) is unchanged.
