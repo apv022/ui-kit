@@ -1,10 +1,22 @@
 # QA record: UI kit v1
 
+## Dec 17: host Back in a task editor
+
+At `a80140f`, WebKit at 320 and 1440 px left the list picker open and closed the underlying editor when the host called `uiDismissTop()`. With a draft it opened a discard prompt over the still-open picker instead. A shared picker mounted before the editor exposed the assumption that the last dialog in the document opened last. The fix uses the dialog containing focus and, after blur, the modal hit through its backdrop. Document order remains the fallback when neither identifies a dialog.
+
+The [isolated shell](../tools/qa/host.html) uses the v1 bundle, direct module imports, a host tint and a simulated 20 px bottom inset under a self-only CSP. It requests larger text and compact density. The [shared check](../tools/qa/host.mjs) switches to dark appearance, checks sheet width and button sizes, opens the picker with and without edits, and calls Back with focus inside and after blur. It checks that the editor survives, focus returns to Choose list, Keep editing retains the draft, Discard restores the original trigger and only then does Back fall through.
+
+- Go tests and vet passed. Chromium passed [147/147](qa-results.json) with the rebuilt Go example. The first run exposed two timeouts in the new checks. Waiting for the picker close event and old prompt removal before further actions resolved them. Twelve consecutive focused runs passed before the full rerun.
+- Firefox ESR 153.5.1 passed the keyboard path at 500 and 1440 px via `firefox.mjs`.
+- Linux WebKit 27.2 passed with simulated touch at 320 and 1440 px, including 44 px sheet buttons. A second pass served the fixture files through Playwright routes and fetched the actual bundled CSS, dialog and dismiss modules from the rebuilt Go example on loopback.
+- With a separate 200% root font stylesheet (32 px computed), WebKit showed no horizontal overflow in the open dialogs or their bodies. axe-core reported no violations in the editor, picker and discard prompt at 320 dark and 1440 light. This was a text scaling check.
+- The fixture models the host boundary. The Sol app pilot, physical Back gestures, Safari, WebView and assistive technology remain unverified.
+
 ## Dec 17: selection focus and standalone handoff
 
 In Chromium, pressing Space on Select all hid the focused checkbox and dropped focus to the document. Clearing from the bulk bar also attempted to focus a still-hidden toolbar. The kit now shows the destination before moving focus. On the Tasks page, Space moves to Mark done, Tab reaches Cancel, and both Escape and activating Cancel return to Select all.
 
-- Go 1.24.6 passed `go test ./...` and `go vet ./...`. Chromium passed [145/145](qa-results.json) with the Go example running, including the 316 v0 checks. The new Tasks checks cover focus and 44 px bulk targets at 320 and 1440 px. The focused Firefox ESR 153.5.1 run passed at 500 and 1440 px.
+- Go 1.24.6 passed `go test ./...` and `go vet ./...`. Chromium passed 145/145 with the Go example running, including the 316 v0 checks. The new Tasks checks cover focus and 44 px bulk targets at 320 and 1440 px. The focused Firefox ESR 153.5.1 run passed at 500 and 1440 px.
 - Run `cd tools/qa && npm ci && node handoff.mjs` to check the standalone reading list. It uses the bundled CSS and automatic loader under a self-only CSP. Chromium passed at 320, 1440 and 640 px (the last with 2× CSS zoom). Checks include simulated touch with compact requested, 44 px targets, Shift-click range, mixed selection, row focus, bulk focus and clearing.
 - Separate Linux Playwright 1.66.0 WebKit 27.2 spot check with simulated coarse pointer at 320 dark, 1440 light and 640 dark with 2× CSS zoom. Ran the shared selection check on Tasks, tapped a row checkbox and Cancel, and checked gallery menu navigation and confirmation Escape with focus return. All passed. axe-core reported no violations on those three Tasks views after clearing. Playwright was local to the test machine.
 - CSS zoom does not exercise the browser zoom controls. Full Firefox and WebKit suites, Safari, physical devices, screen readers and a consuming app pilot remain open.

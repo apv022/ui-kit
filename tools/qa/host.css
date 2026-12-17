@@ -1,0 +1,12 @@
+/* Sample host values. Appearance and insets belong to the shell. */
+:root {
+  --tint: #2456aa;
+  --safe-bottom: 20px;
+  --ui-accent: var(--tint);
+  --ui-focus: var(--tint);
+  --ui-inset-bottom: var(--safe-bottom);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --tint: #a6c8ff;
+}

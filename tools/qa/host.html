@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" class="ui" data-ui-insets="host" data-ui-text="larger" data-ui-density="compact">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>Task editor</title>
+  <link rel="stylesheet" href="/ui/dist/ui.css">
+  <link rel="stylesheet" href="host.css">
+  <script type="module" src="host.js"></script>
+</head>
+<body>
+  <main class="ui-container">
+    <h1>Tasks</h1>
+    <button class="ui-button" data-ui-dialog="editor">Edit task</button>
+  </main>
+  <!-- Shared picker is mounted before the page-specific editor. -->
+  <dialog class="ui-dialog" id="picker" aria-labelledby="pick-title">
+    <div class="ui-dialog-header"><h2 id="pick-title">Choose list</h2></div>
+    <div class="ui-dialog-body"><button class="ui-button" data-ui-close>Inbox</button></div>
+  </dialog>
+  <dialog class="ui-dialog" id="editor" data-ui-sheet data-ui-guard aria-labelledby="edit-title">
+    <div class="ui-dialog-header"><h2 id="edit-title">Edit task</h2></div>
+    <div class="ui-dialog-body">
+      <label>Title<input class="ui-input" value="Renew passport" autofocus></label>
+      <button class="ui-button" data-ui-dialog="picker">Choose list</button>
+    </div>
+    <div class="ui-dialog-footer"><button class="ui-button" data-ui-close>Cancel</button></div>
+  </dialog>
+</body>
+</html>

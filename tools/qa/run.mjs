@@ -1,3 +1,4 @@
+import {checkHost} from './host.mjs';
 import {checkSelection} from './selection.mjs';
 // UI kit acceptance checks (spec section 15), run in headless Chromium.
 //   cd tools/qa && npm ci && node run.mjs [--example http://127.0.0.1:8090] [--no-shots]
@@ -242,6 +243,11 @@ for (const width of [320, 1440]) {
       action.offsetHeight >= 44 && document.activeElement === action;
   });
   r.check(`bulk bar: long labels fit with large text at ${width}px`, fits);
+  const label = `host Back: picker, draft and focus at ${width}px`;
+  try {
+    await checkHost(page, origin, width === 320);
+    r.check(label, page.problems.length === 0, page.problems.join('; '));
+  } catch (error) { r.check(label, false, error.message); }
   await page.close();
 }
 try { await testFlow(browser, origin, r); } catch (error) { r.check('flow: script ran to the end', false, error.message.split('\n')[0]); }

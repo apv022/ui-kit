@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-17T22:21:10.091Z",
+  "date": "2026-12-17T22:29:41.065Z",
   "browser": "Chromium (headless, @sparticuz/chromium 158)",
   "puppeteer": "26.1.0",
-  "total": 145,
+  "total": 147,
   "failed": 0,
   "results": [
     {
@@ -226,12 +226,22 @@
       "detail": ""
     },
     {
+      "name": "host Back: picker, draft and focus at 320px",
+      "pass": true,
+      "detail": ""
+    },
+    {
       "name": "selection: keyboard focus and bulk targets at 1440px",
       "pass": true,
       "detail": ""
     },
     {
       "name": "bulk bar: long labels fit with large text at 1440px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "host Back: picker, draft and focus at 1440px",
       "pass": true,
       "detail": ""
     },
@@ -243,7 +253,7 @@
     {
       "name": "flow: shows when data was updated",
       "pass": true,
-      "detail": "Updated 10:20 PM"
+      "detail": "Updated 10:28 PM"
     },
     {
       "name": "flow: opening a task puts it in the URL",
@@ -348,7 +358,7 @@
     {
       "name": "flow: data marked as not up to date",
       "pass": true,
-      "detail": "Not up to date. Last updated 10:20 PM"
+      "detail": "Not up to date. Last updated 10:28 PM"
     },
     {
       "name": "flow: offline save says so and keeps input",
@@ -448,7 +458,7 @@
     {
       "name": "flow: failed refresh keeps data and offers Retry",
       "pass": true,
-      "detail": "Not up to date. Last updated 10:20 PM / 6 tasks"
+      "detail": "Not up to date. Last updated 10:28 PM / 6 tasks"
     },
     {
       "name": "flow: no console errors on wide screens",
@@ -703,7 +713,7 @@
     {
       "name": "first view: flow HTML + CSS + JS + icons ≤ 100 KiB compressed",
       "pass": true,
-      "detail": "41.6 KiB gzipped across 29 files (development build with @import; dist/ui.css is smaller)"
+      "detail": "41.7 KiB gzipped across 29 files (development build with @import; dist/ui.css is smaller)"
     },
     {
       "name": "security: markup in user input renders as text",
@@ -713,7 +723,7 @@
     {
       "name": "long list: 2,000 rows build and lay out in under 500 ms",
       "pass": true,
-      "detail": "114 ms on this machine"
+      "detail": "86 ms on this machine"
     },
     {
       "name": "budget: dist/ui.css ≤ 30 KiB gzipped",
@@ -723,7 +733,7 @@
     {
       "name": "budget: all JS modules ≤ 40 KiB gzipped",
       "pass": true,
-      "detail": "12.5 KiB gzipped, 42.9 KiB raw"
+      "detail": "12.6 KiB gzipped, 43.1 KiB raw"
     },
     {
       "name": "budget: icon sprite ≤ 12 KiB gzipped",

@@ -1,3 +1,4 @@
+import {checkHost} from './host.mjs';
 import {checkSelection} from './selection.mjs';
 // Run with the existing dev-only dependencies: FIREFOX=/path/to/firefox node firefox.mjs
 import assert from 'node:assert/strict';
@@ -46,7 +47,8 @@ try {
     await page.waitForFunction(() => Boolean(document.activeElement.closest('dialog[open]')));
     await page.keyboard.press('Escape');
     await page.waitForFunction(sel => document.activeElement.matches(sel) && !document.querySelector('dialog[open]'), {}, confirm);
-    console.log(`Firefox ${width}px: toolbar reflow and focus; menu and dialog keyboard checks passed`);
+    await checkHost(page, origin, false);
+    console.log(`Firefox ${width}px: toolbar reflow and focus; menu and dialog keyboard and host Back checks passed`);
     await page.close();
   }
 } finally {

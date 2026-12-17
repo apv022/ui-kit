@@ -4,6 +4,8 @@ The kit follows semantic versioning. Public contracts are the `ui-` classes and 
 
 ## Unreleased
 
+- Host Back dismisses the active modal before its editor even when the picker comes first in the document.
+
 - Keep keyboard focus when Select all swaps the toolbar for bulk actions and when Cancel or Escape clears the selection.
 
 ## 1.0.0 (2026-12-15)
