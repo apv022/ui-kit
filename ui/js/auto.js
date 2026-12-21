@@ -9,6 +9,9 @@ const MODULES = [
   ['[data-ui-selection]', () => import('./selection.js')],
   ['table[data-ui-sortable]', () => import('./sort.js')],
   ['[data-ui-pref]', () => import('./prefs.js')],
+  ['[data-ui-choice]', () => import('./choice.js')],
+  ['input.ui-range', () => import('./range.js')],
+  ['[data-ui-segmented], .ui-chips[data-ui-single]', () => import('./segmented.js')],
 ];
 
 export async function start(root = document) {

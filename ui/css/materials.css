@@ -1,0 +1,134 @@
+/* Finishes: glass and material. Tokens are in tokens/looks.css; these are the shape and behaviour
+   changes that tokens alone can't make. Set data-ui-look on <html> or any subtree. */
+@layer ui.components {
+  /* =================== glass ===================
+     Translucent layers over a colourful backdrop: blur and saturation, a bright top edge, floating
+     capsules for bars. Needs something behind it: the page gets an art-tinted backdrop. Keep text on
+     the strong glass (bars, menus, sheets); content cards use the lighter glass. */
+  :where([data-ui-look="glass"]).ui, [data-ui-look="glass"] :where(.ui-page, .ui-shell) {
+    background-color:var(--ui-bg);
+    background-image:
+      radial-gradient(60rem 40rem at 10% -10%, rgb(var(--ui-art) / .55), transparent 60%),
+      radial-gradient(50rem 36rem at 100% 10%, color-mix(in srgb, var(--ui-accent) 40%, transparent), transparent 60%),
+      radial-gradient(60rem 40rem at 50% 110%, rgb(var(--ui-art-deep) / .7), transparent 65%);
+    background-attachment:fixed;
+  }
+  [data-ui-look="glass"] :is(.ui-card, .ui-settings-group, .ui-list[data-variant="grouped"], .ui-hero, .ui-segmented, .ui-chips > :is(button, a), .ui-mood, .ui-tool-tile, .ui-button:not([data-variant]), .ui-input, .ui-select, .ui-textarea) {
+    background-color:var(--ui-surface-2); backdrop-filter:var(--ui-glass-filter); -webkit-backdrop-filter:var(--ui-glass-filter);
+    box-shadow:inset 0 1px 0 var(--ui-glass-shine), inset 0 0 0 1px var(--ui-glass-edge);
+  }
+  [data-ui-look="glass"] :is(.ui-card, .ui-settings-group, .ui-list[data-variant="grouped"], .ui-hero) { background-color:var(--ui-surface); }
+  [data-ui-look="glass"] :is(.ui-input, .ui-select, .ui-textarea) { border-color:var(--ui-boundary); }
+  [data-ui-look="glass"] :is(.ui-chips > [aria-pressed="true"], .ui-chips > [aria-current], .ui-tool-tile[aria-pressed="true"], .ui-tool-tile[data-active]) { background-color:var(--ui-accent); }
+  [data-ui-look="glass"] .ui-segmented > [aria-pressed="true"] { background:var(--ui-glass-strong); box-shadow:inset 0 1px 0 var(--ui-glass-shine), 0 2px 10px #0000002e; }
+  [data-ui-look="glass"] :is(.ui-rail, .ui-aside, .ui-aside-head) { background:var(--ui-glass); backdrop-filter:var(--ui-glass-filter); -webkit-backdrop-filter:var(--ui-glass-filter); }
+  [data-ui-look="glass"] .ui-button[data-variant="primary"] { box-shadow:inset 0 1px 0 #ffffff59, 0 6px 20px color-mix(in srgb, var(--ui-accent) 40%, transparent); }
+  [data-ui-look="glass"] :is(.ui-dialog, .ui-menu, .ui-popover, .ui-choice) { background:var(--ui-glass-strong); backdrop-filter:var(--ui-glass-filter); -webkit-backdrop-filter:var(--ui-glass-filter); box-shadow:var(--ui-p-shadow-3), inset 0 1px 0 var(--ui-glass-shine), inset 0 0 0 1px var(--ui-glass-edge); }
+  /* floating capsules: the tab bar and the now bar lift off the edge */
+  [data-ui-look="glass"] .ui-tabbar { inset-inline:var(--ui-p-space-3); inset-block-end:calc(var(--ui-inset-bottom) + var(--ui-p-space-2)); padding-block-end:0; border:0; border-radius:var(--ui-radius-pill);
+    box-shadow:0 10px 36px #00000040, inset 0 1px 0 var(--ui-glass-shine), inset 0 0 0 1px var(--ui-glass-edge); }
+  [data-ui-look="glass"] .ui-tabbar :is(a, button)[aria-current] { position:relative; }
+  [data-ui-look="glass"] .ui-tabbar :is(a, button)[aria-current]::before { content:""; position:absolute; inset:.375rem .5rem; z-index:-1; border-radius:var(--ui-radius-pill); background:var(--ui-hover); }
+  @media (min-width:48rem) {
+    [data-ui-look="glass"] .ui-now-bar { inset-inline:var(--ui-p-space-4); inset-block-end:calc(var(--ui-inset-bottom) + var(--ui-p-space-3)); block-size:var(--ui-now-bar); padding-block-end:0; border-radius:calc(var(--ui-radius-sheet) + 4px);
+      box-shadow:0 18px 50px #00000059, inset 0 1px 0 var(--ui-glass-shine), inset 0 0 0 1px var(--ui-glass-edge); }
+    html[data-ui-look="glass"]:has(.ui-now-bar:not([hidden])) { --ui-sticky-bottom:calc(var(--ui-now-bar) + var(--ui-p-space-3)); }
+  }
+  @media (max-width:47.99rem) {
+    [data-ui-look="glass"] .ui-now-bar { background:rgb(var(--ui-art-deep) / .55); background-image:linear-gradient(90deg, rgb(var(--ui-art) / .55), rgb(var(--ui-art-deep) / .5));
+      backdrop-filter:blur(30px) saturate(190%); -webkit-backdrop-filter:blur(30px) saturate(190%); box-shadow:0 10px 30px #00000059, inset 0 1px 0 #ffffff40, inset 0 0 0 1px #ffffff1f; }
+    html[data-ui-look="glass"]:has(.ui-tabbar:not([data-preview])) .ui-now-bar { --ui-now-bottom:calc(var(--ui-tabbar-h) + var(--ui-p-space-2)); }
+  }
+  [data-ui-look="glass"] dialog.ui-player { background-image:radial-gradient(120% 80% at 50% 0%, rgb(var(--ui-art) / .8), rgb(var(--ui-art-deep) / .95) 60%, #050507); }
+  [data-ui-look="glass"] .ui-player :is(.ui-tool-tile, .ui-player-panel) { backdrop-filter:blur(20px) saturate(160%); -webkit-backdrop-filter:blur(20px) saturate(160%); box-shadow:inset 0 1px 0 #ffffff33, inset 0 0 0 1px #ffffff1a; }
+
+  /* =================== material ===================
+     Material You shapes and behaviour: 40 px pill buttons with state layers, 16 px FAB corners, a
+     navigation bar with a pill indicator, outlined chips that fill when selected, the M3 switch and a
+     thick slider. Colours come from tokens/looks.css or js/art.js applyScheme(seed). */
+  [data-ui-look="material"] .ui-button { position:relative; overflow:hidden; font-weight:550; letter-spacing:.01em; }
+  [data-ui-look="material"] .ui-button::after, [data-ui-look="material"] :is(.ui-chips > :is(button, a), .ui-tool-tile, .ui-setting:not([data-chevron]), .ui-media-main, .ui-tile-main)::after {
+    content:""; position:absolute; inset:0; border-radius:inherit; background:currentColor; opacity:0; pointer-events:none; transition:opacity var(--ui-dur-fast) var(--ui-ease); }
+  [data-ui-look="material"] :is(.ui-chips > :is(button, a), .ui-tool-tile, .ui-media-main, .ui-tile-main) { position:relative; }
+  @media (hover:hover) {
+    [data-ui-look="material"] :is(.ui-button, .ui-chips > :is(button, a), .ui-tool-tile, :is(label, button, a).ui-setting:not([data-chevron]), .ui-media-main, .ui-tile-main):hover::after { opacity:.08; }
+    [data-ui-look="material"] :is(.ui-setting, .ui-media-main, .ui-tile-main, .ui-media-row):hover { background:none; }
+  }
+  [data-ui-look="material"] :is(.ui-button, .ui-chips > :is(button, a), .ui-tool-tile, .ui-setting:not([data-chevron]), .ui-media-main, .ui-tile-main):active::after { opacity:.12; }
+  [data-ui-look="material"] :is(.ui-button, .ui-chips > :is(button, a), .ui-tool-tile):active { transform:none; }
+  [data-ui-look="material"] .ui-button:not([data-variant]) { --ui-button-bg:var(--ui-m-surface-container-low); --ui-button-text:var(--ui-m-primary); box-shadow:0 1px 3px #0000002e; }
+  [data-ui-look="material"] .ui-button[data-variant="tonal"] { --ui-button-bg:var(--ui-m-secondary-container); --ui-button-text:var(--ui-m-on-secondary-container); }
+  [data-ui-look="material"] .ui-button[data-variant="outline"] { --ui-button-text:var(--ui-m-primary); border-color:var(--ui-m-outline); }
+  [data-ui-look="material"] .ui-button[data-variant="quiet"] { --ui-button-text:var(--ui-m-primary); }
+  [data-ui-look="material"] .ui-button:hover:not(:disabled) { background:var(--ui-button-bg); }
+  [data-ui-look="material"] .ui-fab { border-radius:16px; background:var(--ui-m-primary-container); color:var(--ui-m-on-primary-container); box-shadow:0 3px 8px #00000038; }
+  [data-ui-look="material"] .ui-card { background:var(--ui-m-surface-container-low); border-radius:12px; }
+  [data-ui-look="material"] .ui-card[data-variant="outline"] { background:var(--ui-m-surface); border-color:var(--ui-m-outline-variant); }
+  [data-ui-look="material"] .ui-card[data-variant="tonal"] { background:var(--ui-m-surface-container-highest); }
+  /* chips: 32 px, 8 px corners, outlined; selected fills with the secondary container and shows a check */
+  [data-ui-look="material"] .ui-chips > :is(button, a) { min-block-size:2rem; padding-inline:var(--ui-p-space-4); border-radius:8px; background:transparent; box-shadow:inset 0 0 0 1px var(--ui-m-outline); color:var(--ui-m-on-surface-variant); font-weight:550; }
+  [data-ui-look="material"] .ui-chips > :is([aria-pressed="true"], [aria-current], [aria-selected="true"]) { background:var(--ui-m-secondary-container); color:var(--ui-m-on-secondary-container); box-shadow:none; }
+  [data-ui-look="material"] .ui-chips > [aria-pressed="true"]::before { content:""; inline-size:.375rem; block-size:.7rem; margin-inline-end:.125rem; border:solid currentColor; border-width:0 2px 2px 0; rotate:45deg; translate:0 -2px; }
+  /* segmented buttons: outlined segments, the selected one filled with a check */
+  [data-ui-look="material"] .ui-segmented { gap:0; padding:0; border-radius:var(--ui-radius-pill); background:none; box-shadow:inset 0 0 0 1px var(--ui-m-outline); overflow:hidden; }
+  [data-ui-look="material"] .ui-segmented > button { min-block-size:2.5rem; border-radius:0; color:var(--ui-m-on-surface); font-weight:550; }
+  [data-ui-look="material"] .ui-segmented > button + button { box-shadow:inset 1px 0 0 var(--ui-m-outline); }
+  [data-ui-look="material"] .ui-segmented > :is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]) { background:var(--ui-m-secondary-container); color:var(--ui-m-on-secondary-container); box-shadow:none; }
+  [data-ui-look="material"] .ui-segmented > button + :is([aria-pressed="true"], [aria-checked="true"]) { box-shadow:inset 1px 0 0 var(--ui-m-outline); }
+  /* switch: 52 by 32, outlined when off, the thumb grows when on */
+  [data-ui-look="material"] .ui-switch { inline-size:3.25rem; block-size:2rem; background:var(--ui-m-surface-container-highest); box-shadow:inset 0 0 0 2px var(--ui-m-outline); }
+  [data-ui-look="material"] .ui-switch::before { inset-block-start:8px; inset-inline-start:8px; inline-size:1rem; block-size:1rem; background:var(--ui-m-outline); box-shadow:none; transition:all var(--ui-dur) var(--ui-spring); }
+  [data-ui-look="material"] .ui-switch:checked { background:var(--ui-m-primary); box-shadow:none; }
+  [data-ui-look="material"] .ui-switch:checked::before { inset-block-start:4px; inline-size:1.5rem; block-size:1.5rem; background:var(--ui-m-on-primary); translate:1.25rem 0; }
+  [data-ui-look="material"] .ui-switch:checked:dir(rtl)::before { translate:-1.25rem 0; }
+  [data-ui-look="material"] .ui-switch:active::before { inline-size:1.75rem; block-size:1.75rem; inset-block-start:2px; inset-inline-start:2px; }
+  /* slider: a thick track with a gap and a bar handle */
+  [data-ui-look="material"] .ui-range { min-block-size:2.75rem; --ui-range-track:var(--ui-m-secondary-container); --ui-range-fill:var(--ui-m-primary); }
+  [data-ui-look="material"] .ui-range::-webkit-slider-runnable-track { block-size:1rem; border-radius:8px; }
+  [data-ui-look="material"] .ui-range::-webkit-slider-thumb { inline-size:4px; block-size:2.75rem; margin-block-start:-.875rem; border-radius:2px; background:var(--ui-m-primary); box-shadow:0 0 0 4px var(--ui-bg); }
+  [data-ui-look="material"] .ui-range::-moz-range-track { block-size:1rem; border-radius:8px; }
+  [data-ui-look="material"] .ui-range::-moz-range-progress { block-size:1rem; border-radius:8px; }
+  [data-ui-look="material"] .ui-range::-moz-range-thumb { inline-size:4px; block-size:2.75rem; border-radius:2px; background:var(--ui-m-primary); box-shadow:0 0 0 4px var(--ui-bg); }
+  /* The player always sits on dark artwork, so its Material roles resolve to their dark tones. */
+  [data-ui-look="material"] dialog.ui-player { color-scheme:dark; }
+  [data-ui-look="material"] dialog.ui-player .ui-range::-webkit-slider-thumb { box-shadow:none; }
+  [data-ui-look="material"] dialog.ui-player .ui-range::-moz-range-thumb { box-shadow:none; }
+  /* The now bar keeps a slim seek line. */
+  [data-ui-look="material"] .ui-now-seek > .ui-range { min-block-size:1.25rem; }
+  [data-ui-look="material"] .ui-now-seek > .ui-range::-webkit-slider-runnable-track { block-size:.375rem; border-radius:3px; }
+  [data-ui-look="material"] .ui-now-seek > .ui-range::-webkit-slider-thumb { block-size:1.125rem; margin-block-start:-.375rem; box-shadow:0 0 0 3px var(--ui-m-surface-container); }
+  [data-ui-look="material"] .ui-now-seek > .ui-range::-moz-range-track { block-size:.375rem; border-radius:3px; }
+  [data-ui-look="material"] .ui-now-seek > .ui-range::-moz-range-progress { block-size:.375rem; border-radius:3px; }
+  [data-ui-look="material"] .ui-now-seek > .ui-range::-moz-range-thumb { block-size:1.125rem; box-shadow:0 0 0 3px var(--ui-m-surface-container); }
+  /* navigation bar: 80 px with a pill indicator behind the icon */
+  [data-ui-look="material"] .ui-tabbar { background:var(--ui-m-surface-container); backdrop-filter:none; border-block-start:0; }
+  [data-ui-look="material"] .ui-tabbar :is(a, button) { gap:4px; color:var(--ui-m-on-surface-variant); font-size:.75rem; font-weight:550; }
+  [data-ui-look="material"] .ui-tabbar :is(a, button) .ui-icon { box-sizing:content-box; padding:.25rem 1.25rem; border-radius:var(--ui-radius-pill); transition:background-color var(--ui-dur) var(--ui-ease); }
+  [data-ui-look="material"] .ui-tabbar :is(a, button)[aria-current] { color:var(--ui-m-on-surface); font-weight:650; }
+  [data-ui-look="material"] .ui-tabbar :is(a, button)[aria-current] .ui-icon { background:var(--ui-m-secondary-container); color:var(--ui-m-on-secondary-container); }
+  /* navigation rail and drawer items: full pills */
+  [data-ui-look="material"] .ui-nav a { border-radius:var(--ui-radius-pill); min-block-size:var(--ui-control); }
+  [data-ui-look="material"] .ui-nav a[aria-current] { background:var(--ui-m-secondary-container); color:var(--ui-m-on-secondary-container); }
+  [data-ui-look="material"] .ui-nav a[aria-current] .ui-icon { color:inherit; }
+  [data-ui-look="material"] :is(.ui-rail, .ui-aside, .ui-aside-head) { background:var(--ui-m-surface-container-low); box-shadow:none; }
+  [data-ui-look="material"] .ui-appbar { background:var(--ui-m-surface); box-shadow:none; backdrop-filter:none; }
+  [data-ui-look="material"] .ui-settings-group { background:var(--ui-m-surface-container); border-radius:20px; }
+  [data-ui-look="material"] .ui-setting + .ui-setting::before { display:none; }
+  [data-ui-look="material"] .ui-setting-icon { border-radius:50%; background:var(--ui-m-secondary-container); color:var(--ui-m-on-secondary-container); }
+  [data-ui-look="material"] :is(.ui-menu, .ui-popover, .ui-choice) { border-radius:16px; background:var(--ui-m-surface-container); backdrop-filter:none; box-shadow:0 4px 12px #00000038; }
+  [data-ui-look="material"] .ui-choice [role="menuitemradio"][aria-checked="true"] { background:var(--ui-m-secondary-container); color:var(--ui-m-on-secondary-container); }
+  [data-ui-look="material"] .ui-dialog { background:var(--ui-m-surface-container-high); border-radius:28px; }
+  [data-ui-look="material"] .ui-tool-tile { border-radius:var(--ui-radius-pill); background:var(--ui-m-surface-container-highest); }
+  [data-ui-look="material"] .ui-tool-tile:is([aria-pressed="true"], [data-active]) { background:var(--ui-m-primary); color:var(--ui-m-on-primary); }
+  [data-ui-look="material"] .ui-mood { border-radius:12px; background-color:var(--ui-m-surface-container-high); }
+  [data-ui-look="material"] .ui-now-bar { background:var(--ui-m-surface-container); background-image:none; backdrop-filter:none; box-shadow:none; }
+  @media (max-width:47.99rem) {
+    [data-ui-look="material"] .ui-now-bar { background:var(--ui-m-primary-container); color:var(--ui-m-on-primary-container); border-radius:16px; box-shadow:0 3px 10px #00000033; }
+    [data-ui-look="material"] .ui-now-bar :is(.ui-toggle, .ui-transport > button, .ui-icon-button) { color:var(--ui-m-on-primary-container); }
+    [data-ui-look="material"] .ui-now-sub { color:var(--ui-m-on-primary-container); opacity:.75; }
+    [data-ui-look="material"] .ui-now-progress { background:color-mix(in srgb, var(--ui-m-on-primary-container) 20%, transparent); }
+    [data-ui-look="material"] .ui-now-progress > span { background:var(--ui-m-primary); }
+  }
+  [data-ui-look="material"] .ui-transport > .ui-transport-main { border-radius:28%; background:var(--ui-m-primary); color:var(--ui-m-on-primary); }
+  [data-ui-look="material"] dialog.ui-player .ui-transport > .ui-transport-main { border-radius:32%; }
+}

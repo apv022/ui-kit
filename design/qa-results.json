@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17T22:29:41.065Z",
+  "date": "2026-12-21T06:41:22.975Z",
   "browser": "Chromium (headless, @sparticuz/chromium 158)",
   "puppeteer": "26.1.0",
   "total": 147,
@@ -253,7 +253,7 @@
     {
       "name": "flow: shows when data was updated",
       "pass": true,
-      "detail": "Updated 10:28 PM"
+      "detail": "Updated 06:40 AM"
     },
     {
       "name": "flow: opening a task puts it in the URL",
@@ -358,7 +358,7 @@
     {
       "name": "flow: data marked as not up to date",
       "pass": true,
-      "detail": "Not up to date. Last updated 10:28 PM"
+      "detail": "Not up to date. Last updated 06:40 AM"
     },
     {
       "name": "flow: offline save says so and keeps input",
@@ -458,7 +458,7 @@
     {
       "name": "flow: failed refresh keeps data and offers Retry",
       "pass": true,
-      "detail": "Not up to date. Last updated 10:28 PM / 6 tasks"
+      "detail": "Not up to date. Last updated 06:40 AM / 6 tasks"
     },
     {
       "name": "flow: no console errors on wide screens",
@@ -478,7 +478,7 @@
     {
       "name": "flow (390px): Back returns focus to the task row",
       "pass": true,
-      "detail": "{\"tag\":\"A\",\"text\":\"Back up APK signing keysSol · Due Fri, Dec 18\",\"role\":null,\"id\":\"\"}"
+      "detail": "{\"tag\":\"A\",\"text\":\"Back up APK signing keysSol · Due Tue, Dec 22\",\"role\":null,\"id\":\"\"}"
     },
     {
       "name": "flow (390px): no console errors",
@@ -488,22 +488,22 @@
     {
       "name": "contrast: light indigo (text 4.5:1, focus and control edges 3:1)",
       "pass": true,
-      "detail": "min text 5.92"
+      "detail": "min text 6.11"
     },
     {
       "name": "contrast: light teal (text 4.5:1, focus and control edges 3:1)",
       "pass": true,
-      "detail": "min text 5.92"
+      "detail": "min text 6.11"
     },
     {
       "name": "contrast: light plum (text 4.5:1, focus and control edges 3:1)",
       "pass": true,
-      "detail": "min text 5.92"
+      "detail": "min text 6.11"
     },
     {
       "name": "contrast: light rust (text 4.5:1, focus and control edges 3:1)",
       "pass": true,
-      "detail": "min text 5.92"
+      "detail": "min text 5.87"
     },
     {
       "name": "contrast: light forest (text 4.5:1, focus and control edges 3:1)",
@@ -513,37 +513,37 @@
     {
       "name": "contrast: light graphite (text 4.5:1, focus and control edges 3:1)",
       "pass": true,
-      "detail": "min text 5.92"
+      "detail": "min text 6.11"
     },
     {
       "name": "contrast: dark indigo (text 4.5:1, focus and control edges 3:1)",
       "pass": true,
-      "detail": "min text 6.94"
+      "detail": "min text 6.92"
     },
     {
       "name": "contrast: dark teal (text 4.5:1, focus and control edges 3:1)",
       "pass": true,
-      "detail": "min text 6.94"
+      "detail": "min text 6.92"
     },
     {
       "name": "contrast: dark plum (text 4.5:1, focus and control edges 3:1)",
       "pass": true,
-      "detail": "min text 6.94"
+      "detail": "min text 6.92"
     },
     {
       "name": "contrast: dark rust (text 4.5:1, focus and control edges 3:1)",
       "pass": true,
-      "detail": "min text 6.94"
+      "detail": "min text 6.92"
     },
     {
       "name": "contrast: dark forest (text 4.5:1, focus and control edges 3:1)",
       "pass": true,
-      "detail": "min text 6.94"
+      "detail": "min text 6.92"
     },
     {
       "name": "contrast: dark graphite (text 4.5:1, focus and control edges 3:1)",
       "pass": true,
-      "detail": "min text 6.94"
+      "detail": "min text 6.92"
     },
     {
       "name": "no horizontal overflow: gallery 320px light",
@@ -673,7 +673,7 @@
     {
       "name": "switch: keeps its track width inside a check row",
       "pass": true,
-      "detail": "44px"
+      "detail": "46px"
     },
     {
       "name": "v0 kit: existing browser tests",
@@ -713,7 +713,7 @@
     {
       "name": "first view: flow HTML + CSS + JS + icons ≤ 100 KiB compressed",
       "pass": true,
-      "detail": "41.7 KiB gzipped across 29 files (development build with @import; dist/ui.css is smaller)"
+      "detail": "57.8 KiB gzipped across 34 files (development build with @import; dist/ui.css is smaller)"
     },
     {
       "name": "security: markup in user input renders as text",
@@ -723,22 +723,22 @@
     {
       "name": "long list: 2,000 rows build and lay out in under 500 ms",
       "pass": true,
-      "detail": "86 ms on this machine"
+      "detail": "201 ms on this machine"
     },
     {
       "name": "budget: dist/ui.css ≤ 30 KiB gzipped",
       "pass": true,
-      "detail": "8.9 KiB gzipped, 45.8 KiB raw"
+      "detail": "18.2 KiB gzipped, 110.2 KiB raw"
     },
     {
       "name": "budget: all JS modules ≤ 40 KiB gzipped",
       "pass": true,
-      "detail": "12.6 KiB gzipped, 43.1 KiB raw"
+      "detail": "19.4 KiB gzipped, 64.0 KiB raw"
     },
     {
       "name": "budget: icon sprite ≤ 12 KiB gzipped",
       "pass": true,
-      "detail": "1.4 KiB gzipped"
+      "detail": "2.4 KiB gzipped"
     }
   ]
 }

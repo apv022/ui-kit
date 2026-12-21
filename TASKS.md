@@ -1,6 +1,7 @@
 # Tasks
 
 ## v1 (`ui/`), built 2026-12-15 against UI-KIT-SPEC.md
+- 1.1 (2026-12-21): default look retuned to Ares; Glass and Material You looks; settings rows and choice menus; media, player, lyrics and app-shell patterns; patterns page and music app examples; PATTERNS.md. Headless Chromium: 147/147 v1 checks and 138/138 v2 checks. Not checked: Firefox, Safari, real phones, screen readers.
 - Host Back now closes the active picker before its editor. The isolated host fixture covers draft retention and focus return.
 - Selection focus now follows the visible toolbar. Chromium passed 147/147 plus the standalone reading list fixture. Focused Firefox and WebKit checks passed (design/qa.md).
 - Bulk selection toolbar: long unbroken counts and action labels now wrap at large text; focused Chromium and Firefox checks recorded in design/qa.md. Full cross-browser/device verification remains open.
@@ -8,6 +9,7 @@
 Done: design brief, research and decisions; tokens (light, dark, two densities, three text sizes, six accents); layered CSS bundled to `ui/dist/ui.css`; 13 ES modules; 38 icons; gallery with a state matrix; Tasks example flow (URL state, search, filters, bulk actions with confirm and undo, validation, server errors, edit conflicts, unsaved-changes guard, offline and stale states); Go package, bundler, static server and a server-rendered example that works without JavaScript; README, CHANGELOG, MIT licence, dependency inventory. Checks: 147 of 147 browser checks in headless Chromium, `go test ./...`, v0 suite 316 of 316. Evidence and gaps in `design/qa.md`.
 
 Open:
+0. Look over the 1.1 default look and the Glass and Material looks on a real phone; pilot them in Ares or Raygent.
 1. Verify in Firefox, Safari and WebKit, and Android WebView on a phone (touch, on-screen keyboard, safe areas, rotation, system back through `dismissTop()`).
 2. Manual screen-reader pass (TalkBack, Orca or NVDA; VoiceOver when a Mac or iPhone is available).
 3. APV to decide: keep the npm-based check harness in `tools/qa` (development only, never shipped), or replace it.

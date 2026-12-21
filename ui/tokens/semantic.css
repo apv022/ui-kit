@@ -15,7 +15,7 @@
   [data-ui-accent="forest"] { --ui-accent-l:var(--ui-p-forest); --ui-accent-l-on:var(--ui-p-forest-on); --ui-accent-l-soft:var(--ui-p-forest-soft); --ui-accent-d:var(--ui-p-forest-d); --ui-accent-d-on:var(--ui-p-forest-d-on); --ui-accent-d-soft:var(--ui-p-forest-d-soft); }
   [data-ui-accent="graphite"] { --ui-accent-l:var(--ui-p-graphite); --ui-accent-l-on:var(--ui-p-graphite-on); --ui-accent-l-soft:var(--ui-p-graphite-soft); --ui-accent-d:var(--ui-p-graphite-d); --ui-accent-d-on:var(--ui-p-graphite-d-on); --ui-accent-d-soft:var(--ui-p-graphite-d-soft); }
 
-  :root, [data-ui-accent], [data-ui-theme] {
+  :root, [data-ui-accent], [data-ui-theme], [data-ui-look] {
     --ui-bg:light-dark(var(--ui-p-gray-25),var(--ui-p-ink-950));
     --ui-surface:light-dark(var(--ui-p-gray-0),var(--ui-p-ink-900));
     --ui-surface-2:light-dark(var(--ui-p-gray-50),var(--ui-p-ink-800));
@@ -36,8 +36,10 @@
     --ui-warning-soft:light-dark(var(--ui-p-amber-50),var(--ui-p-amber-950));
     --ui-focus:var(--ui-accent);
     --ui-selected:var(--ui-accent-soft);
-    --ui-scrim:light-dark(#0f111566,#000000a6);
+    --ui-scrim:light-dark(#0c0c1066,#000000b3);
     --ui-shadow:var(--ui-p-shadow-2);
+    --ui-hover:light-dark(#1d1d1f0d,#ffffff10);
+    --ui-press:light-dark(#1d1d1f17,#ffffff1a);
   }
 
   :root {
@@ -55,6 +57,14 @@
     --ui-gutter:var(--ui-p-space-4);
     --ui-measure:68ch;
     --ui-dur-fast:var(--ui-p-dur-1); --ui-dur:var(--ui-p-dur-2); --ui-dur-slow:var(--ui-p-dur-3); --ui-ease:var(--ui-p-ease);
+    --ui-dur-sheet:var(--ui-p-dur-4); --ui-spring:var(--ui-p-spring); --ui-press-scale:.96;
+    --ui-radius-pill:var(--ui-p-radius-full);
+    /* Art colour (RGB triplets, use as rgb(var(--ui-art) / .5)): js/art.js setArtColor() sets them from a picture.
+       --ui-on-art* colour text and fills on art-coloured surfaces, which are always dark enough for white. */
+    --ui-art:84 72 150; --ui-art-deep:24 22 40;
+    --ui-on-art:#ffffff; --ui-on-art-2:#ffffffb8; --ui-on-art-3:#ffffff6b; --ui-on-art-fill:#ffffff1f;
+    /* Player chrome */
+    --ui-now-bar:5.5rem; --ui-mini-bar:3.875rem; --ui-tabbar-h:3.875rem; --ui-aside:22.5rem; --ui-rail:14.5rem;
     /* Stacking scale: sticky < dropdown fallback < toast. Native top layer (dialog, popover) sits above all. */
     --ui-z-sticky:10; --ui-z-raised:20; --ui-z-toast:30;
     /* Safe areas: the page owns them unless a native host sets data-ui-insets="host" */
@@ -70,5 +80,5 @@
   [data-ui-text="larger"] { --ui-text-scale:1.25; }
   @media (min-width:75rem) { :root { --ui-gutter:var(--ui-p-space-6); } }
   @media (max-width:22rem) { :root { --ui-gutter:var(--ui-p-space-3); } }
-  @media (prefers-reduced-motion:reduce) { :root { --ui-dur-fast:0ms; --ui-dur:0ms; --ui-dur-slow:0ms; } }
+  @media (prefers-reduced-motion:reduce) { :root { --ui-dur-fast:0ms; --ui-dur:0ms; --ui-dur-slow:0ms; --ui-dur-sheet:0ms; --ui-press-scale:1; } }
 }

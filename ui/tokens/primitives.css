@@ -2,10 +2,10 @@
 @layer ui.tokens {
   :root {
     /* Neutral (slightly cool) */
-    --ui-p-gray-0:#ffffff; --ui-p-gray-25:#f6f7f9; --ui-p-gray-50:#eef0f3; --ui-p-gray-100:#e2e5ea;
-    --ui-p-gray-150:#dde1e7; --ui-p-gray-400:#78818f; --ui-p-gray-600:#535c6a; --ui-p-gray-900:#171a21;
-    --ui-p-ink-50:#eef1f6; --ui-p-ink-200:#a7b0bf; --ui-p-ink-350:#838d9f; --ui-p-ink-750:#2c313b;
-    --ui-p-ink-800:#22262e; --ui-p-ink-850:#2d323c; --ui-p-ink-900:#171a20; --ui-p-ink-950:#0f1115;
+    --ui-p-gray-0:#ffffff; --ui-p-gray-25:#f5f5f7; --ui-p-gray-50:#efeff4; --ui-p-gray-100:#e5e5ec;
+    --ui-p-gray-150:#e1e1e8; --ui-p-gray-400:#82828f; --ui-p-gray-600:#585865; --ui-p-gray-900:#1d1d1f;
+    --ui-p-ink-50:#f5f5f7; --ui-p-ink-200:#acacb6; --ui-p-ink-350:#81818e; --ui-p-ink-750:#2d2d38;
+    --ui-p-ink-800:#23232c; --ui-p-ink-850:#2a2a33; --ui-p-ink-900:#17171d; --ui-p-ink-950:#0c0c10;
 
     /* Status */
     --ui-p-red-700:#b02331; --ui-p-red-50:#fcebed; --ui-p-red-300:#ff9da7; --ui-p-red-950:#3c1f25; --ui-p-red-990:#2a0b10;
@@ -14,8 +14,8 @@
 
     /* Accent presets: [light fill, light on-fill, light soft, dark fill, dark on-fill, dark soft].
        Every pair is checked by tests/contrast (text ≥ 4.5:1 on bg, surface, surface-2, surface-3 and soft). */
-    --ui-p-indigo:#3550b0; --ui-p-indigo-on:#ffffff; --ui-p-indigo-soft:#e8edfb;
-    --ui-p-indigo-d:#9fb3ff; --ui-p-indigo-d-on:#0e1633; --ui-p-indigo-d-soft:#232d4c;
+    --ui-p-indigo:#5440d0; --ui-p-indigo-on:#ffffff; --ui-p-indigo-soft:#ece9fd;
+    --ui-p-indigo-d:#a99aff; --ui-p-indigo-d-on:#0c0820; --ui-p-indigo-d-soft:#2a2547;
     --ui-p-teal:#0b6670; --ui-p-teal-on:#ffffff; --ui-p-teal-soft:#def2f3;
     --ui-p-teal-d:#6fd3dc; --ui-p-teal-d-on:#062226; --ui-p-teal-d-soft:#163639;
     --ui-p-plum:#7a3a8c; --ui-p-plum-on:#ffffff; --ui-p-plum-soft:#f4e8f7;
@@ -34,16 +34,17 @@
     /* Type */
     --ui-p-font-sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Ubuntu,Cantarell,sans-serif;
     --ui-p-font-mono:ui-monospace,"SF Mono","Cascadia Mono","JetBrains Mono","DejaVu Sans Mono",Menlo,Consolas,monospace;
-    --ui-p-size-sm:.875rem; --ui-p-size-md:1rem; --ui-p-size-lg:1.125rem; --ui-p-size-xl:1.375rem; --ui-p-size-2xl:1.75rem;
+    --ui-p-size-xs:.75rem; --ui-p-size-sm:.875rem; --ui-p-size-md:1rem; --ui-p-size-lg:1.125rem; --ui-p-size-xl:1.375rem; --ui-p-size-2xl:1.875rem; --ui-p-size-3xl:2.375rem;
+    --ui-p-size-display:clamp(1.875rem, 1.2rem + 3vw, 2.75rem); --ui-p-size-hero:clamp(2.25rem, 1rem + 6vw, 4.5rem);
     --ui-p-leading-tight:1.25; --ui-p-leading:1.5;
-    --ui-p-weight-medium:550; --ui-p-weight-bold:650;
+    --ui-p-weight-medium:550; --ui-p-weight-bold:650; --ui-p-weight-heavy:750;
 
     /* Shape and depth */
-    --ui-p-radius-sm:4px; --ui-p-radius-md:6px; --ui-p-radius-lg:10px; --ui-p-radius-xl:16px; --ui-p-radius-full:999px;
-    --ui-p-shadow-1:0 1px 2px #0f11151a; --ui-p-shadow-2:0 8px 28px #0f111526,0 1px 4px #0f111514;
+    --ui-p-radius-sm:6px; --ui-p-radius-md:12px; --ui-p-radius-lg:16px; --ui-p-radius-xl:24px; --ui-p-radius-full:999px;
+    --ui-p-shadow-1:0 2px 8px #0000001f; --ui-p-shadow-2:0 18px 48px #0000003d,0 2px 8px #0000001f; --ui-p-shadow-3:0 24px 70px #0000008c;
 
     /* Time */
-    --ui-p-dur-1:120ms; --ui-p-dur-2:200ms; --ui-p-dur-3:280ms; --ui-p-ease:cubic-bezier(.2,0,0,1);
+    --ui-p-dur-1:120ms; --ui-p-dur-2:200ms; --ui-p-dur-3:280ms; --ui-p-dur-4:420ms; --ui-p-ease:cubic-bezier(.2,0,0,1); --ui-p-spring:cubic-bezier(.32,.72,0,1);
 
     /* Control sizes */
     --ui-p-control-comfortable:44px; --ui-p-control-compact:32px;

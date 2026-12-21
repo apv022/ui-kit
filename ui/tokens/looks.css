@@ -1,0 +1,80 @@
+/* Looks: three finishes over the same components, set with data-ui-look on <html> (or any subtree).
+     (absent) expressive  Ares: dark-first, flat tonal surfaces, art-coloured player chrome, big type.
+     glass                Translucent layers over a colourful backdrop: blur, saturation, a bright edge.
+     material             Material You (Material 3) roles: tonal surfaces, a seed palette, state layers.
+   js/art.js applyScheme(seed) computes the Material roles from any colour (a cover, a wallpaper, a brand). */
+@layer ui.tokens {
+  :root, [data-ui-look], [data-ui-theme] {
+    /* Glass material, used by bars and floating chrome in every look; the glass look uses it everywhere. */
+    --ui-glass:light-dark(#ffffffc7,#16161dc4);
+    --ui-glass-strong:light-dark(#ffffffe6,#1b1b23eb);
+    --ui-glass-filter:blur(24px) saturate(180%);
+    --ui-glass-edge:light-dark(#ffffffb3,#ffffff17);
+    --ui-glass-shine:light-dark(#ffffff,#ffffff38);
+
+    /* Material 3 roles (baseline violet seed). Only the material look maps the kit's roles onto these. */
+    --ui-m-primary:light-dark(#6750a4,#d0bcff);
+    --ui-m-on-primary:light-dark(#ffffff,#381e72);
+    --ui-m-primary-container:light-dark(#eaddff,#4f378b);
+    --ui-m-on-primary-container:light-dark(#21005d,#eaddff);
+    --ui-m-secondary-container:light-dark(#e8def8,#4a4458);
+    --ui-m-on-secondary-container:light-dark(#1d192b,#e8def8);
+    --ui-m-tertiary:light-dark(#7d5260,#efb8c8);
+    --ui-m-tertiary-container:light-dark(#ffd8e4,#633b48);
+    --ui-m-surface:light-dark(#fef7ff,#141218);
+    --ui-m-surface-container-low:light-dark(#f7f2fa,#1d1b20);
+    --ui-m-surface-container:light-dark(#f3edf7,#211f26);
+    --ui-m-surface-container-high:light-dark(#ece6f0,#2b2930);
+    --ui-m-surface-container-highest:light-dark(#e6e0e9,#36343b);
+    --ui-m-on-surface:light-dark(#1d1b20,#e6e0e9);
+    --ui-m-on-surface-variant:light-dark(#49454f,#cac4d0);
+    --ui-m-outline:light-dark(#79747e,#938f99);
+    --ui-m-outline-variant:light-dark(#cac4d0,#49454f);
+    --ui-m-error:light-dark(#b3261e,#f2b8b5);
+    --ui-m-on-error:light-dark(#ffffff,#601410);
+  }
+
+  /* A subtree with another look puts back the shape tokens that only Material changes. */
+  [data-ui-look="expressive"], [data-ui-look="glass"] {
+    --ui-radius:var(--ui-p-radius-md); --ui-radius-group:var(--ui-p-radius-lg); --ui-radius-sheet:var(--ui-p-radius-xl);
+    --ui-spring:var(--ui-p-spring); --ui-tabbar-h:3.875rem;
+  }
+  [data-ui-look="material"] {
+    --ui-bg:var(--ui-m-surface);
+    --ui-surface:var(--ui-m-surface-container-low);
+    --ui-surface-2:var(--ui-m-surface-container-high);
+    --ui-surface-3:var(--ui-m-surface-container-highest);
+    --ui-text:var(--ui-m-on-surface);
+    --ui-muted:var(--ui-m-on-surface-variant);
+    --ui-border:var(--ui-m-outline-variant);
+    --ui-boundary:var(--ui-m-outline);
+    --ui-accent:var(--ui-m-primary);
+    --ui-on-accent:var(--ui-m-on-primary);
+    --ui-accent-soft:var(--ui-m-secondary-container);
+    --ui-danger:var(--ui-m-error);
+    --ui-on-danger:var(--ui-m-on-error);
+    --ui-focus:var(--ui-m-primary);
+    --ui-selected:var(--ui-m-secondary-container);
+    --ui-hover:color-mix(in srgb, var(--ui-m-on-surface) 8%, transparent);
+    --ui-press:color-mix(in srgb, var(--ui-m-on-surface) 12%, transparent);
+    --ui-glass:var(--ui-m-surface-container);
+    --ui-glass-strong:var(--ui-m-surface-container);
+    --ui-glass-filter:none;
+    --ui-glass-edge:transparent;
+    --ui-radius:12px; --ui-radius-group:16px; --ui-radius-sheet:28px;
+    --ui-spring:cubic-bezier(.2,0,0,1);
+    --ui-tabbar-h:5rem;
+  }
+
+  [data-ui-look="glass"] {
+    --ui-surface:light-dark(#ffffffb3,#1d1d26a6);
+    --ui-surface-2:light-dark(#ffffff8c,#2a2a3599);
+    --ui-surface-3:light-dark(#ffffffb3,#353542b3);
+    --ui-border:light-dark(#ffffff99,#ffffff1f);
+    --ui-glass:light-dark(#ffffff8c,#1a1a2399);
+    --ui-glass-strong:light-dark(#ffffffcc,#1c1c26d9);
+    --ui-glass-filter:blur(28px) saturate(190%) brightness(1.04);
+    --ui-glass-edge:light-dark(#ffffffe6,#ffffff2e);
+    --ui-radius-group:22px; --ui-radius-sheet:30px;
+  }
+}

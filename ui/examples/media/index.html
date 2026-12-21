@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" class="ui" data-ui-icons="../../icons/sprite.svg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Listen · UI kit media example</title>
+<script src="../../js/prefs-boot.js"></script>
+<link rel="stylesheet" href="../../ui.css">
+<link rel="stylesheet" href="media.css">
+<script type="module" src="media.js"></script>
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to content</a>
+<div class="ui-shell" id="shell">
+  <aside class="ui-rail" aria-label="Listen">
+    <div class="ui-rail-brand"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#sparkle"/></svg><span>Listen</span></div>
+    <nav class="ui-nav" aria-label="Sections" data-nav>
+      <a href="#home"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#home"/></svg>Home</a>
+      <a href="#search"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#search"/></svg>Search</a>
+      <a href="#library"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#library"/></svg>Library</a>
+    </nav>
+    <div class="ui-rail-foot ui-nav">
+      <a href="#settings" data-open-settings><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#settings"/></svg>Settings</a>
+      <a href="../patterns/"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#grid"/></svg>Patterns</a>
+    </div>
+  </aside>
+
+  <main class="ui-shell-main" id="main" tabindex="-1">
+    <header class="ui-topbar">
+      <div class="ui-rail-brand"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#sparkle"/></svg><span>Listen</span></div>
+      <button class="ui-button ui-icon-button" data-variant="quiet" type="button" data-open-settings aria-label="Settings"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#settings"/></svg></button>
+    </header>
+
+    <section id="home" data-view aria-labelledby="home-title">
+      <h1 class="ui-display" id="home-title">Good evening</h1>
+      <div class="ui-shelf">
+        <div class="ui-shelf-head"><h2>Quick picks</h2><button type="button" data-play-all>Play all</button></div>
+        <ul class="ui-quickpicks ui-media-list" id="quickpicks"></ul>
+      </div>
+      <div class="ui-shelf">
+        <div class="ui-shelf-head"><h2>Listen again</h2></div>
+        <div class="ui-scroller" id="again"></div>
+      </div>
+      <div class="ui-shelf">
+        <div class="ui-shelf-head"><h2>Moods and genres</h2></div>
+        <div class="ui-moods" id="moods"></div>
+      </div>
+      <div class="ui-shelf">
+        <div class="ui-shelf-head"><h2>Artists you follow</h2></div>
+        <div class="ui-scroller" id="artists"></div>
+      </div>
+    </section>
+
+    <section id="search" data-view hidden aria-labelledby="search-title">
+      <h1 class="ui-display" id="search-title">Search</h1>
+      <form class="ui-search" data-size="lg" role="search" id="search-form">
+        <svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#search"/></svg>
+        <input class="ui-input" type="search" id="q" placeholder="Artists, tracks, albums" aria-label="Search" autocomplete="off">
+      </form>
+      <div class="ui-chips" data-bleed data-ui-single role="group" aria-label="Show" id="search-filter">
+        <button type="button" aria-pressed="true" value="all">All</button>
+        <button type="button" aria-pressed="false" value="tracks">Tracks</button>
+        <button type="button" aria-pressed="false" value="artists">Artists</button>
+        <button type="button" aria-pressed="false" value="downloads">Downloads</button>
+      </div>
+      <div id="results"></div>
+    </section>
+
+    <section id="library" data-view hidden aria-labelledby="library-title">
+      <h1 class="ui-display" id="library-title">Library</h1>
+      <div class="ui-chips" data-size="lg" data-bleed data-ui-single role="group" aria-label="Library section" id="library-tabs">
+        <button type="button" aria-pressed="true" value="saved">Saved</button>
+        <button type="button" aria-pressed="false" value="liked">Liked</button>
+        <button type="button" aria-pressed="false" value="downloads">Downloads</button>
+        <button type="button" aria-pressed="false" value="history">History</button>
+      </div>
+      <div class="ui-actions library-actions">
+        <button class="ui-button" data-variant="primary" type="button" data-play-all><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#play"/></svg>Play</button>
+        <button class="ui-button" data-variant="tonal" type="button" data-shuffle-all><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#shuffle"/></svg>Shuffle</button>
+      </div>
+      <ul class="ui-media-list" id="library-list"></ul>
+    </section>
+
+    <section id="artist" data-view hidden></section>
+  </main>
+
+  <aside class="ui-aside" id="aside" aria-label="Up next and lyrics">
+    <div class="ui-aside-head">
+      <div class="ui-segmented" data-block data-ui-segmented role="group" aria-label="Panel" id="aside-tabs"><button type="button" aria-pressed="true" value="queue">Up next</button><button type="button" aria-pressed="false" value="lyrics">Lyrics</button></div>
+      <button class="ui-button ui-icon-button" data-variant="quiet" type="button" id="aside-close" aria-label="Close panel"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#close"/></svg></button>
+    </div>
+    <ul class="ui-media-list" id="aside-queue"></ul>
+    <div class="ui-lyrics" id="aside-lyrics" hidden></div>
+  </aside>
+</div>
+
+<nav class="ui-tabbar" aria-label="Sections" data-nav>
+  <a href="#home"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#home"/></svg>Home</a>
+  <a href="#search"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#search"/></svg>Search</a>
+  <a href="#library"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#library"/></svg>Library</a>
+</nav>
+
+<footer class="ui-now-bar" id="now-bar" aria-label="Now playing" hidden>
+  <div class="ui-now-progress" aria-hidden="true"><span></span></div>
+  <div class="ui-now-lead" id="now-lead">
+    <button class="ui-art" type="button" id="now-art" aria-label="Open the player" data-ui-swipe-through><img alt="" src="data:," hidden></button>
+    <div class="ui-now-text"><span class="ui-now-title" data-f="title"></span><span class="ui-now-sub" data-f="artist"></span></div>
+    <button class="ui-toggle" type="button" data-fill-on aria-pressed="false" aria-label="Like" data-like><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#heart"/></svg></button>
+  </div>
+  <div class="ui-now-center">
+    <div class="ui-transport">
+      <button class="ui-toggle" type="button" aria-pressed="false" aria-label="Shuffle" data-shuffle><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#shuffle"/></svg></button>
+      <button type="button" aria-label="Previous" data-step="-1"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#skip-prev"/></svg></button>
+      <button class="ui-transport-main" type="button" aria-label="Play" data-play data-mini><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#play"/></svg></button>
+      <button type="button" aria-label="Next" data-step="1" data-mini><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#skip-next"/></svg></button>
+      <button class="ui-toggle" type="button" aria-pressed="false" aria-label="Repeat: off" data-repeat><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#repeat"/></svg><span class="ui-mark" hidden>1</span></button>
+    </div>
+    <div class="ui-now-seek"><span class="ui-time" data-t="cur">0:00</span><input class="ui-range" type="range" min="0" max="1000" value="0" aria-label="Seek" data-seek><span class="ui-time" data-t="dur">0:00</span></div>
+  </div>
+  <div class="ui-now-trail">
+    <button class="ui-toggle" type="button" aria-label="Lyrics" aria-pressed="false" data-panel="lyrics"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#lyrics"/></svg></button>
+    <button class="ui-toggle" type="button" aria-label="Up next" aria-pressed="false" data-panel="queue"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#queue"/></svg><span class="ui-count-badge" id="queue-count"></span></button>
+    <button class="ui-toggle" type="button" aria-label="Open the player" data-open-player><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#chevron-up"/></svg></button>
+  </div>
+</footer>
+
+<dialog class="ui-player" id="player" aria-label="Now playing">
+  <div class="ui-player-inner">
+    <header class="ui-player-head" id="player-head">
+      <button type="button" aria-label="Close the player" data-close-player><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#chevron-down"/></svg></button>
+      <div class="ui-player-caption"><small>Playing from</small><span id="player-from">Quick picks</span></div>
+      <button type="button" aria-label="More" id="player-more"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#more"/></svg></button>
+    </header>
+    <div class="ui-player-main">
+      <div class="ui-player-stage" id="player-stage">
+        <div class="ui-art ui-player-art" id="player-art"><img alt="" src="data:," hidden></div>
+        <div class="ui-player-panel" id="player-panel" hidden>
+          <ul class="ui-media-list" id="player-queue"></ul>
+          <div class="ui-lyrics" id="player-lyrics" hidden></div>
+        </div>
+      </div>
+      <div class="ui-player-meta">
+        <div class="ui-player-titles"><h2 data-f="title"></h2><button type="button" data-f="artist" data-go-artist></button></div>
+        <button type="button" class="ui-toggle" data-fill-on aria-pressed="false" aria-label="Like" data-like><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#heart"/></svg></button>
+      </div>
+      <div class="ui-player-seek"><input class="ui-range" type="range" min="0" max="1000" value="0" aria-label="Seek" data-seek><div class="ui-player-times"><span data-t="cur">0:00</span><span data-t="dur">0:00</span></div></div>
+      <div class="ui-transport">
+        <button class="ui-toggle" type="button" aria-pressed="false" aria-label="Shuffle" data-shuffle><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#shuffle"/></svg></button>
+        <button type="button" aria-label="Previous" data-step="-1"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#skip-prev"/></svg></button>
+        <button class="ui-transport-main" type="button" aria-label="Play" data-play><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#play"/></svg></button>
+        <button type="button" aria-label="Next" data-step="1"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#skip-next"/></svg></button>
+        <button class="ui-toggle" type="button" aria-pressed="false" aria-label="Repeat: off" data-repeat><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#repeat"/></svg><span class="ui-mark" hidden>1</span></button>
+      </div>
+      <div class="ui-tool-tiles" role="group" aria-label="Player tools">
+        <button class="ui-tool-tile" type="button" aria-pressed="false" data-ppanel="queue"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#queue"/></svg><span>Up next</span></button>
+        <button class="ui-tool-tile" type="button" aria-pressed="false" data-ppanel="lyrics"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#lyrics"/></svg><span>Lyrics</span></button>
+        <button class="ui-tool-tile" type="button" id="tile-sleep"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#timer"/></svg><span>Sleep</span></button>
+        <button class="ui-tool-tile" type="button" id="tile-speed"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#gauge"/></svg><span>1×</span></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="ui-dialog" data-ui-sheet data-ui-light-dismiss id="settings" aria-labelledby="settings-title">
+  <div class="ui-dialog-content">
+    <div class="ui-dialog-header"><h2 id="settings-title">Settings</h2><button class="ui-button" data-variant="quiet" type="button" data-ui-close>Done</button></div>
+    <div class="ui-dialog-body">
+      <section class="ui-settings" aria-labelledby="s-appearance">
+        <h3 class="ui-settings-title" id="s-appearance">Appearance</h3>
+        <div class="ui-settings-group">
+          <div class="ui-setting"><span class="ui-setting-icon"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#sparkle"/></svg></span><span class="ui-setting-text"><span class="ui-setting-title">Look</span></span>
+            <div class="ui-segmented" data-ui-segmented role="group" aria-label="Look" id="look"><button type="button" value="expressive" aria-pressed="true">Default</button><button type="button" value="glass" aria-pressed="false">Glass</button><button type="button" value="material" aria-pressed="false">Material</button></div></div>
+          <button class="ui-setting" type="button" id="set-theme"><span class="ui-setting-icon"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#moon"/></svg></span><span class="ui-setting-text"><span class="ui-setting-title">Theme</span></span></button>
+          <div class="ui-setting"><span class="ui-setting-icon"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#palette"/></svg></span><span class="ui-setting-text"><span class="ui-setting-title">Accent</span><span class="ui-setting-desc">Material uses the cover colour instead when the next switch is on.</span></span>
+            <div class="ui-swatches" role="group" aria-label="Accent" id="accents"></div></div>
+          <label class="ui-setting"><span class="ui-setting-icon"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#music"/></svg></span><span class="ui-setting-text"><span class="ui-setting-title">Colour from the cover</span><span class="ui-setting-desc">Material You builds its palette from what's playing.</span></span><input class="ui-switch" type="checkbox" role="switch" id="dynamic" checked></label>
+        </div>
+      </section>
+      <section class="ui-settings" aria-labelledby="s-playback">
+        <h3 class="ui-settings-title" id="s-playback">Playback</h3>
+        <div class="ui-settings-group">
+          <label class="ui-setting"><span class="ui-setting-text"><span class="ui-setting-title">Play the next one automatically</span></span><input class="ui-switch" type="checkbox" role="switch" checked></label>
+          <button class="ui-setting" type="button" id="set-speed"><span class="ui-setting-text"><span class="ui-setting-title">Playback speed</span></span></button>
+          <button class="ui-setting" type="button" id="set-quality"><span class="ui-setting-text"><span class="ui-setting-title">Audio quality</span><span class="ui-setting-desc">Higher quality uses more data.</span></span></button>
+          <div class="ui-setting" data-kind="range"><span class="ui-setting-text"><span class="ui-setting-title">Crossfade</span></span><output id="xfade-out" for="xfade">4 s</output><input class="ui-range" id="xfade" type="range" min="0" max="12" value="4" aria-label="Crossfade in seconds"></div>
+        </div>
+        <p class="ui-settings-foot">Crossfade blends the end of one track into the next.</p>
+      </section>
+      <section class="ui-settings" aria-label="History">
+        <div class="ui-settings-group">
+          <button class="ui-setting" type="button" data-tone="danger" id="clear-history"><span class="ui-setting-text"><span class="ui-setting-title">Clear listening history</span></span></button>
+        </div>
+      </section>
+    </div>
+  </div>
+</dialog>
+
+<template id="row-tpl">
+  <li class="ui-media-row">
+    <button class="ui-media-main" type="button">
+      <span class="ui-art"><img alt=""><span class="ui-art-play"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#play"/></svg></span></span>
+      <span class="ui-media-text"><span class="ui-media-title"></span><span class="ui-media-sub"></span></span>
+    </button>
+    <span class="ui-media-meta" data-wide></span>
+    <button class="ui-toggle" type="button" data-fill-on aria-pressed="false" aria-label="Like"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#heart"/></svg></button>
+    <button class="ui-button ui-icon-button" data-variant="quiet" type="button" aria-label="More"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#more"/></svg></button>
+  </li>
+</template>
+<template id="tile-tpl">
+  <div class="ui-tile">
+    <button class="ui-tile-main" type="button">
+      <span class="ui-art" data-fill><img alt=""><span class="ui-art-play"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#play"/></svg></span></span>
+      <span class="ui-tile-title"></span><span class="ui-tile-sub"></span>
+    </button>
+  </div>
+</template>
+</body>
+</html>

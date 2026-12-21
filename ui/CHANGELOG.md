@@ -4,6 +4,21 @@ The kit follows semantic versioning. Public contracts are the `ui-` classes and 
 
 ## Unreleased
 
+## 1.1.0 (2026-12-21)
+
+The default look now follows Ares, APV's music app, and the kit gains media, player and settings patterns drawn from Ares and SimpMusic, plus Glass and Material You looks. Class names, attributes, module exports and events from 1.0 are unchanged; pages look different without code changes.
+
+- Default look retuned: darker ink and softer greys, pill buttons that shrink a little when pressed, borderless cards, filled fields, iOS-proportion switches, sliders with a filled track, glass app bar and tab bar, a sheet grabber, heavier type (`.ui-display`, `.ui-eyebrow`, `.ui-lede`).
+- `data-ui-look="glass"` (translucent, blurred surfaces over an art-coloured backdrop) and `data-ui-look="material"` (Material You roles, state layers, M3 switch, slider, chips, segmented buttons and navigation bar). The prefs module and `prefs-boot.js` store the look like theme and accent.
+- Settings rows: `.ui-settings`, `.ui-settings-group`, `.ui-setting` with icon tiles, descriptions, values with chevrons, sliders, danger rows and swatches. New `choice.js` (`choose`, `bindChoice`, `[data-ui-choice]`): a menu next to the row that becomes a bottom sheet on phones.
+- Inputs: button variants `tonal`, `outline`, `contrast`, `data-size="lg"`, `.ui-fab`, large pill search, `.ui-chips` and `.ui-segmented` with `segmented.js`, `range.js` for the filled slider track.
+- Media: `.ui-art`, tiles, shelves, scrollers, quick picks, mood buttons, media rows with tags and a playing state, `.ui-hero` and `.ui-cover-header`.
+- Player: transport row, toggles, tool tiles, a now bar that becomes a floating art-coloured mini player on phones, a full-screen `dialog.ui-player`, synced lyrics (`lyrics.js`), swipe gestures (`swipe.js`), colour from artwork and Material You palettes from any colour (`art.js`).
+- App shell: side rail, top bar on phones, main area, side panel for the queue or lyrics, fixed tab bar.
+- 22 new icons (60 in all), new tokens listed in the README.
+- Examples: `examples/patterns/` shows every new pattern with its HTML and JavaScript; `examples/media/` is a full music app built from them. `PATTERNS.md` has the recipes as text. The gallery has a Look control.
+- Checks: `tools/qa/v2.mjs` covers the music app and patterns page in three looks, light and dark, at desktop, phone and 320 px (138 checks).
+
 - Host Back dismisses the active modal before its editor even when the picker comes first in the document.
 
 - Keep keyboard focus when Select all swaps the toolbar for bulk actions and when Cancel or Escape clears the selection.

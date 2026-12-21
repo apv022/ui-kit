@@ -1,5 +1,14 @@
 # QA record: UI kit v1
 
+## Dec 21: 1.1, Ares look, Glass and Material You, media and player patterns
+
+The default look follows Ares; Glass and Material You looks, settings rows, choice menus and the media, player, lyrics and shell patterns are new, with a patterns page and a music app example.
+
+- `go run ./ui/cmd/uikit-bundle -check` and `go test ./...` passed. Headless Chromium passed [147/147](qa-results.json) v1 checks with the rebuilt Go example. The first run after the restyle failed 3: a compact tab measured 34 px (badge padding), the 200% text page overflowed (a larger app bar title and long check-row labels), and host Back during the sheet animation missed its target. All three were fixed and the suite passed.
+- `node tools/qa/v2.mjs` passed 138/138: the music app in Default, Glass and Material, light and dark, at 1440, 390 (touch) and 320 px. It checks overflow, console errors, rail, side panel, now bar and tab bar placement, that a choice menu opens on the current value and that picking updates the row, that the phone mini player sits above the tab bar and opens the player, that the sleep menu opens inside the player, and Escape. The patterns page is checked for overflow, console errors and that every example shows its source, at desktop and phone in all six look and scheme pairs. 288 screenshots were reviewed.
+- Fixed from the screenshots: a status badge squeezing song titles (now `.ui-media-tag` in the subtitle), settings rows wrapping their value at 320 px, segmented labels cut off in inline groups, the Material mini player under the taller navigation bar, the Material seek slider overflowing the now bar, and light Material tool tiles on the dark player (the player now resolves Material roles in dark).
+- Not checked: Firefox, Safari and WebKit, real phones (touch swipes, safe areas, keyboard), screen readers, and `backdrop-filter` performance on low-end Android.
+
 ## Dec 17: host Back in a task editor
 
 At `a80140f`, WebKit at 320 and 1440 px left the list picker open and closed the underlying editor when the host called `uiDismissTop()`. With a draft it opened a discard prompt over the still-open picker instead. A shared picker mounted before the editor exposed the assumption that the last dialog in the document opened last. The fix uses the dialog containing focus and, after blur, the modal hit through its backdrop. Document order remains the fallback when neither identifies a dialog.

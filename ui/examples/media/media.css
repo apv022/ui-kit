@@ -1,0 +1,12 @@
+/* Media example layout. Everything visual comes from the kit; this only spaces the example's own sections. */
+@layer ui.overrides {
+  .library-actions { margin-block:var(--ui-p-space-4) var(--ui-p-space-2); }
+  #search-filter { margin-block:var(--ui-p-space-4) var(--ui-p-space-2); }
+  #results .ui-shelf { margin-block-start:var(--ui-p-space-5); }
+  .top-result { display:flex; align-items:center; gap:var(--ui-p-space-5); padding:var(--ui-p-space-5); border-radius:var(--ui-radius-sheet); background:var(--ui-surface); max-inline-size:44rem; }
+  .top-result h3 { margin:0 0 var(--ui-p-space-1); font-size:var(--ui-p-size-2xl); letter-spacing:-.02em; }
+  .artist-actions { margin-block:var(--ui-p-space-4) var(--ui-p-space-5); }
+  .artist-meta { margin:var(--ui-p-space-2) 0 0; color:var(--ui-muted); }
+  #aside-lyrics { padding-block-start:0; }
+  @media (max-width:37.49rem) { .top-result { flex-direction:column; align-items:flex-start; } }
+}

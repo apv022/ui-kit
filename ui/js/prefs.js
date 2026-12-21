@@ -1,5 +1,5 @@
-// Appearance preferences: theme, density, text size, accent. Stored only after the user changes one,
-// and only these four names (no other data). Controls:
+// Appearance preferences: theme, density, text size, accent, look. Stored only after the user changes one,
+// and only these five names (no other data). Controls:
 //   <select data-ui-pref="theme"><option value="auto">Match device</option><option value="light">…
 //   or radio inputs with name/value and data-ui-pref on the fieldset.
 // Load prefs-boot.js as a classic script in <head> to apply the stored choice before first paint.
@@ -10,9 +10,10 @@ export const OPTIONS = {
   density: ['comfortable', 'compact'],
   text: ['default', 'large', 'larger'],
   accent: ['indigo', 'teal', 'plum', 'rust', 'forest', 'graphite'],
+  look: ['expressive', 'glass', 'material'],
 };
-const ATTR = {theme: 'uiTheme', density: 'uiDensity', text: 'uiText', accent: 'uiAccent'};
-const DEFAULT = {theme: 'auto', density: 'comfortable', text: 'default', accent: 'indigo'};
+const ATTR = {theme: 'uiTheme', density: 'uiDensity', text: 'uiText', accent: 'uiAccent', look: 'uiLook'};
+const DEFAULT = {theme: 'auto', density: 'comfortable', text: 'default', accent: 'indigo', look: 'expressive'};
 
 export function load(storage = safeStorage()) {
   try {

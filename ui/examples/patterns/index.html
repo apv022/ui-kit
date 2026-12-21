@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en" class="ui" data-ui-icons="../../icons/sprite.svg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Patterns · UI kit</title>
+<script src="../../js/prefs-boot.js"></script>
+<link rel="stylesheet" href="../../ui.css">
+<link rel="stylesheet" href="patterns.css">
+<script type="module" src="patterns.js"></script>
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to content</a>
+<div class="ui-page">
+  <header class="ui-appbar">
+    <div class="ui-container">
+      <button class="ui-button ui-icon-button ui-compact-only" data-variant="quiet" type="button" data-ui-dialog="nav-sheet" aria-label="Sections"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#menu"/></svg></button>
+      <p class="ui-appbar-title"><a href="./">Patterns</a></p>
+      <a class="ui-button" data-variant="quiet" href="../media/">Music</a>
+      <a class="ui-button" data-variant="quiet" href="../">Gallery</a>
+    </div>
+  </header>
+
+  <div class="ui-container">
+    <div class="ui-sidebar-layout">
+      <nav class="ui-sidebar" aria-label="Pattern sections">
+        <div class="ui-nav" data-pt-nav>
+          <a href="#looks">Looks</a>
+          <a href="#type">Type</a>
+          <a href="#buttons">Buttons</a>
+          <a href="#inputs">Inputs</a>
+          <a href="#settings">Settings rows</a>
+          <a href="#choice">Choice menus</a>
+          <a href="#lists">Cards and lists</a>
+          <a href="#art">Artwork and tiles</a>
+          <a href="#rows">Media rows</a>
+          <a href="#shelves">Shelves</a>
+          <a href="#headers">Headers</a>
+          <a href="#transport">Player controls</a>
+          <a href="#nowbar">Now bar</a>
+          <a href="#lyrics">Lyrics</a>
+          <a href="#colour">Colour from art</a>
+          <a href="#overlays">Sheets and toasts</a>
+          <a href="#shell">App shell</a>
+        </div>
+      </nav>
+
+      <main id="main" class="pt-main">
+        <header class="pt-intro">
+          <p class="ui-eyebrow">UI kit v1</p>
+          <h1 class="ui-display">Patterns</h1>
+          <p class="ui-lede">Every piece here is plain HTML, CSS and an ES module, with no build step and no framework. Copy the HTML under each example. Pages work under <code>default-src 'self'</code>.</p>
+          <div class="pt-switches">
+            <div class="ui-segmented" data-ui-segmented role="group" aria-label="Look" id="pt-look">
+              <button type="button" value="expressive" aria-pressed="true">Default</button>
+              <button type="button" value="glass" aria-pressed="false">Glass</button>
+              <button type="button" value="material" aria-pressed="false">Material</button>
+            </div>
+            <div class="ui-segmented" data-ui-segmented role="group" aria-label="Theme" id="pt-theme">
+              <button type="button" value="system" aria-pressed="true">Auto</button>
+              <button type="button" value="light" aria-pressed="false">Light</button>
+              <button type="button" value="dark" aria-pressed="false">Dark</button>
+            </div>
+          </div>
+        </header>
+
+        <!-- ================= Looks ================= -->
+        <section class="pt-section" id="looks" aria-labelledby="looks-h">
+          <h2 id="looks-h">Looks</h2>
+          <p>One set of components, three finishes. Set <code>data-ui-look</code> on <code>&lt;html&gt;</code> or on any part of the page. <strong>Default</strong> is the Ares look: dark ink, pill controls, colour from the artwork. <strong>Glass</strong> adds translucent, blurred surfaces. <strong>Material</strong> follows Material You: tonal roles, state layers, a pill indicator in the navigation bar. A Glass or Material part inside a Default page works; the reverse keeps some of the outer look.</p>
+          <template data-demo="looks">
+<div class="pt-looks">
+  <div data-ui-look="expressive" class="pt-look">
+    <p class="ui-eyebrow">Default</p>
+    <div class="ui-actions"><button class="ui-button" data-variant="primary" type="button">Play</button><button class="ui-button" data-variant="tonal" type="button">Shuffle</button></div>
+    <label class="ui-setting"><span class="ui-setting-text"><span class="ui-setting-title">Autoplay</span></span><input class="ui-switch" type="checkbox" role="switch" checked></label>
+  </div>
+  <div data-ui-look="glass" class="pt-look">
+    <p class="ui-eyebrow">Glass</p>
+    <div class="ui-actions"><button class="ui-button" data-variant="primary" type="button">Play</button><button class="ui-button" data-variant="tonal" type="button">Shuffle</button></div>
+    <label class="ui-setting"><span class="ui-setting-text"><span class="ui-setting-title">Autoplay</span></span><input class="ui-switch" type="checkbox" role="switch" checked></label>
+  </div>
+  <div data-ui-look="material" class="pt-look">
+    <p class="ui-eyebrow">Material</p>
+    <div class="ui-actions"><button class="ui-button" data-variant="primary" type="button">Play</button><button class="ui-button" data-variant="tonal" type="button">Shuffle</button></div>
+    <label class="ui-setting"><span class="ui-setting-text"><span class="ui-setting-title">Autoplay</span></span><input class="ui-switch" type="checkbox" role="switch" checked></label>
+  </div>
+</div>
+          </template>
+          <div class="pt-demo" data-slot="looks"></div>
+          <details class="pt-code"><summary>HTML</summary><pre><code data-code="looks"></code></pre></details>
+          <details class="pt-code"><summary>JavaScript</summary><pre><code data-lang="js">import {load, apply, save} from './ui/js/prefs.js';
+
+// The look is a preference like theme and accent: stored, and set before paint by prefs-boot.js.
+const prefs = {...load(), look: 'glass'};   // 'expressive' | 'glass' | 'material'
+apply(prefs);
+save(prefs);</code></pre></details>
+        </section>
+
+        <!-- ================= Type ================= -->
+        <section class="pt-section" id="type" aria-labelledby="type-h">
+          <h2 id="type-h">Type</h2>
+          <p>A big, heavy page title, a small spaced label above it and a softer lead paragraph.</p>
+          <template data-demo="type">
+<p class="ui-eyebrow">Playlist</p>
+<h1 class="ui-display">Good morning</h1>
+<p class="ui-lede">Four mixes picked from what you played this week.</p>
+          </template>
+          <div class="pt-demo" data-slot="type"></div>
+          <details class="pt-code"><summary>HTML</summary><pre><code data-code="type"></code></pre></details>
+        </section>
+
+        <!-- ================= Buttons ================= -->
+        <section class="pt-section" id="buttons" aria-labelledby="buttons-h">
+          <h2 id="buttons-h">Buttons</h2>
+          <p>Pill buttons that shrink a little when pressed. Use <code>primary</code> for the one main action, <code>tonal</code> beside it, <code>outline</code> or <code>quiet</code> for the rest. <code>.ui-toggle</code> is an icon that lights up when on, like a heart.</p>
+          <template data-demo="buttons">
+<div class="ui-actions">
+  <button class="ui-button" data-variant="primary" data-size="lg" type="button"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#play"/></svg>Play</button>
+  <button class="ui-button" data-variant="tonal" data-size="lg" type="button"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#shuffle"/></svg>Shuffle</button>
+  <button class="ui-button" data-variant="outline" type="button" aria-pressed="false" data-pt-follow>Follow</button>
+  <button class="ui-button" data-variant="contrast" type="button">Contrast</button>
+  <button class="ui-button" data-variant="quiet" type="button">Quiet</button>
+</div>
+<div class="ui-actions">
+  <button class="ui-button ui-icon-button" data-variant="tonal" type="button" aria-label="Download"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#download"/></svg></button>
+  <button class="ui-button ui-icon-button" data-variant="quiet" type="button" aria-label="More"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#more"/></svg></button>
+  <button class="ui-toggle" type="button" data-fill-on aria-pressed="true" aria-label="Like"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#heart"/></svg></button>
+  <button class="ui-toggle" type="button" aria-pressed="false" aria-label="Shuffle"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#shuffle"/></svg></button>
+  <button class="ui-fab pt-fab" type="button" aria-label="New playlist"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#plus"/></svg></button>
+</div>
+          </template>
+          <div class="pt-demo" data-slot="buttons"></div>
+          <details class="pt-code"><summary>HTML</summary><pre><code data-code="buttons"></code></pre></details>
+        </section>
+
+        <!-- ================= Inputs ================= -->
+        <section class="pt-section" id="inputs" aria-labelledby="inputs-h">
+          <h2 id="inputs-h">Inputs</h2>
+          <p>A large pill search, filter chips, a segmented control, a switch and a slider whose filled part follows the thumb. <code>auto.js</code> wires the chips, segmented controls and sliders; listen for <code>ui:change</code>.</p>
+          <template data-demo="inputs">
+<form class="ui-search" data-size="lg" role="search">
+  <svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#search"/></svg>
+  <input class="ui-input" type="search" placeholder="Songs, artists, albums" aria-label="Search">
+</form>
+<div class="ui-chips" data-ui-single role="group" aria-label="Show">
+  <button type="button" aria-pressed="true" value="all">All</button>
+  <button type="button" aria-pressed="false" value="songs">Songs</button>
+  <button type="button" aria-pressed="false" value="artists">Artists</button>
+  <button type="button" aria-pressed="false" value="downloads">Downloads</button>
+</div>
+<div class="ui-segmented" data-ui-segmented role="group" aria-label="Quality">
+  <button type="button" value="low" aria-pressed="false">Low</button>
+  <button type="button" value="auto" aria-pressed="true">Auto</button>
+  <button type="button" value="high" aria-pressed="false">High</button>
+</div>
+<div class="pt-row">
+  <input class="ui-switch" type="checkbox" role="switch" checked aria-label="Autoplay">
+  <input class="ui-range" type="range" min="0" max="12" value="4" aria-label="Crossfade">
+</div>
+          </template>
+          <div class="pt-demo pt-stack" data-slot="inputs"></div>
+          <details class="pt-code"><summary>HTML</summary><pre><code data-code="inputs"></code></pre></details>
+          <details class="pt-code"><summary>JavaScript</summary><pre><code data-lang="js">import './ui/js/auto.js';   // finds [data-ui-segmented], .ui-chips[data-ui-single] and input.ui-range
+
+group.addEventListener('ui:change', e =&gt; console.log(e.detail.value));
+
+// Or by hand:
+import {bindRange} from './ui/js/range.js';
+const update = bindRange(slider);   // keeps --ui-fill in step; call update() after setting .value</code></pre></details>
+        </section>
+
+        <!-- ================= Settings ================= -->
+        <section class="pt-section" id="settings" aria-labelledby="settings-h">
+          <h2 id="settings-h">Settings rows</h2>
+          <p>Settings are rows in rounded groups, never a bare button per setting. A row shows the setting's name on the left and its control or current value on the right. A row with a value opens a choice menu. Coloured icon tiles are optional.</p>
+          <template data-demo="settings">
+<section class="ui-settings" aria-labelledby="pt-s1">
+  <h3 class="ui-settings-title" id="pt-s1">Playback</h3>
+  <div class="ui-settings-group">
+    <label class="ui-setting">
+      <span class="ui-setting-icon"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#radio"/></svg></span>
+      <span class="ui-setting-text"><span class="ui-setting-title">Play the next one automatically</span></span>
+      <input class="ui-switch" type="checkbox" role="switch" checked>
+    </label>
+    <button class="ui-setting" type="button" id="pt-quality">
+      <span class="ui-setting-icon" data-pt-tile="teal"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#music"/></svg></span>
+      <span class="ui-setting-text"><span class="ui-setting-title">Audio quality</span><span class="ui-setting-desc">Higher quality uses more data.</span></span>
+    </button>
+    <div class="ui-setting" data-kind="range">
+      <span class="ui-setting-icon" data-pt-tile="orange"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#gauge"/></svg></span>
+      <span class="ui-setting-text"><span class="ui-setting-title">Crossfade</span></span>
+      <output id="pt-xfade-out">4 s</output>
+      <input class="ui-range" type="range" min="0" max="12" value="4" aria-label="Crossfade" id="pt-xfade">
+    </div>
+    <a class="ui-setting" href="#settings" data-chevron>
+      <span class="ui-setting-icon" data-pt-tile="green"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#download"/></svg></span>
+      <span class="ui-setting-text"><span class="ui-setting-title">Downloads</span></span>
+      <span class="ui-setting-value">12 songs</span>
+    </a>
+  </div>
+  <p class="ui-settings-foot">Crossfade blends the end of one song into the next.</p>
+</section>
+<section class="ui-settings" aria-labelledby="pt-s2">
+  <h3 class="ui-settings-title" id="pt-s2">History</h3>
+  <div class="ui-settings-group">
+    <button class="ui-setting" type="button" data-tone="danger"><span class="ui-setting-text"><span class="ui-setting-title">Clear listening history</span></span></button>
+  </div>
+</section>
+          </template>
+          <div class="pt-demo pt-narrow-demo" data-slot="settings"></div>
+          <details class="pt-code"><summary>HTML</summary><pre><code data-code="settings"></code></pre></details>
+          <details class="pt-code"><summary>JavaScript</summary><pre><code data-lang="js">import {bindChoice} from './ui/js/choice.js';
+
+// Adds the current value and a chevron to the row; a tap opens the menu.
+bindChoice(document.getElementById('quality'), {
+  title: 'Audio quality',
+  value: 'auto',
+  options: [
+    {value: 'low', label: 'Low', hint: 'Saves data'},
+    {value: 'auto', label: 'Automatic'},
+    {value: 'high', label: 'High', hint: 'Best on Wi-Fi'},
+  ],
+  onChange: value =&gt; savePref('quality', value),
+});</code></pre></details>
+        </section>
+
+        <!-- ================= Choice ================= -->
+        <section class="pt-section" id="choice" aria-labelledby="choice-h">
+          <h2 id="choice-h">Choice menus</h2>
+          <p>A small menu next to what was tapped, with a tick on the current option. On a phone it becomes a sheet from the bottom. Arrow keys, Home, End and Escape work. Inside an open dialog it opens above the dialog.</p>
+          <template data-demo="choice">
+<div class="ui-actions">
+  <button class="ui-button" data-variant="tonal" type="button" id="pt-sleep"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#timer"/></svg>Sleep timer</button>
+  <button class="ui-button" data-variant="outline" type="button" data-ui-choice='{"title":"Speed","value":"1","options":[{"value":"0.75","label":"0.75×"},{"value":"1","label":"Normal"},{"value":"1.25","label":"1.25×"},{"value":"1.5","label":"1.5×"}]}'>Speed from markup</button>
+</div>
+<p class="ui-lede" id="pt-choice-out" aria-live="polite">Nothing picked yet.</p>
+          </template>
+          <div class="pt-demo" data-slot="choice"></div>
+          <details class="pt-code"><summary>HTML</summary><pre><code data-code="choice"></code></pre></details>
+          <details class="pt-code"><summary>JavaScript</summary><pre><code data-lang="js">import {choose} from './ui/js/choice.js';
+
+button.addEventListener('click', async () =&gt; {
+  const minutes = await choose(button, {
+    title: 'Stop playing in',
+    value: '0',
+    options: [
+      {value: '0', label: 'Off'},
+      {value: '15', label: '15 minutes'},
+      {value: '30', label: '30 minutes'},
+      {value: 'end', label: 'End of song', hint: 'Finishes what is playing'},
+    ],
+  });
+  if (minutes !== null) setSleep(minutes);   // null means it was closed without a pick
+});
+
+// Markup only: [data-ui-choice] with JSON. auto.js wires it and fires ui:choice.</code></pre></details>
+        </section>
+
+        <!-- ================= Lists ================= -->
+        <section class="pt-section" id="lists" aria-labelledby="lists-h">
+          <h2 id="lists-h">Cards and lists</h2>
+          <p>Cards have no border by default. <code>data-variant="tonal"</code> and <code>outline</code> change the surface. A grouped list sits in one rounded block, like iOS settings.</p>
+          <template data-demo="lists">
+<div class="ui-grid">
+  <article class="ui-card"><h3>Default card</h3><p>A raised surface with no border.</p></article>
+  <article class="ui-card" data-variant="tonal"><h3>Tonal card</h3><p>Tinted with the accent colour.</p></article>
+  <article class="ui-card" data-variant="outline"><h3>Outline card</h3><p>For quieter groups.</p></article>
+</div>
+<ul class="ui-list" data-variant="grouped" aria-label="Devices">
+  <li><div class="ui-row"><span class="ui-row-main"><span class="ui-row-title">This phone</span><span class="ui-row-meta">Playing now</span></span><span class="ui-row-end"><span class="ui-badge" data-tone="success">Active</span></span></div></li>
+  <li><div class="ui-row"><span class="ui-row-main"><span class="ui-row-title">Living room speaker</span><span class="ui-row-meta">Last used yesterday</span></span></div></li>
+  <li><div class="ui-row"><span class="ui-row-main"><span class="ui-row-title">Laptop</span><span class="ui-row-meta">Offline</span></span></div></li>
+</ul>
+          </template>
+          <div class="pt-demo pt-stack" data-slot="lists"></div>
+          <details class="pt-code"><summary>HTML</summary><pre><code data-code="lists"></code></pre></details>
+        </section>
+
+        <!-- ================= Art ================= -->
+        <section class="pt-section" id="art" aria-labelledby="art-h">
+          <h2 id="art-h">Artwork and tiles</h2>
+          <p><code>.ui-art</code> holds a cover at a fixed size, round for artists. A tile is artwork with a title and subtitle; hovering shows a play button. Tiles sit in a scroller that snaps.</p>
+          <template data-demo="art">
+<div class="pt-row">
+  <span class="ui-art" data-size="xs"><img alt="" src="cover.jpg" data-cover="ember"></span>
+  <span class="ui-art"><img alt="" src="cover.jpg" data-cover="harbor"></span>
+  <span class="ui-art" data-size="lg"><img alt="" src="cover.jpg" data-cover="choir"></span>
+  <span class="ui-art" data-size="lg" data-shape="round"><img alt="" src="cover.jpg" data-cover="velvet"></span>
+</div>
+<div class="ui-scroller">
+  <div class="ui-tile">
+    <button class="ui-tile-main" type="button">
+      <span class="ui-art" data-fill><img alt="" src="cover.jpg" data-cover="ember"><span class="ui-art-play"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#play"/></svg></span></span>
+      <span class="ui-tile-title">Low Tide</span><span class="ui-tile-sub">Ember Lines</span>
+    </button>
+  </div>
+  <div class="ui-tile">
+    <button class="ui-tile-main" type="button">
+      <span class="ui-art" data-fill><img alt="" src="cover.jpg" data-cover="harbor"><span class="ui-art-play"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#play"/></svg></span></span>
+      <span class="ui-tile-title">Saltwater Static</span><span class="ui-tile-sub">Glass Harbor</span>
+    </button>
+  </div>
+  <div class="ui-tile" data-shape="round">
+    <button class="ui-tile-main" type="button">
+      <span class="ui-art" data-fill data-shape="round"><img alt="" src="cover.jpg" data-cover="choir"></span>
+      <span class="ui-tile-title">Northbound Choir</span><span class="ui-tile-sub">Artist</span>
+    </button>
+  </div>
+  <div class="ui-tile">
+    <button class="ui-tile-main" type="button">
+      <span class="ui-art" data-fill><img alt="" src="cover.jpg" data-cover="field"><span class="ui-art-play"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#play"/></svg></span></span>
+      <span class="ui-tile-title">Moss Garden</span><span class="ui-tile-sub">Quiet Field</span>
+    </button>
+  </div>
+  <div class="ui-tile">
+    <button class="ui-tile-main" type="button">
+      <span class="ui-art" data-fill><img alt="" src="cover.jpg" data-cover="lantern"><span class="ui-art-play"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#play"/></svg></span></span>
+      <span class="ui-tile-title">Paper Lanterns</span><span class="ui-tile-sub">Paper Lantern Club</span>
+    </button>
+  </div>
+</div>
+          </template>
+          <div class="pt-demo pt-stack" data-slot="art"></div>
+          <details class="pt-code"><summary>HTML</summary><pre><code data-code="art"></code></pre></details>
+        </section>
+
+        <!-- ================= Media rows ================= -->
+        <section class="pt-section" id="rows" aria-labelledby="rows-h">
+          <h2 id="rows-h">Media rows</h2>
+          <p>One row per song: artwork, title and artist, then a length, a like toggle and a menu. <code>aria-current="true"</code> marks what is playing and shows moving bars. <code>data-unavailable</code> dims a row. A small tag at the start of the subtitle says it's downloaded or offline without squeezing the title.</p>
+          <template data-demo="rows">
+<ul class="ui-media-list" aria-label="Songs">
+  <li class="ui-media-row" aria-current="true" data-playing>
+    <button class="ui-media-main" type="button">
+      <span class="ui-media-num"><span class="ui-eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+      <span class="ui-art"><img alt="" src="cover.jpg" data-cover="harbor"></span>
+      <span class="ui-media-text"><span class="ui-media-title">Saltwater Static</span><span class="ui-media-sub"><span class="ui-media-tag" data-tone="success">On device</span>Glass Harbor</span></span>
+    </button>
+    <span class="ui-media-meta" data-wide>3:07</span>
+    <button class="ui-toggle" type="button" data-fill-on aria-pressed="true" aria-label="Like"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#heart"/></svg></button>
+    <button class="ui-button ui-icon-button" data-variant="quiet" type="button" aria-label="More"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#more"/></svg></button>
+  </li>
+  <li class="ui-media-row">
+    <button class="ui-media-main" type="button">
+      <span class="ui-media-num">2</span>
+      <span class="ui-art"><img alt="" src="cover.jpg" data-cover="choir"></span>
+      <span class="ui-media-text"><span class="ui-media-title">Snowfield Psalm</span><span class="ui-media-sub">Northbound Choir</span></span>
+    </button>
+    <span class="ui-media-meta" data-wide>4:03</span>
+    <button class="ui-toggle" type="button" data-fill-on aria-pressed="false" aria-label="Like"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#heart"/></svg></button>
+    <button class="ui-button ui-icon-button" data-variant="quiet" type="button" aria-label="More"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#more"/></svg></button>
+  </li>
+  <li class="ui-media-row" data-unavailable>
+    <button class="ui-media-main" type="button">
+      <span class="ui-media-num">3</span>
+      <span class="ui-art"><img alt="" src="cover.jpg" data-cover="ember"></span>
+      <span class="ui-media-text"><span class="ui-media-title">Kindling</span><span class="ui-media-sub"><span class="ui-media-tag" data-tone="warning">Offline</span>Ember Lines</span></span>
+    </button>
+    <span class="ui-media-meta" data-wide>2:56</span>
+    <button class="ui-toggle" type="button" data-fill-on aria-pressed="false" aria-label="Like"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#heart"/></svg></button>
+    <button class="ui-button ui-icon-button" data-variant="quiet" type="button" aria-label="More"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#more"/></svg></button>
+  </li>
+</ul>
+          </template>
+          <div class="pt-demo" data-slot="rows"></div>
+          <details class="pt-code"><summary>HTML</summary><pre><code data-code="rows"></code></pre></details>
+        </section>
+
+        <!-- ================= Shelves ================= -->
+        <section class="pt-section" id="shelves" aria-labelledby="shelves-h">
+          <h2 id="shelves-h">Shelves</h2>
+          <p>A shelf is a titled row on a home page. Quick picks lay songs out in columns of four that scroll sideways. Mood buttons take their colour from <code>--ui-mood</code>, set from JavaScript because the page allows no inline styles.</p>
+          <template data-demo="shelves">
+<div class="ui-shelf">
+  <div class="ui-shelf-head"><h3>Quick picks</h3><button type="button">Play all</button></div>
+  <ul class="ui-quickpicks ui-media-list" aria-label="Quick picks">
+    <li class="ui-media-row"><button class="ui-media-main" type="button"><span class="ui-art"><img alt="" src="cover.jpg" data-cover="ember"></span><span class="ui-media-text"><span class="ui-media-title">Low Tide</span><span class="ui-media-sub">Ember Lines</span></span></button></li>
+    <li class="ui-media-row"><button class="ui-media-main" type="button"><span class="ui-art"><img alt="" src="cover.jpg" data-cover="harbor"></span><span class="ui-media-text"><span class="ui-media-title">Undertow</span><span class="ui-media-sub">Glass Harbor</span></span></button></li>
+    <li class="ui-media-row"><button class="ui-media-main" type="button"><span class="ui-art"><img alt="" src="cover.jpg" data-cover="choir"></span><span class="ui-media-text"><span class="ui-media-title">Snowfield Psalm</span><span class="ui-media-sub">Northbound Choir</span></span></button></li>
+    <li class="ui-media-row"><button class="ui-media-main" type="button"><span class="ui-art"><img alt="" src="cover.jpg" data-cover="velvet"></span><span class="ui-media-text"><span class="ui-media-title">Cassette Rain</span><span class="ui-media-sub">Velvet Static</span></span></button></li>
+    <li class="ui-media-row"><button class="ui-media-main" type="button"><span class="ui-art"><img alt="" src="cover.jpg" data-cover="field"></span><span class="ui-media-text"><span class="ui-media-title">Moss Garden</span><span class="ui-media-sub">Quiet Field</span></span></button></li>
+    <li class="ui-media-row"><button class="ui-media-main" type="button"><span class="ui-art"><img alt="" src="cover.jpg" data-cover="lantern"></span><span class="ui-media-text"><span class="ui-media-title">Paper Lanterns</span><span class="ui-media-sub">Paper Lantern Club</span></span></button></li>
+  </ul>
+</div>
+<div class="ui-shelf">
+  <div class="ui-shelf-head"><h3>Moods and genres</h3></div>
+  <div class="ui-moods">
+    <button class="ui-mood" type="button" data-mood="#5b8def">Focus</button>
+    <button class="ui-mood" type="button" data-mood="#36b37e">Chill</button>
+    <button class="ui-mood" type="button" data-mood="#ff5630">Workout</button>
+    <button class="ui-mood" type="button" data-mood="#8f5cff">Late night</button>
+    <button class="ui-mood" type="button" data-mood="#ff4fa3">Party</button>
+    <button class="ui-mood" type="button" data-mood="#00b8d9">Rainy day</button>
+  </div>
+</div>
+          </template>
+          <div class="pt-demo" data-slot="shelves"></div>
+          <details class="pt-code"><summary>HTML</summary><pre><code data-code="shelves"></code></pre></details>
+          <details class="pt-code"><summary>JavaScript</summary><pre><code data-lang="js">// CSSOM is allowed under default-src 'self'; style="" attributes are not.
+for (const b of document.querySelectorAll('.ui-mood[data-mood]')) b.style.setProperty('--ui-mood', b.dataset.mood);</code></pre></details>
+        </section>
+
+        <!-- ================= Headers ================= -->
+        <section class="pt-section" id="headers" aria-labelledby="headers-h">
+          <h2 id="headers-h">Headers</h2>
+          <p>A hero puts large artwork beside the title, for albums and playlists. A cover header runs a wide image behind the title and fades into the page, for artists.</p>
+          <template data-demo="headers">
+<header class="ui-hero">
+  <span class="ui-art"><img alt="" src="cover.jpg" data-cover="lantern"></span>
+  <div class="ui-hero-text">
+    <p class="ui-eyebrow">Album · 2026</p>
+    <h1>Paper Lanterns</h1>
+    <p>Paper Lantern Club · 9 songs · 34 minutes</p>
+    <div class="ui-actions"><button class="ui-button" data-variant="primary" data-size="lg" type="button">Play</button><button class="ui-button ui-icon-button" data-variant="tonal" type="button" aria-label="Save"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#heart"/></svg></button></div>
+  </div>
+</header>
+<header class="ui-cover-header">
+  <img alt="" src="cover.jpg" data-banner="harbor">
+  <div><p class="ui-eyebrow">Artist</p><h1>Glass Harbor</h1></div>
+</header>
+          </template>
+          <div class="pt-demo pt-clip" data-slot="headers"></div>
+          <details class="pt-code"><summary>HTML</summary><pre><code data-code="headers"></code></pre></details>
+        </section>
+
+        <!-- ================= Transport ================= -->
+        <section class="pt-section" id="transport" aria-labelledby="transport-h">
+          <h2 id="transport-h">Player controls</h2>
+          <p>The transport row: shuffle, previous, a large round play button, next and repeat. <code>.ui-mark</code> puts a small "1" on repeat-one. Tool tiles sit under it in the full player. Swipe the artwork left or right with <code>swipeable</code>.</p>
+          <template data-demo="transport">
+<div class="pt-player">
+  <div class="ui-transport">
+    <button class="ui-toggle" type="button" aria-pressed="true" aria-label="Shuffle"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#shuffle"/></svg></button>
+    <button type="button" aria-label="Previous" data-step="-1"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#skip-prev"/></svg></button>
+    <button class="ui-transport-main" type="button" aria-label="Pause" id="pt-play"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#pause"/></svg></button>
+    <button type="button" aria-label="Next" data-step="1"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#skip-next"/></svg></button>
+    <button class="ui-toggle" type="button" aria-pressed="true" aria-label="Repeat: one"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#repeat"/></svg><span class="ui-mark">1</span></button>
+  </div>
+  <div class="ui-tool-tiles" role="group" aria-label="Player tools">
+    <button class="ui-tool-tile" type="button" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#queue"/></svg><span>Up next</span></button>
+    <button class="ui-tool-tile" type="button" aria-pressed="true"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#lyrics"/></svg><span>Lyrics</span></button>
+    <button class="ui-tool-tile" type="button"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#timer"/></svg><span>Sleep</span></button>
+    <button class="ui-tool-tile" type="button"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#gauge"/></svg><span>1×</span></button>
+  </div>
+</div>
+          </template>
+          <div class="pt-demo pt-art-demo" data-slot="transport"></div>
+          <details class="pt-code"><summary>HTML</summary><pre><code data-code="transport"></code></pre></details>
+          <details class="pt-code"><summary>JavaScript</summary><pre><code data-lang="js">import {swipeable} from './ui/js/swipe.js';
+
+// Left and right change song, down closes the player, a tap opens it.
+// Presses that start on a button are ignored unless it has data-ui-swipe-through.
+const stop = swipeable(artwork, {onLeft: next, onRight: previous, onDown: closePlayer, follow: true});</code></pre></details>
+          <p>The full-screen player is a <code>dialog.ui-player</code>. See it working in the <a href="../media/?play=1&amp;open=player">music app</a>.</p>
+        </section>
+
+        <!-- ================= Now bar ================= -->
+        <section class="pt-section" id="nowbar" aria-labelledby="nowbar-h">
+          <h2 id="nowbar-h">Now bar</h2>
+          <p>On a wide screen, a bar across the bottom in three parts. On a phone, a floating mini player coloured from the artwork, above the tab bar, with a thin progress line. Controls marked <code>data-mini</code> stay in the mini player. <code>data-preview</code> shows it in the page flow, as here.</p>
+          <template data-demo="nowbar">
+<footer class="ui-now-bar" aria-label="Now playing" data-preview>
+  <div class="ui-now-progress" aria-hidden="true"><span></span></div>
+  <div class="ui-now-lead">
+    <button class="ui-art" type="button" aria-label="Open the player"><img alt="" src="cover.jpg" data-cover="harbor"></button>
+    <div class="ui-now-text"><span class="ui-now-title">Saltwater Static</span><span class="ui-now-sub">Glass Harbor</span></div>
+    <button class="ui-toggle" type="button" data-fill-on aria-pressed="true" aria-label="Like" data-mini><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#heart"/></svg></button>
+  </div>
+  <div class="ui-now-center">
+    <div class="ui-transport">
+      <button class="ui-toggle" type="button" aria-pressed="false" aria-label="Shuffle"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#shuffle"/></svg></button>
+      <button type="button" aria-label="Previous"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#skip-prev"/></svg></button>
+      <button class="ui-transport-main" type="button" aria-label="Pause" data-mini><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#pause"/></svg></button>
+      <button type="button" aria-label="Next" data-mini><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#skip-next"/></svg></button>
+      <button class="ui-toggle" type="button" aria-pressed="false" aria-label="Repeat: off"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#repeat"/></svg></button>
+    </div>
+    <div class="ui-now-seek"><span class="ui-time">1:05</span><input class="ui-range" type="range" min="0" max="187" value="65" aria-label="Seek"><span class="ui-time">3:07</span></div>
+  </div>
+  <div class="ui-now-trail">
+    <button class="ui-toggle" type="button" aria-label="Lyrics" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#lyrics"/></svg></button>
+    <button class="ui-toggle" type="button" aria-label="Up next" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#queue"/></svg><span class="ui-count-badge">8</span></button>
+  </div>
+</footer>
+          </template>
+          <div class="pt-demo pt-bare" data-slot="nowbar"></div>
+          <details class="pt-code"><summary>HTML</summary><pre><code data-code="nowbar"></code></pre></details>
+          <details class="pt-code"><summary>JavaScript</summary><pre><code data-lang="js">// Progress for the thin line in the mini player:
+bar.style.setProperty('--ui-progress', (position / duration * 100) + '%');</code></pre></details>
+        </section>
+
+        <!-- ================= Lyrics ================= -->
+        <section class="pt-section" id="lyrics" aria-labelledby="lyrics-h">
+          <h2 id="lyrics-h">Lyrics</h2>
+          <p>Synced lyrics from an LRC file. The current line is bright and large, sung lines fade, and the list scrolls to keep the current line in view. Tapping a line can seek. Plain lyrics without times show as text.</p>
+          <template data-demo="lyrics">
+<div class="pt-lyrics-box" data-ui-lyrics-scroll>
+  <div class="ui-lyrics" id="pt-lyrics"></div>
+</div>
+          </template>
+          <div class="pt-demo pt-art-demo" data-slot="lyrics"></div>
+          <details class="pt-code"><summary>HTML</summary><pre><code data-code="lyrics"></code></pre></details>
+          <details class="pt-code"><summary>JavaScript</summary><pre><code data-lang="js">import {mountLyrics} from './ui/js/lyrics.js';
+
+const lyrics = mountLyrics(document.getElementById('lyrics'), lrcText, {onSeek: seconds =&gt; seek(seconds)});
+audio.addEventListener('timeupdate', () =&gt; lyrics.update(audio.currentTime));
+// lyrics.update(t, true) scrolls even if the line hasn't changed, for when the panel opens.</code></pre></details>
+        </section>
+
+        <!-- ================= Colour ================= -->
+        <section class="pt-section" id="colour" aria-labelledby="colour-h">
+          <h2 id="colour-h">Colour from art</h2>
+          <p><code>artColor</code> reads the main colour of a cover. <code>setArtColor</code> tints the player and mini player with it. <code>applyScheme</code> builds a Material You palette from any colour, in light and dark, and sets the <code>--ui-m-*</code> roles. Pick a colour or a cover to try it.</p>
+          <template data-demo="colour">
+<div class="pt-row">
+  <input type="color" value="#6750a4" id="pt-seed" aria-label="Seed colour" class="pt-color">
+  <button class="ui-art" type="button" aria-label="Use this cover" data-pt-seed-art><img alt="" src="cover.jpg" data-cover="ember"></button>
+  <button class="ui-art" type="button" aria-label="Use this cover" data-pt-seed-art><img alt="" src="cover.jpg" data-cover="field"></button>
+  <button class="ui-art" type="button" aria-label="Use this cover" data-pt-seed-art><img alt="" src="cover.jpg" data-cover="velvet"></button>
+</div>
+<div class="pt-roles" id="pt-roles" data-ui-look="material">
+  <span data-role="primary">Primary</span>
+  <span data-role="primary-container">Primary container</span>
+  <span data-role="secondary-container">Secondary container</span>
+  <span data-role="tertiary-container">Tertiary container</span>
+  <span data-role="surface-container-high">Surface container</span>
+</div>
+          </template>
+          <div class="pt-demo pt-stack" data-slot="colour"></div>
+          <details class="pt-code"><summary>HTML</summary><pre><code data-code="colour"></code></pre></details>
+          <details class="pt-code"><summary>JavaScript</summary><pre><code data-lang="js">import {artColor, setArtColor, applyScheme} from './ui/js/art.js';
+
+const rgb = await artColor(img.src);   // [r, g, b], weighted toward saturated pixels
+setArtColor(rgb, playerEl);              // sets --ui-art and --ui-art-deep
+applyScheme(rgb, document.documentElement);   // Material You roles, light and dark
+// applyScheme('#6750a4') takes a hex string too.</code></pre></details>
+        </section>
+
+        <!-- ================= Overlays ================= -->
+        <section class="pt-section" id="overlays" aria-labelledby="overlays-h">
+          <h2 id="overlays-h">Sheets and toasts</h2>
+          <p>A sheet slides up from the bottom with a grabber, and holds settings rows. A toast confirms what happened and can offer an undo.</p>
+          <template data-demo="overlays">
+<div class="ui-actions">
+  <button class="ui-button" data-variant="tonal" type="button" data-ui-dialog="pt-sheet">Open a sheet</button>
+  <button class="ui-button" data-variant="outline" type="button" id="pt-toast">Show a toast</button>
+</div>
+          </template>
+          <div class="pt-demo" data-slot="overlays"></div>
+          <details class="pt-code"><summary>HTML</summary><pre><code data-code="overlays"></code></pre></details>
+          <details class="pt-code"><summary>Sheet HTML</summary><pre><code data-code="sheet"></code></pre></details>
+          <details class="pt-code"><summary>JavaScript</summary><pre><code data-lang="js">import * as dialog from './ui/js/dialog.js';
+import {init as initToasts, toast} from './ui/js/toast.js';
+
+dialog.init(document);   // wires [data-ui-dialog] openers and [data-ui-close]
+initToasts(document);
+toast('Added to Liked songs', {action: {label: 'Undo', onAction: unlike}});</code></pre></details>
+        </section>
+
+        <!-- ================= Shell ================= -->
+        <section class="pt-section" id="shell" aria-labelledby="shell-h">
+          <h2 id="shell-h">App shell</h2>
+          <p>The layout of a full app: a side rail on wide screens, the page in the middle, an optional side panel for the queue or lyrics, a tab bar on phones and the now bar along the bottom. The <a href="../media/">music app</a> is built this way; its source is the best starting point.</p>
+          <template data-demo="shell">
+<nav class="ui-tabbar" aria-label="Sections" data-preview>
+  <a href="#shell" aria-current="page"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#home"/></svg>Home</a>
+  <a href="#shell"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#search"/></svg>Search</a>
+  <a href="#shell"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#library"/></svg>Library</a>
+</nav>
+          </template>
+          <div class="pt-demo pt-bare" data-slot="shell"></div>
+          <details class="pt-code"><summary>Tab bar HTML</summary><pre><code data-code="shell"></code></pre></details>
+          <details class="pt-code"><summary>Shell outline</summary><pre><code data-code="shell-outline"></code></pre></details>
+          <template data-demo="shell-outline" data-code-only>
+<div class="ui-shell">                     <!-- add data-aside-open to show the panel -->
+  <nav class="ui-rail" aria-label="Sections">
+    <p class="ui-rail-brand">Listen</p>
+    <div class="ui-nav">…links…</div>
+    <div class="ui-rail-foot">…settings…</div>
+  </nav>
+  <header class="ui-topbar">…phone title and settings…</header>
+  <main class="ui-shell-main">…views…</main>
+  <aside class="ui-aside" aria-label="Up next and lyrics">
+    <div class="ui-aside-head">…segmented and close…</div>
+    …queue or lyrics…
+  </aside>
+</div>
+<nav class="ui-tabbar" aria-label="Sections">…the same links…</nav>
+<footer class="ui-now-bar" aria-label="Now playing">…</footer>
+<dialog class="ui-player" aria-label="Now playing">…</dialog>
+          </template>
+        </section>
+      </main>
+    </div>
+  </div>
+</div>
+
+<template data-demo="sheet">
+<dialog class="ui-dialog" data-ui-sheet data-ui-light-dismiss id="pt-sheet" aria-labelledby="pt-sheet-h">
+  <div class="ui-dialog-content">
+    <div class="ui-dialog-header"><h2 id="pt-sheet-h">Song</h2><button class="ui-button" data-variant="quiet" type="button" data-ui-close>Done</button></div>
+    <div class="ui-dialog-body">
+      <div class="ui-settings-group">
+        <button class="ui-setting" type="button"><span class="ui-setting-icon"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#queue"/></svg></span><span class="ui-setting-text"><span class="ui-setting-title">Play next</span></span></button>
+        <button class="ui-setting" type="button"><span class="ui-setting-icon"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#download"/></svg></span><span class="ui-setting-text"><span class="ui-setting-title">Download</span></span></button>
+        <button class="ui-setting" type="button"><span class="ui-setting-icon"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#radio"/></svg></span><span class="ui-setting-text"><span class="ui-setting-title">Start radio</span></span></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+</template>
+<div data-slot="sheet"></div>
+
+<dialog class="ui-dialog" id="nav-sheet" data-ui-sheet="start" data-ui-light-dismiss aria-labelledby="nav-sheet-h">
+  <div class="ui-dialog-content">
+    <div class="ui-dialog-header"><h2 id="nav-sheet-h">Sections</h2><button class="ui-button ui-icon-button" data-variant="quiet" type="button" data-ui-close aria-label="Close"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#close"/></svg></button></div>
+    <div class="ui-dialog-body"><div class="ui-nav" data-pt-nav-copy></div></div>
+  </div>
+</dialog>
+</body>
+</html>

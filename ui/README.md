@@ -1,8 +1,8 @@
 # UI kit v1
 
-Semantic HTML patterns, layered CSS, small ES modules and local icons for APV's apps (RayChat, RayPass, Raygent, Tasks, Notes, Files, Calendar, Ritbox). No framework, no package manager, no CDN, no third-party runtime code. Version 1.0.0, MIT ([LICENSE](LICENSE)), changes in [CHANGELOG.md](CHANGELOG.md).
+Semantic HTML patterns, layered CSS, small ES modules and local icons for APV's apps (RayChat, RayPass, Raygent, Tasks, Notes, Files, Calendar, Ritbox). No framework, no package manager, no CDN, no third-party runtime code. Version 1.1.0, MIT ([LICENSE](LICENSE)), changes in [CHANGELOG.md](CHANGELOG.md).
 
-- **See it:** `go run ./ui/cmd/uikit-serve` from the repository root, then open http://127.0.0.1:8080/ui/examples/ (gallery) and http://127.0.0.1:8080/ui/examples/flow/ (Tasks flow). Any static server works; `file://` does not, because browsers block ES modules and external SVG sprites there.
+- **See it:** `go run ./ui/cmd/uikit-serve` from the repository root, then open http://127.0.0.1:8080/ui/examples/ (gallery), http://127.0.0.1:8080/ui/examples/patterns/ (patterns with copyable code), http://127.0.0.1:8080/ui/examples/media/ (a full music app) and http://127.0.0.1:8080/ui/examples/flow/ (Tasks flow). Any static server works; `file://` does not, because browsers block ES modules and external SVG sprites there.
 - **Server-rendered example:** `go run ./ui/adapters/go/example`, then http://127.0.0.1:8090/. It works with JavaScript off.
 - **Design record:** [design/brief.md](../design/brief.md), [research](../design/research.md), [decisions](../design/decisions.md), [QA evidence](../design/qa.md).
 
@@ -38,10 +38,13 @@ Set on `<html>` (the prefs module and `prefs-boot.js` do this from storage):
 | `data-ui-density` | `comfortable` (44 px controls), `compact` (32 px) | Compact is ignored on touch screens (`pointer: coarse`) |
 | `data-ui-text` | `default`, `large` (112.5%), `larger` (125%) | In-app text size; browser zoom still works |
 | `data-ui-accent` | `indigo`, `teal`, `plum`, `rust`, `forest`, `graphite` | Vetted presets, 4.5:1 text contrast in both themes |
+| `data-ui-look` | absent or `expressive`, `glass`, `material` | The finish. Default is the Ares look (dark ink, pill controls, colour from artwork); `glass` adds translucent, blurred layers; `material` follows Material You (tonal roles, state layers, a pill indicator). Works on any subtree too |
 | `data-ui-insets` | `host` | Use the host's safe-area values instead of `env()` (WebView hosts that set `--ui-inset-*`) |
 | `dir` | `ltr`, `rtl` | Logical properties throughout; direction icons use `data-ui-flip` |
 
 Tokens come in three layers: primitives (`--ui-p-*`, raw values, do not use in apps), semantic roles (`--ui-bg`, `--ui-surface`, `--ui-text`, `--ui-muted`, `--ui-border`, `--ui-boundary`, `--ui-accent`, `--ui-on-accent`, `--ui-accent-soft`, `--ui-danger`, `--ui-success`, `--ui-warning`, `--ui-focus`, `--ui-selected`, spacing, radii, durations) and a few component tokens (`--ui-button-*`, `--ui-field-*`). Override semantic roles to theme an app; keep text at 4.5:1 and control edges and focus at 3:1.
+
+Tokens added in 1.1: `--ui-hover`, `--ui-press`, `--ui-press-scale`, `--ui-spring`, `--ui-dur-sheet`, `--ui-radius-pill`; artwork colour `--ui-art` and `--ui-art-deep` (space-separated RGB, set by `setArtColor`) with `--ui-on-art`, `--ui-on-art-2`, `--ui-on-art-3`, `--ui-on-art-fill`; glass `--ui-glass`, `--ui-glass-strong`, `--ui-glass-filter`, `--ui-glass-edge`, `--ui-glass-shine`; Material roles `--ui-m-primary`, `--ui-m-primary-container`, `--ui-m-secondary-container`, `--ui-m-surface-container*`, `--ui-m-outline` and their `on-` pairs (set by `applyScheme`); layout sizes `--ui-now-bar`, `--ui-mini-bar`, `--ui-tabbar-h`, `--ui-aside`, `--ui-rail`.
 
 ## Components
 
@@ -56,8 +59,15 @@ Tokens come in three layers: primitives (`--ui-p-*`, raw values, do not use in a
 | Content | `.ui-card`, `.ui-section`, `.ui-badge`, `.ui-avatar`, `.ui-divider`, `.ui-kbd`, `.ui-code`, `.ui-meta`, `.ui-dl` | — |
 | Collections | `.ui-list` + `.ui-row` (`.ui-row-link`, `.ui-row-select`, `.ui-row-main`, `.ui-row-title`, `.ui-row-meta`, `.ui-row-end`), `.ui-toolbar`, `.ui-bulkbar`, `.ui-search`, `.ui-table-wrap` + `.ui-table` (`data-ui-sortable`) | `selection.js`, `sort.js` |
 | Preferences | `[data-ui-pref="theme|density|text|accent"]` on a `<select>` or radio `<fieldset>` | `prefs.js`, `prefs-boot.js` |
+| Expressive (1.1) | `.ui-display`, `.ui-eyebrow`, `.ui-lede`; button variants `tonal`, `outline`, `contrast` and `data-size="lg"`; `.ui-fab`; `.ui-search[data-size="lg"]`; `.ui-chips` (`data-ui-single`, `data-size`, `data-bleed`); `.ui-segmented` (`data-ui-segmented`, `data-block`, `data-tone`); card `data-variant="tonal|outline"`; `.ui-list[data-variant="grouped"]`; `.ui-glass` | `segmented.js`, `range.js` |
+| Settings (1.1) | `.ui-settings` > `.ui-settings-title` + `.ui-settings-group` > `.ui-setting` rows (`label`, `button` or `a`) with `.ui-setting-icon`, `.ui-setting-text` (`-title`, `-desc`), `.ui-setting-value`, `data-chevron`, `data-kind="range"`, `data-tone="danger"`; `.ui-settings-foot`; `.ui-swatches` > `.ui-swatch`; `.ui-choice` menu | `choice.js` |
+| Media (1.1) | `.ui-art` (`data-size="xs|lg|xl"`, `data-shape="round"`, `data-fill`), `.ui-art-play`; `.ui-tile` > `.ui-tile-main` (`-title`, `-sub`); `.ui-shelf` + `.ui-shelf-head`; `.ui-scroller`, `.ui-tile-grid`, `.ui-quickpicks`, `.ui-moods` > `.ui-mood`; `.ui-media-list` > `.ui-media-row` (`.ui-media-main`, `-text`, `-title`, `-sub`, `-tag`, `-num`, `-meta`, `aria-current`, `data-playing`, `data-unavailable`); `.ui-eq`; `.ui-hero`, `.ui-cover-header`, `.ui-backdrop` | `art.js` |
+| Player (1.1) | `.ui-transport` (`.ui-transport-main`, `data-step`), `.ui-toggle` (`data-fill-on`), `.ui-mark`, `.ui-count-badge`, `.ui-tool-tiles` > `.ui-tool-tile`; `.ui-now-bar` (`.ui-now-lead`, `-text`, `-center`, `-seek`, `-trail`, `-progress`, `data-mini`, `data-preview`, `--ui-progress`); `dialog.ui-player` (`-inner`, `-head`, `-caption`, `-main`, `-stage`, `-art`, `-panel`, `-meta`, `-titles`, `-seek`, `-times`); `.ui-lyrics` | `lyrics.js`, `swipe.js`, `art.js` |
+| App shell (1.1) | `.ui-shell` (`data-aside-open`) > `.ui-rail` (`-brand`, `-foot`), `.ui-topbar`, `.ui-shell-main`, `.ui-aside` (`.ui-aside-head`); `.ui-tabbar` fixed on phones | — |
 
-The [gallery](examples/index.html) shows every component and state and has a state matrix that marks what is not built.
+The [gallery](examples/index.html) shows every component and state and has a state matrix that marks what is not built. The [patterns page](examples/patterns/index.html) shows each 1.1 pattern working with its HTML and JavaScript underneath, and [PATTERNS.md](PATTERNS.md) has the same recipes as text. The [music app](examples/media/index.html) puts them together: home, search, library, artist page, queue and lyrics panel, now bar, full player and a settings sheet.
+
+**Settings are rows, not buttons.** A setting is a `.ui-setting` row in a `.ui-settings-group`: its name on the left, its switch, slider or current value on the right. A value opens a `choose()` menu. Do not put one bare button per setting.
 
 ## Modules
 
@@ -76,6 +86,12 @@ Each module exports `init(root = document)` that returns `destroy()`; nothing ru
 | `live.js` | `announce(text, {politeness})`, `prepare()` | — |
 | `dismiss.js` | `dismissTop()` → boolean: closes the top menu, popover or dialog | — |
 | `icon.js` | `icon(name)` → decorative `<svg>` | — |
+| `choice.js` | `init` (wires `[data-ui-choice]` JSON), `choose(anchor, {title, options: [{value, label, hint, short, disabled}], value})` → Promise<value or null>, `bindChoice(row, {title, options, value, onChange})` → {value, set, destroy} | `ui:choice` {value} |
+| `segmented.js` | `init` (wires `[data-ui-segmented]` and `.ui-chips[data-ui-single]`), `select(group, button)` | `ui:change` {value, button} |
+| `range.js` | `init` (binds `input.ui-range`), `bindRange(input)` → `update()` (keeps `--ui-fill` in step) | — |
+| `swipe.js` | `swipeable(el, {onLeft, onRight, onDown, onTap, follow})` → stop function | — |
+| `lyrics.js` | `parseLrc(text)` → [{time, text}], `mountLyrics(el, lrcOrLines, {onSeek})` → {update(seconds, force), destroy} | — |
+| `art.js` | `artColor(src)` → Promise<[r, g, b]>, `setArtColor(rgb, el, {deep})`, `scheme(seed)` → {light, dark}, `applyScheme(seed, el)` (seed is a hex string or [r, g, b]) | — |
 
 Validation messages come from `data-ui-msg-value-missing`, `-type-mismatch`, `-too-short`, `-too-long`, `-pattern-mismatch`, `-range-underflow`, `-range-overflow`, `-step-mismatch` and `-bad-input` on the control. Server errors use the same markup: render `.ui-error-summary` (with `autofocus`) and give each field's message the id `{field id}-error`.
 
@@ -83,6 +99,8 @@ Validation messages come from `data-ui-msg-value-missing`, `-type-mismatch`, `-t
 
 | Component | Keys |
 | --- | --- |
+| Choice menu | Opens on the current option; Up/Down move and wrap; Home/End; Enter or Space picks; Escape or Tab closes and returns focus. On phones it is a bottom sheet |
+| Segmented and single chips | Left/Right move and select (RTL-aware) |
 | Menu button | Enter, Space or Down opens on the first item; Up opens on the last; Up/Down move and wrap; Home/End, Page Up/Down; a letter jumps to a matching item; Enter or Space activates; Escape closes and returns focus; Tab closes |
 | Dialog and sheet | Focus moves in (to `[autofocus]` if present); Tab stays inside; Escape closes (asks first when `data-ui-guard` and edited); focus returns to the opener, or to the menu trigger for items opened from a menu |
 | Confirm | Destructive confirms start on Cancel |

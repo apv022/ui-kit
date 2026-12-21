@@ -1,0 +1,40 @@
+/* Patterns catalog presentation only. Not part of the kit. */
+@layer ui.overrides {
+  .pt-main { padding-block:var(--ui-p-space-5) calc(var(--ui-p-space-8, 4rem) + var(--ui-inset-bottom)); min-inline-size:0; }
+  .pt-intro { margin-block-end:var(--ui-p-space-6); }
+  .pt-switches { display:flex; flex-wrap:wrap; gap:var(--ui-p-space-3); margin-block-start:var(--ui-p-space-4); }
+  .pt-section { scroll-margin-block-start:calc(var(--ui-appbar, 3.5rem) + var(--ui-p-space-3)); padding-block:var(--ui-p-space-6); border-block-start:1px solid var(--ui-border); }
+  .pt-section > h2 { margin:0 0 var(--ui-p-space-2); font-size:var(--ui-p-size-2xl); font-weight:var(--ui-p-weight-heavy); letter-spacing:-.025em; }
+  .pt-section > p { max-inline-size:70ch; color:var(--ui-muted); }
+  .pt-demo { position:relative; margin-block:var(--ui-p-space-4) var(--ui-p-space-3); padding:clamp(1rem, 3vw, 1.75rem); border-radius:var(--ui-radius-sheet); background:var(--ui-bg); box-shadow:inset 0 0 0 1px var(--ui-border); min-inline-size:0; }
+  .pt-demo > * + * { margin-block-start:var(--ui-p-space-4); }
+  .pt-stack > * + * { margin-block-start:var(--ui-p-space-5); }
+  .pt-bare { padding:0; overflow:hidden; }
+  .pt-clip { overflow:hidden; }
+  .pt-clip > .ui-cover-header { margin-inline:calc(-1 * clamp(1rem, 3vw, 1.75rem)); margin-block-end:calc(-1 * clamp(1rem, 3vw, 1.75rem)); border-radius:0; }
+  .pt-narrow-demo > * { max-inline-size:36rem; }
+  .pt-row { display:flex; flex-wrap:wrap; align-items:center; gap:var(--ui-p-space-4); }
+  .pt-row > .ui-range { flex:1 1 12rem; }
+  .pt-fab { position:static; }
+  .pt-art-demo { color-scheme:dark; background:rgb(var(--ui-art-deep)); background-image:radial-gradient(120% 90% at 20% 0%, rgb(var(--ui-art) / .75), transparent 70%); color:var(--ui-on-art); box-shadow:none; }
+  .pt-player { display:grid; gap:var(--ui-p-space-5); max-inline-size:26rem; margin-inline:auto; }
+  .pt-lyrics-box { max-block-size:20rem; overflow:auto; overscroll-behavior:contain; scrollbar-width:none; }
+  .pt-looks { display:grid; gap:var(--ui-p-space-4); grid-template-columns:repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .pt-look { display:grid; gap:var(--ui-p-space-3); align-content:start; padding:var(--ui-p-space-4); border-radius:var(--ui-radius-group); background:var(--ui-surface); color:var(--ui-text); }
+  .pt-look > .ui-setting { padding-inline:0; min-block-size:0; }
+  .pt-look > .ui-setting::before { display:none; }
+  .pt-color { inline-size:3.5rem; block-size:3.5rem; padding:0; border:0; border-radius:var(--ui-radius); background:none; cursor:pointer; }
+  .pt-roles { display:grid; gap:var(--ui-p-space-2); grid-template-columns:repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+  .pt-roles > span { display:flex; align-items:flex-end; min-block-size:4.5rem; padding:var(--ui-p-space-3); border-radius:var(--ui-radius); font-size:var(--ui-p-size-sm); font-weight:650; }
+  .pt-roles > [data-role="primary"] { background:var(--ui-m-primary); color:var(--ui-m-on-primary); }
+  .pt-roles > [data-role="primary-container"] { background:var(--ui-m-primary-container); color:var(--ui-m-on-primary-container); }
+  .pt-roles > [data-role="secondary-container"] { background:var(--ui-m-secondary-container); color:var(--ui-m-on-secondary-container); }
+  .pt-roles > [data-role="tertiary-container"] { background:var(--ui-m-tertiary-container); color:var(--ui-m-on-primary-container); }
+  .pt-roles > [data-role="surface-container-high"] { background:var(--ui-m-surface-container-high); color:var(--ui-m-on-surface); }
+  .ui-tabbar[data-preview] { position:static; display:grid; }
+  .pt-code { margin-block-start:var(--ui-p-space-2); }
+  .pt-code > summary { cursor:pointer; inline-size:fit-content; padding:var(--ui-p-space-1) var(--ui-p-space-3); border-radius:var(--ui-radius-pill); color:var(--ui-accent); font-weight:650; font-size:var(--ui-p-size-sm); }
+  .pt-code > summary:hover { background:var(--ui-hover); }
+  .pt-code > pre { margin:var(--ui-p-space-2) 0 0; padding:var(--ui-p-space-4); max-block-size:28rem; overflow:auto; border-radius:var(--ui-radius); background:var(--ui-surface-2); font-size:var(--ui-p-size-sm); line-height:1.55; tab-size:2; }
+  .pt-code code { white-space:pre; }
+}

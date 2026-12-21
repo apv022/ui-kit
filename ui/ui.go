@@ -20,7 +20,7 @@ import (
 var assets embed.FS
 
 // Version is the kit version these assets belong to.
-const Version = "1.0.0"
+const Version = "1.1.0"
 
 // FS returns the embedded assets rooted at the kit directory (ui.css, dist/, css/, tokens/, js/, icons/).
 func FS() fs.FS { return assets }
