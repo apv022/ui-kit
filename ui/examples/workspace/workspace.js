@@ -41,12 +41,18 @@ function el(tag, className = '', text = '') {
   node.textContent = text;
   return node;
 }
+function emblem(glyph) {
+  const mark = el('span', 'ui-directory-icon');
+  mark.dataset.glyph = glyph;
+  mark.append(icon(glyph));
+  return mark;
+}
 function row(tag, name, description, glyph) {
   const item = el(tag, 'ui-setting');
   const text = el('span', 'ui-setting-text');
   text.append(el('span', 'ui-setting-title', name));
   if (description) text.append(el('span', 'ui-setting-desc', description));
-  if (glyph) item.append(icon(glyph));
+  if (glyph) item.append(emblem(glyph));
   item.append(text);
   return item;
 }
@@ -60,6 +66,7 @@ function section(name) {
 function actions(item, id, name, commands) {
   const trigger = el('button', 'ui-button ui-icon-button');
   trigger.dataset.variant = 'quiet';
+  trigger.dataset.uiAlign = 'end';
   trigger.dataset.uiMenu = 'actions-' + id;
   trigger.setAttribute('aria-label', 'Actions for ' + name);
   trigger.append(icon('more'));
@@ -68,9 +75,10 @@ function actions(item, id, name, commands) {
   menu.popover = 'auto';
   menu.setAttribute('role', 'menu');
   menu.setAttribute('aria-label', name);
-  for (const [label] of commands) {
+  for (const [label, , glyph] of commands) {
     const action = el('button', '', label);
     action.setAttribute('role', 'menuitem');
+    action.prepend(icon(glyph));
     menu.append(action);
   }
   menu.addEventListener('ui:select', ({detail}) => {
@@ -89,14 +97,18 @@ function appList(home) {
     const pinned = pins.includes(app);
     const item = el('div', 'ui-setting');
     const run = () => { status.textContent = 'Demo · ' + app.name + ' / ' + app.action; };
-    const launch = el('button', 'ui-button', home ? app.action : app.name);
+    const launch = el('button', 'ui-button ui-directory-launch');
     launch.dataset.variant = 'quiet';
-    launch.prepend(icon(app.glyph));
     launch.onclick = home ? run : () => { status.textContent = 'Demo · Open ' + app.name; };
-    const text = el('div', 'ui-setting-text');
-    text.append(launch);
-    if (home || pinned) text.append(el('span', 'ui-setting-desc', home ? app.name : 'Pinned to Home'));
-    item.append(text);
+    const text = el('span', 'ui-setting-text');
+    text.append(el('span', 'ui-setting-title', home ? app.action : app.name));
+    if (home || pinned) {
+      const note = el('span', 'ui-setting-desc', home ? app.name : 'Pinned to Home');
+      if (!home) note.prepend(icon('pin'));
+      text.append(note);
+    }
+    launch.append(emblem(app.glyph), text);
+    item.append(launch);
     const toggle = () => {
       pins = pinned ? pins.filter(p => p !== app) : [...pins, app];
       let message = app.action + (pinned ? ' unpinned' : ' pinned to Home');
@@ -107,9 +119,9 @@ function appList(home) {
       status.textContent = message;
     };
     actions(item, app.id, app.name, [
-      [app.action, run],
-      [pinned ? 'Unpin from Home' : 'Pin to Home', toggle],
-      ['Settings', () => { location.hash = 'settings'; }],
+      [app.action, run, app.id === 'files' ? 'upload' : 'plus'],
+      [pinned ? 'Unpin from Home' : 'Pin to Home', toggle, pinned ? 'minus' : 'pin'],
+      ['Settings', () => { location.hash = 'settings'; }, 'settings'],
     ]);
     list.append(item);
   }
@@ -119,9 +131,11 @@ function network() {
   if (!connections.size) list.append(el('p', 'ui-setting', 'No connections'));
   for (const [id, [name, state, glyph]] of connections) {
     const item = row('div', name, state);
-    item.querySelector('.ui-setting-desc').prepend(icon(glyph));
+    const description = item.querySelector('.ui-setting-desc');
+    description.dataset.state = glyph;
+    description.prepend(icon(glyph));
     actions(item, id, name, [
-      ['Details', () => { status.textContent = name + ' · ' + state; }],
+      ['Details', () => { status.textContent = name + ' · ' + state; }, 'info'],
       ['Remove…', trigger => {
         pending = {id, name, trigger};
         dialog.querySelector('#impact').textContent = 'Stop syncing with ' + name + ' in this demo. Local files will stay on this device.';
@@ -132,7 +146,7 @@ function network() {
           dialog.querySelector('#question').focus();
           body.scrollTop = 0;
         }
-      }],
+      }, 'trash'],
     ]);
     list.append(item);
   }
@@ -197,8 +211,9 @@ function render() {
   view.append(heading);
   if (group) ({appearance,connections:network,permissions})[route]();
   else if (current === 'settings') {
-    const list = section('Workspace');
+    let list = section('Personalization');
     for (const [id, name, desc, glyph] of groups) {
+      if (id === 'permissions') list = section('Access and sync');
       const link = row('a', name, desc, glyph);
       link.href = '#' + id;
       link.dataset.chevron = '';
@@ -207,12 +222,11 @@ function render() {
   } else appList(current === 'home');
   unmount = init(view);
 }
-document.querySelector(".ui-skip").onclick = event => {
+document.querySelector('.ui-skip').onclick = event => {
   event.preventDefault();
-  document.querySelector("main").focus();
+  document.querySelector('main').focus();
 };
 window.addEventListener('hashchange', () => {
-
   render();
   view.querySelector('h1').focus();
 });

@@ -1,5 +1,13 @@
 # QA record: UI kit v1
 
+## Workspace visual comparison
+
+[Contact sheet, original captures, reference images and inspection notes](workspace/README.md). Reviewed the 683e159 baseline and revised settings, app list, pins, menu and network states. A second pass moved the app mark inside its clickable label. The gallery and visual suites exercised the built CSS in Chromium 158.
+
+- Bundle freshness and Go tests passed. Main browser suite passed 147/147 with the Go example and `--no-shots`. Media and patterns passed 138/138. The workspace gallery flow passed at 320, 390, 768 and 1440 CSS pixels.
+- `node tools/qa/workspace-visual.mjs --update` followed by a clean comparison passed all 20 full-size PNGs. A preliminary byte comparison found two rounded edge pixels in one render and different thumbnail sampling on the board. Compare source pixels with a two-level channel tolerance and check board image decoding and layout separately.
+- Dark synthetic fixtures, simulated touch and reduced motion only for these new visual baselines. Hardware, screen readers, other browser engines, signed-in products and consumer deployments remain outside this run.
+
 ## Apps and settings workspace
 
 - The main Chromium suite with the Go example passed [147/147](qa-results.json) on rerun with `--no-shots`. The first complete run under concurrent screenshot load took 510 ms for the 2,000-row check against a 500 ms budget. The threshold is unchanged.

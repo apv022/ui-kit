@@ -1,5 +1,9 @@
 # Apps, Home and settings
 
+[Compare the original and revised screens](../design/workspace/README.md) · [Contact sheet](../design/workspace/board.png)
+
+The example opts into `data-ui-directory` on `.ui-workspace`. It adds grouped headings, a tinted active trigger, a raised menu and `.ui-directory-launch` buttons with a `.ui-directory-icon` tile. The opt-in preserves the original workspace defaults and keeps the existing action order, preference keys, menu module and 48rem breakpoint. Use the matching CSS bundle and local sprite for the new pin icon.
+
 [Run the example](examples/workspace/) from the gallery. Copy only the pieces the app needs. The production CSS, local sprite and optional ES modules work offline when served locally. No external font, icon library, framework or remote inventory is required.
 
 ## Decide where a command belongs

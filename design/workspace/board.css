@@ -1,0 +1,16 @@
+* { box-sizing:border-box; }
+body { margin:auto; max-width:90rem; padding:clamp(1rem,4vw,4rem); background:#f0f1f6; color:#181a26; font:1rem/1.5 system-ui,sans-serif; }
+h1,h2,p { margin:0; }
+h1 { font-size:clamp(2rem,5vw,4.5rem); letter-spacing:-.05em; line-height:1.25; }
+header p, footer { color:#54429e; font-weight:650; letter-spacing:.035em; }
+header span, section p { color:#515366; }
+section { margin-block:2rem; padding-block-start:1.25rem; border-block-start:1px solid #ccd0dd; }
+h2 { font-size:1.5rem; letter-spacing:-.025em; }
+section div { display:grid; align-items:start; gap:1.25rem; margin-block-start:1.25rem; }
+.phones { grid-template-columns:repeat(4,1fr); }
+.wide { grid-template-columns:1440fr 768fr 450fr; }
+a { color:#423886; font-weight:650; text-decoration:none; }
+a:hover { text-decoration:underline; }
+img { display:block; width:100%; margin-top:.625rem; border-radius:.75rem; box-shadow:0 .5rem 1rem #22223c14; }
+@media (max-width:55rem) { .phones,.wide { grid-template-columns:repeat(2,1fr); } .wide a:first-child { grid-column:1/-1; } }
+@media (max-width:30rem) { .phones,.wide { grid-template-columns:1fr; } }

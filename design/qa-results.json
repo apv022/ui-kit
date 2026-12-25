@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-25T17:17:42.050Z",
+  "date": "2026-12-25T17:24:46.912Z",
   "browser": "Chromium (headless, @sparticuz/chromium 158)",
   "puppeteer": "26.1.0",
   "total": 147,
@@ -253,7 +253,7 @@
     {
       "name": "flow: shows when data was updated",
       "pass": true,
-      "detail": "Updated 05:16 PM"
+      "detail": "Updated 05:23 PM"
     },
     {
       "name": "flow: opening a task puts it in the URL",
@@ -358,7 +358,7 @@
     {
       "name": "flow: data marked as not up to date",
       "pass": true,
-      "detail": "Not up to date. Last updated 05:16 PM"
+      "detail": "Not up to date. Last updated 05:23 PM"
     },
     {
       "name": "flow: offline save says so and keeps input",
@@ -458,7 +458,7 @@
     {
       "name": "flow: failed refresh keeps data and offers Retry",
       "pass": true,
-      "detail": "Not up to date. Last updated 05:16 PM / 6 tasks"
+      "detail": "Not up to date. Last updated 05:23 PM / 6 tasks"
     },
     {
       "name": "flow: no console errors on wide screens",
@@ -713,7 +713,7 @@
     {
       "name": "first view: flow HTML + CSS + JS + icons ≤ 100 KiB compressed",
       "pass": true,
-      "detail": "61.2 KiB gzipped across 36 files (development build with @import; dist/ui.css is smaller)"
+      "detail": "62.0 KiB gzipped across 36 files (development build with @import; dist/ui.css is smaller)"
     },
     {
       "name": "security: markup in user input renders as text",
@@ -723,12 +723,12 @@
     {
       "name": "long list: 2,000 rows build and lay out in under 500 ms",
       "pass": true,
-      "detail": "191 ms on this machine"
+      "detail": "154 ms on this machine"
     },
     {
       "name": "budget: dist/ui.css ≤ 30 KiB gzipped",
       "pass": true,
-      "detail": "18.7 KiB gzipped, 113.2 KiB raw"
+      "detail": "19.3 KiB gzipped, 116.7 KiB raw"
     },
     {
       "name": "budget: all JS modules ≤ 40 KiB gzipped",

@@ -1,5 +1,7 @@
 # UI Kit
 
+[Workspace visual review and reference sources](design/workspace/README.md) · [Before and after contact sheet](design/workspace/board.png)
+
 **v1 lives in [`ui/`](ui/README.md):** tokens, layered CSS, ES modules, local icons, a gallery, a Tasks example flow and a Go adapter, with no third-party runtime code. Run `go run ./ui/cmd/uikit-serve` and open http://127.0.0.1:8080/ui/examples/ (gallery) or http://127.0.0.1:8080/ui/examples/flow/ (flow); `go run ./ui/adapters/go/example` serves the server-rendered example on http://127.0.0.1:8090/. Design record and QA evidence: [design/](design/qa.md). Everything below this paragraph describes v0, which is kept unchanged until the apps move over.
 
 ## v0
