@@ -1,4 +1,4 @@
-# Patterns (1.1)
+# Patterns (1.2)
 
 See [Apps and settings](WORKSPACE.md) for the shared navigation contract, settings map, pin model, responsive tokens and release rubric. Try the [workspace example](examples/workspace/).
 
@@ -17,6 +17,118 @@ Paths below assume the kit is served at `/ui/`. Everything works under `default-
 </head>
 ```
 
+## Buttons: compact first
+
+```html
+<div class="ui-actions">
+  <button class="ui-button" data-variant="primary" type="button">Show my code</button>
+  <button class="ui-button" data-variant="outline" type="button">Edit</button>
+  <button class="ui-button ui-icon-button" data-variant="quiet" type="button" aria-label="Copy link"><svg class="ui-icon" aria-hidden="true"><use href="/ui/icons/sprite.svg#copy"/></svg></button>
+</div>
+```
+
+| You need | Use |
+| --- | --- |
+| Nearly everything | A plain `.ui-button`. It is compact (40 px, 44 px on touch) and as wide as its words. Never stretch it |
+| An action whose icon everybody knows: close, back, search, more, copy, edit, delete, plus, minus, play, send | `.ui-button.ui-icon-button` with an `aria-label`, `data-variant="quiet"` unless it is the main action |
+| A dense table or a stepper | `data-size="sm"` (32 px, still 44 px on touch) |
+| The one step a card is about, or a button beside a field | `data-size="md"`, the height of a field. In `.ui-input-group` any button stretches to it |
+| The one step the whole screen is about: publish, pay, sign in | `data-size="lg"`, with `data-block` in a side column or on a phone |
+
+- One filled button for each card, row or screen. The others are `outline` or `quiet`.
+- An action goes beside the thing it acts on, not in a row of wide buttons under it.
+- The way out of something ("Call it off") is quiet. Danger is red only where it is confirmed.
+- More than three or four actions on one thing: keep the main one, put the rest in a More menu.
+- An icon alone needs an `aria-label`. `tip.js` shows it on hover and on keyboard focus, but a finger never sees it. So when the meaning isn't obvious, keep the word.
+- `data-collapse` with `<span class="ui-button-label">` keeps the word on a computer and drops it on a phone.
+- `data-ui-buttons="roomy"` on `<html>` brings back the 1.1 sizes for a whole app.
+
+## Page heading
+
+```html
+<header class="ui-page-head">
+  <div class="ui-page-head-text"><h1>My listings</h1><p>Three for sale</p></div>
+  <div class="ui-actions">
+    <button class="ui-button" data-variant="outline" type="button">See my shop</button>
+    <button class="ui-button" data-variant="primary" type="button">Add an item</button>
+  </div>
+</header>
+```
+
+## Rows with actions
+
+```html
+<ul class="ui-list" data-variant="grouped" data-ui-fold>
+  <li><div class="ui-row">
+    <span class="ui-row-thumb"><img alt="" src="mug.jpg"></span>
+    <div class="ui-row-main"><span class="ui-row-title">Blue stoneware mug</span><span class="ui-row-meta">12 dollars</span></div>
+    <span class="ui-badge">6 left</span>
+    <div class="ui-row-actions">
+      <button class="ui-button" data-variant="primary" type="button">Show code</button>
+      <button class="ui-button" data-variant="outline" type="button">Edit</button>
+      <button class="ui-button" data-variant="outline" data-tone="danger" type="button">Take down</button>
+    </div>
+  </div></li>
+</ul>
+```
+
+`auto.js` loads `fold.js` and `menu.js`. When a row gets too tight, the outlined buttons fold behind one More button in every row at once. The primary button, icon buttons, steppers and anything with `data-keep` stay. Write each action once: a menu item clicks the real button. Call `refresh(list)` after changing the actions inside a row. A list past six or so rows gets `data-ui-fold="always"` and a `.ui-toolbar` with a search and a filter above it. A short list gets neither.
+
+## Two columns
+
+```html
+<form class="ui-split">
+  <div class="ui-stack">…the work, in .ui-card groups…</div>
+  <div class="ui-stack" data-sticky>…where it goes…
+    <button class="ui-button" data-variant="primary" data-size="lg" data-block type="submit">Put it up for sale</button>
+    <p class="ui-hint">This makes it public. Anyone can see it.</p>
+  </div>
+</form>
+```
+
+The first child is the work, about two thirds. The second is what goes with it: where it is published and the button that does it, or the messages about an order. They stack by themselves when they stop fitting, in source order, so on a phone the button comes last. `data-split="even"` halves them. `data-sticky` keeps a short side column in view.
+
+## Settings with words beside them
+
+Quick settings are rows (below). A setting that needs a field, a list or a few buttons is a card with the words on the left:
+
+```html
+<div class="ui-card ui-split" data-split="about">
+  <div><h2>Move or back up</h2><p class="ui-muted">Everything in one locked file.</p></div>
+  <div class="ui-actions"><button class="ui-button" data-variant="outline" type="button">Back up</button></div>
+</div>
+```
+
+## Stepper, steps and folds
+
+```html
+<div class="ui-stepper" role="group" aria-label="How many are left" data-ui-stepper data-min="0">
+  <button class="ui-button ui-icon-button" data-variant="outline" data-size="sm" type="button" data-step="-1" aria-label="One fewer">…</button>
+  <output>6</output>
+  <button class="ui-button ui-icon-button" data-variant="outline" data-size="sm" type="button" data-step="1" aria-label="One more">…</button>
+</div>
+<ol class="ui-steps" aria-label="Where this order stands">
+  <li data-state="done">Asked<span class="ui-visually-hidden">, done</span></li><li aria-current="step">Paid</li><li>Handed over</li>
+</ol>
+<details class="ui-fold"><summary>More details</summary>…</details>
+```
+
+`ui:change` on a stepper carries `{value, step}`. Send the step where two people can change the number at once.
+
+## Page rules, learned on Freeman Market
+
+- **Use the room.** Past about 1100 px, a 424 px column in the middle of a window reads as a phone page. Lists take the whole width (`.ui-container[data-width="wide"]`), a form or one thing takes two columns, and only a single question stays narrow.
+- **Say what a button does, beside it.** Who will see it, what it costs, what can't be undone. One short line under the button that does it, not in a help page.
+- **Ask for the least.** The fields somebody needs to finish go first. Everything optional is marked or sits in a `.ui-fold`.
+- **Headings say where things stand** in the reader's words ("You said yes"), then the one thing to do next, then the way out.
+- **Tools appear when there is enough to need them.** One thing for sale needs no search, filter or bulk actions. Past six or so, it does.
+- **An empty list says whose it is** and gives the next step.
+- **Waiting on another app or person:** after a second or two, say what is being waited for and offer to stop.
+- **Before removing something,** count what still hangs on it ("one loan is still open") and start on the safe button.
+- **Check in real windows** at 1280, 1440 and 1920, and on a phone at 320 and 390. A stretched full-page picture puts sticky parts in the wrong place.
+
+The [tool shed example](examples/compact/) uses all of it.
+
 ## Looks
 
 `data-ui-look` on `<html>` (or any element): absent or `expressive` is the default Ares look, `glass` is translucent and blurred, `material` is Material You. It is a preference like theme:
@@ -30,6 +142,8 @@ apply(prefs); save(prefs);
 A Glass or Material part inside a Default page works. The reverse keeps some of the outer look's component rules.
 
 ## Settings: rows, not buttons
+
+For on and off, a value from a short list, or a slider.
 
 ```html
 <section class="ui-settings" aria-labelledby="s-playback">

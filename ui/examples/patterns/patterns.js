@@ -4,6 +4,10 @@ import * as dialog from '../../js/dialog.js';
 import * as segmented from '../../js/segmented.js';
 import * as range from '../../js/range.js';
 import * as choice from '../../js/choice.js';
+import * as menu from '../../js/menu.js';
+import * as fold from '../../js/fold.js';
+import * as stepper from '../../js/stepper.js';
+import * as tip from '../../js/tip.js';
 import {init as initToasts, toast} from '../../js/toast.js';
 import {load, apply, save} from '../../js/prefs.js';
 import {choose, bindChoice} from '../../js/choice.js';
@@ -40,7 +44,7 @@ for (const b of doc.querySelectorAll('.ui-mood[data-mood]')) b.style.setProperty
 const TILES = {teal: '#0f8b8d', orange: '#e8590c', green: '#2b8a3e'};
 for (const el of doc.querySelectorAll('[data-pt-tile]')) el.style.setProperty('--ui-tile', TILES[el.dataset.ptTile]);
 
-for (const mod of [dialog, segmented, range, choice]) mod.init(doc);
+for (const mod of [dialog, segmented, range, choice, menu, stepper, fold, tip]) mod.init(doc);
 initToasts(doc);
 globalThis.uiDismissTop = () => dismissTop(doc);
 

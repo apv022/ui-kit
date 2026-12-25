@@ -15,7 +15,7 @@ import (
 )
 
 // version must match ui.Version (checked by the ui package tests).
-const version = "1.1.0"
+const version = "1.2.0"
 
 func main() {
 	dir := flag.String("dir", "ui", "kit directory")

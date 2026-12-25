@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en" class="ui" data-ui-icons="../../icons/sprite.svg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>My things · Tool shed</title>
+<script src="../../js/prefs-boot.js"></script>
+<link rel="stylesheet" href="../../dist/ui.css">
+<script type="module" src="compact.js"></script>
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to content</a>
+<div class="ui-shell">
+  <nav class="ui-rail" aria-label="Sections">
+    <p class="ui-rail-brand"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#home"/></svg>Tool shed</p>
+    <div class="ui-nav">
+      <a href="#mine"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#home"/></svg>My things</a>
+      <a href="#all"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#grid"/></svg>Everyone’s</a>
+      <a href="#loan"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#calendar"/></svg>Loans</a>
+      <a href="#settings"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#settings"/></svg>Settings</a>
+    </div>
+    <div class="ui-rail-foot"><a class="ui-button" data-variant="quiet" href="../"><svg class="ui-icon" data-ui-flip aria-hidden="true"><use href="../../icons/sprite.svg#arrow-start"/></svg>UI kit gallery</a></div>
+  </nav>
+  <main id="main" class="ui-shell-main" tabindex="-1" data-ui-focus-fallback>
+    <header class="ui-topbar">
+      <p class="ui-rail-brand"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#home"/></svg>Tool shed</p>
+      <a class="ui-button ui-icon-button" data-variant="quiet" href="../" aria-label="UI kit gallery"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#grid"/></svg></a>
+    </header>
+    <div class="ui-container" data-width="wide" data-flush>
+
+      <!-- A list you own: the page's actions beside its title, a row for each thing, every action in line. -->
+      <section data-view="mine" class="ui-stack" aria-labelledby="mine-h">
+        <header class="ui-page-head">
+          <div class="ui-page-head-text"><h1 id="mine-h">My things</h1></div>
+          <div class="ui-actions">
+            <a class="ui-button" data-variant="outline" href="#all">See the shed</a>
+            <a class="ui-button" data-variant="primary" href="#add"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#plus"/></svg>Add a thing</a>
+          </div>
+        </header>
+        <ul class="ui-list" data-variant="grouped" data-ui-fold>
+            <li>
+              <div class="ui-row">
+                <span class="ui-row-thumb"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#gauge"/></svg></span>
+                <div class="ui-row-main"><span class="ui-row-title">Cordless drill</span><span class="ui-row-meta">18 V, two batteries. Ends Friday</span></div>
+                <span class="ui-badge" data-tone="warning">Lent out</span>
+                <div class="ui-row-actions">
+                <button class="ui-button" data-variant="primary" type="button">Take back</button>
+                <button class="ui-button" data-variant="outline" type="button">Edit</button>
+                <button class="ui-button" data-variant="outline" type="button">Copy</button>
+                <button class="ui-button" data-variant="outline" type="button" data-tone="danger" data-ui-dialog="take-off">Take off the list</button>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="ui-row">
+                <span class="ui-row-thumb"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#home"/></svg></span>
+                <div class="ui-row-main"><span class="ui-row-title">Extension ladder</span><span class="ui-row-meta">6 m, aluminium. Needs two people to carry</span></div>
+                <span class="ui-badge" data-tone="success">At home</span>
+                <div class="ui-row-actions">
+                <button class="ui-button" data-variant="primary" type="button">Lend</button>
+                <button class="ui-button" data-variant="outline" type="button">Edit</button>
+                <button class="ui-button" data-variant="outline" type="button">Copy</button>
+                <button class="ui-button" data-variant="outline" type="button" data-tone="danger" data-ui-dialog="take-off">Take off the list</button>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="ui-row">
+                <span class="ui-row-thumb"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#folder"/></svg></span>
+                <div class="ui-row-main"><span class="ui-row-title">Moving boxes</span><span class="ui-row-meta">Flat, any size you ask for</span></div>
+                <span class="ui-badge">6 left</span>
+                <div class="ui-row-actions">
+                <div class="ui-stepper" role="group" aria-label="How many are left" data-ui-stepper data-min="0">
+                  <button class="ui-button ui-icon-button" data-variant="outline" data-size="sm" type="button" data-step="-1" aria-label="One fewer"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#minus"/></svg></button>
+                  <output>6</output>
+                  <button class="ui-button ui-icon-button" data-variant="outline" data-size="sm" type="button" data-step="1" aria-label="One more"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#plus"/></svg></button>
+                </div>
+                <button class="ui-button" data-variant="primary" type="button">Lend</button>
+                <button class="ui-button" data-variant="outline" type="button">Edit</button>
+                <button class="ui-button" data-variant="outline" type="button">Copy</button>
+                <button class="ui-button" data-variant="outline" type="button" data-tone="danger" data-ui-dialog="take-off">Take off the list</button>
+                </div>
+              </div>
+            </li>
+        </ul>
+      </section>
+
+      <!-- A long list: a search and a filter on one line, and the extra actions behind More at any width. -->
+      <section data-view="all" class="ui-stack" aria-labelledby="all-h" hidden>
+        <header class="ui-page-head">
+          <div class="ui-page-head-text"><h1 id="all-h">Everyone’s things</h1></div>
+          <div class="ui-actions">
+            <button class="ui-button" data-variant="outline" data-collapse type="button"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#refresh"/></svg><span class="ui-button-label">Check again</span></button>
+            <button class="ui-button" data-variant="outline" data-collapse type="button"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#send"/></svg><span class="ui-button-label">Invite a neighbour</span></button>
+          </div>
+        </header>
+        <div class="ui-toolbar">
+          <div class="ui-search"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#search"/></svg><input class="ui-input" type="search" placeholder="Drill, ladder, cake tin" aria-label="Search everyone’s things" data-filter></div>
+          <div class="ui-segmented" data-ui-segmented role="group" aria-label="Show" data-show>
+            <button type="button" value="all" aria-pressed="true">All</button>
+            <button type="button" value="home" aria-pressed="false">At home</button>
+          </div>
+        </div>
+        <ul class="ui-list" data-variant="grouped" data-ui-fold="always">
+            <li>
+              <div class="ui-row">
+                <span class="ui-row-thumb"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#gauge"/></svg></span>
+                <div class="ui-row-main"><span class="ui-row-title">Bench vice</span><span class="ui-row-meta">Bay has it, next door</span></div>
+                <span class="ui-badge" data-tone="success">At home</span>
+                <div class="ui-row-actions">
+                <button class="ui-button" data-variant="primary" type="button">Ask</button>
+                <button class="ui-button" data-variant="outline" type="button">Save</button>
+                <button class="ui-button" data-variant="outline" type="button">Message</button>
+                <button class="ui-button" data-variant="outline" type="button">Hide</button>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="ui-row">
+                <span class="ui-row-thumb"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#home"/></svg></span>
+                <div class="ui-row-main"><span class="ui-row-title">Belt sander</span><span class="ui-row-meta">Ravi has it, two streets away</span></div>
+                <span class="ui-badge" data-tone="success">At home</span>
+                <div class="ui-row-actions">
+                <button class="ui-button" data-variant="primary" type="button">Ask</button>
+                <button class="ui-button" data-variant="outline" type="button">Save</button>
+                <button class="ui-button" data-variant="outline" type="button">Message</button>
+                <button class="ui-button" data-variant="outline" type="button">Hide</button>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="ui-row">
+                <span class="ui-row-thumb"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#folder"/></svg></span>
+                <div class="ui-row-main"><span class="ui-row-title">Bolt cutters</span><span class="ui-row-meta">Mina has it, in your building</span></div>
+                <span class="ui-badge" data-tone="success">At home</span>
+                <div class="ui-row-actions">
+                <button class="ui-button" data-variant="primary" type="button">Ask</button>
+                <button class="ui-button" data-variant="outline" type="button">Save</button>
+                <button class="ui-button" data-variant="outline" type="button">Message</button>
+                <button class="ui-button" data-variant="outline" type="button">Hide</button>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="ui-row">
+                <span class="ui-row-thumb"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#calendar"/></svg></span>
+                <div class="ui-row-main"><span class="ui-row-title">Cake tin, 26 cm</span><span class="ui-row-meta">Theo has it, next door</span></div>
+                <span class="ui-badge" data-tone="warning">Lent out</span>
+                <div class="ui-row-actions">
+                <button class="ui-button" data-variant="primary" type="button">Ask</button>
+                <button class="ui-button" data-variant="outline" type="button">Save</button>
+                <button class="ui-button" data-variant="outline" type="button">Message</button>
+                <button class="ui-button" data-variant="outline" type="button">Hide</button>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="ui-row">
+                <span class="ui-row-thumb"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#gauge"/></svg></span>
+                <div class="ui-row-main"><span class="ui-row-title">Camping stove</span><span class="ui-row-meta">Bay has it, two streets away</span></div>
+                <span class="ui-badge" data-tone="success">At home</span>
+                <div class="ui-row-actions">
+                <button class="ui-button" data-variant="primary" type="button">Ask</button>
+                <button class="ui-button" data-variant="outline" type="button">Save</button>
+                <button class="ui-button" data-variant="outline" type="button">Message</button>
+                <button class="ui-button" data-variant="outline" type="button">Hide</button>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="ui-row">
+                <span class="ui-row-thumb"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#home"/></svg></span>
+                <div class="ui-row-main"><span class="ui-row-title">Car jack</span><span class="ui-row-meta">Ravi has it, in your building</span></div>
+                <span class="ui-badge" data-tone="success">At home</span>
+                <div class="ui-row-actions">
+                <button class="ui-button" data-variant="primary" type="button">Ask</button>
+                <button class="ui-button" data-variant="outline" type="button">Save</button>
+                <button class="ui-button" data-variant="outline" type="button">Message</button>
+                <button class="ui-button" data-variant="outline" type="button">Hide</button>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="ui-row">
+                <span class="ui-row-thumb"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#folder"/></svg></span>
+                <div class="ui-row-main"><span class="ui-row-title">Fabric steamer</span><span class="ui-row-meta">Mina has it, next door</span></div>
+                <span class="ui-badge" data-tone="success">At home</span>
+                <div class="ui-row-actions">
+                <button class="ui-button" data-variant="primary" type="button">Ask</button>
+                <button class="ui-button" data-variant="outline" type="button">Save</button>
+                <button class="ui-button" data-variant="outline" type="button">Message</button>
+                <button class="ui-button" data-variant="outline" type="button">Hide</button>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="ui-row">
+                <span class="ui-row-thumb"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#calendar"/></svg></span>
+                <div class="ui-row-main"><span class="ui-row-title">Folding table</span><span class="ui-row-meta">Theo has it, two streets away</span></div>
+                <span class="ui-badge" data-tone="success">At home</span>
+                <div class="ui-row-actions">
+                <button class="ui-button" data-variant="primary" type="button">Ask</button>
+                <button class="ui-button" data-variant="outline" type="button">Save</button>
+                <button class="ui-button" data-variant="outline" type="button">Message</button>
+                <button class="ui-button" data-variant="outline" type="button">Hide</button>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="ui-row">
+                <span class="ui-row-thumb"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#gauge"/></svg></span>
+                <div class="ui-row-main"><span class="ui-row-title">Garden shredder</span><span class="ui-row-meta">Bay has it, in your building</span></div>
+                <span class="ui-badge" data-tone="warning">Lent out</span>
+                <div class="ui-row-actions">
+                <button class="ui-button" data-variant="primary" type="button">Ask</button>
+                <button class="ui-button" data-variant="outline" type="button">Save</button>
+                <button class="ui-button" data-variant="outline" type="button">Message</button>
+                <button class="ui-button" data-variant="outline" type="button">Hide</button>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="ui-row">
+                <span class="ui-row-thumb"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#home"/></svg></span>
+                <div class="ui-row-main"><span class="ui-row-title">Pasta machine</span><span class="ui-row-meta">Ravi has it, next door</span></div>
+                <span class="ui-badge" data-tone="success">At home</span>
+                <div class="ui-row-actions">
+                <button class="ui-button" data-variant="primary" type="button">Ask</button>
+                <button class="ui-button" data-variant="outline" type="button">Save</button>
+                <button class="ui-button" data-variant="outline" type="button">Message</button>
+                <button class="ui-button" data-variant="outline" type="button">Hide</button>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="ui-row">
+                <span class="ui-row-thumb"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#folder"/></svg></span>
+                <div class="ui-row-main"><span class="ui-row-title">Pressure washer</span><span class="ui-row-meta">Mina has it, two streets away</span></div>
+                <span class="ui-badge" data-tone="success">At home</span>
+                <div class="ui-row-actions">
+                <button class="ui-button" data-variant="primary" type="button">Ask</button>
+                <button class="ui-button" data-variant="outline" type="button">Save</button>
+                <button class="ui-button" data-variant="outline" type="button">Message</button>
+                <button class="ui-button" data-variant="outline" type="button">Hide</button>
+                </div>
+              </div>
+            </li>
+            <li>
+              <div class="ui-row">
+                <span class="ui-row-thumb"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#calendar"/></svg></span>
+                <div class="ui-row-main"><span class="ui-row-title">Tile cutter</span><span class="ui-row-meta">Theo has it, in your building</span></div>
+                <span class="ui-badge" data-tone="success">At home</span>
+                <div class="ui-row-actions">
+                <button class="ui-button" data-variant="primary" type="button">Ask</button>
+                <button class="ui-button" data-variant="outline" type="button">Save</button>
+                <button class="ui-button" data-variant="outline" type="button">Message</button>
+                <button class="ui-button" data-variant="outline" type="button">Hide</button>
+                </div>
+              </div>
+            </li>
+        </ul>
+        <p class="ui-muted" role="status" data-none></p>
+      </section>
+
+      <!-- A form: the work in the wide column, and the step that publishes it beside it with what it does. -->
+      <section data-view="add" class="ui-stack" aria-labelledby="add-h" hidden>
+        <header class="ui-page-head">
+          <div class="ui-page-head-text"><h1 id="add-h">Add a thing</h1><p>A name is enough. The rest can wait.</p></div>
+        </header>
+        <form class="ui-split" data-add>
+          <div class="ui-stack">
+            <div class="ui-card ui-stack">
+              <div class="ui-field"><label class="ui-label" for="add-name">What is it?</label><input class="ui-input" id="add-name" name="name" placeholder="Cordless drill" autocomplete="off"></div>
+              <div class="ui-field"><label class="ui-label" for="add-where">Where is it? <span class="ui-optional">(optional)</span></label>
+                <div class="ui-input-group"><input class="ui-input" id="add-where" name="where" placeholder="Start typing a street" autocomplete="off"><button class="ui-button" data-variant="outline" type="button">Near me</button></div>
+                <p class="ui-hint">Neighbours see the street, never your door.</p></div>
+            </div>
+            <details class="ui-fold"><summary>More details</summary>
+              <div class="ui-stack">
+                <div class="ui-field"><label class="ui-label" for="add-about">Anything to know?</label><textarea class="ui-textarea" id="add-about" name="about" rows="3"></textarea></div>
+              </div>
+            </details>
+          </div>
+          <div class="ui-stack" data-sticky>
+            <fieldset class="ui-fieldset ui-card">
+              <legend class="ui-visually-hidden">Who can see it</legend>
+              <label class="ui-check"><input type="radio" name="who" value="street" checked><span>My street</span></label>
+              <label class="ui-check"><input type="radio" name="who" value="building"><span>Only my building</span></label>
+            </fieldset>
+            <button class="ui-button" data-variant="primary" data-size="lg" data-block type="submit">Put it in the shed</button>
+            <p class="ui-hint">Everyone on your street can see it straight away. You can take it off any time.</p>
+          </div>
+        </form>
+      </section>
+
+      <!-- One thing and what goes with it: where it stands, the one next step, and the talk about it alongside. -->
+      <section data-view="loan" class="ui-stack" aria-labelledby="loan-h" hidden>
+        <header class="ui-page-head">
+          <div class="ui-page-head-text"><h1 id="loan-h">Extension ladder</h1><p>Lent to Mina until Sunday</p></div>
+          <div class="ui-actions">
+            <button class="ui-button ui-icon-button" data-variant="quiet" type="button" aria-label="Copy a link to this loan" data-copy><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#copy"/></svg></button>
+            <button class="ui-button ui-icon-button" data-variant="quiet" type="button" aria-label="Add to my calendar"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#calendar"/></svg></button>
+            <button class="ui-button ui-icon-button" data-variant="quiet" type="button" aria-label="More for this loan" data-ui-menu="loan-menu" data-ui-align="end"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#more"/></svg></button>
+            <div class="ui-menu" id="loan-menu" role="menu" popover aria-label="More for this loan">
+              <button role="menuitem" type="button">Change the day</button>
+              <button role="menuitem" type="button">Report a problem</button>
+            </div>
+          </div>
+        </header>
+        <div class="ui-split">
+          <div class="ui-stack">
+            <div class="ui-card ui-stack">
+              <ol class="ui-steps" aria-label="Where this loan stands">
+                <li data-state="done">Asked<span class="ui-visually-hidden">, done</span></li>
+                <li data-state="done">Yes<span class="ui-visually-hidden">, done</span></li>
+                <li aria-current="step">Picked up</li>
+                <li>Brought back</li>
+              </ol>
+              <h2>Mina is coming at six</h2>
+              <p>Tap the button when the ladder leaves your door. Mina gets a reminder on Saturday.</p>
+              <div class="ui-actions">
+                <button class="ui-button" data-variant="primary" data-size="md" type="button">Mina has it</button>
+                <button class="ui-button" data-variant="quiet" type="button">Call it off</button>
+              </div>
+            </div>
+            <details class="ui-fold"><summary>Something wrong?</summary><p>Write to Mina first. If that doesn’t settle it, your street’s host can step in.</p></details>
+          </div>
+          <section class="ui-card ui-stack" aria-labelledby="talk-h">
+            <h2 id="talk-h">Messages</h2>
+            <p>Hi, is the ladder free this weekend?</p>
+            <p class="ui-muted">Yes. After six suits me.</p>
+            <form class="ui-input-group" data-talk>
+              <input class="ui-input" aria-label="Write to Mina" placeholder="Write to Mina">
+              <button class="ui-button ui-icon-button" data-variant="primary" data-size="md" type="submit" aria-label="Send"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#send"/></svg></button>
+            </form>
+          </section>
+        </div>
+      </section>
+
+      <!-- Settings: rows for quick ones; words on the left and the controls on the right for the bigger ones. -->
+      <section data-view="settings" class="ui-stack" aria-labelledby="settings-h" hidden>
+        <header class="ui-page-head"><div class="ui-page-head-text"><h1 id="settings-h">Settings</h1></div></header>
+        <div class="ui-card ui-split" data-split="about">
+          <div><h2>Look</h2><p class="ui-muted">Only on this device.</p></div>
+          <div class="ui-settings-group">
+            <label class="ui-setting"><span class="ui-setting-text"><span class="ui-setting-title">Bigger buttons</span><span class="ui-setting-desc">The sizes from before version 1.2.</span></span><input class="ui-switch" type="checkbox" role="switch" data-roomy></label>
+            <button class="ui-setting" type="button" data-theme><span class="ui-setting-text"><span class="ui-setting-title">Theme</span></span></button>
+          </div>
+        </div>
+        <div class="ui-card ui-split" data-split="about">
+          <div><h2>Move or back up</h2><p class="ui-muted">Your things, loans and messages in one locked file.</p></div>
+          <div class="ui-actions"><button class="ui-button" data-variant="outline" type="button">Back up</button><button class="ui-button" data-variant="outline" type="button">Bring one back</button></div>
+        </div>
+        <div class="ui-card ui-split" data-split="about">
+          <div><h2>Your street’s server</h2><p class="ui-muted">Where the list is kept. Change it only if your host asks you to.</p></div>
+          <form class="ui-stack" data-server>
+            <div class="ui-field"><label class="ui-label" for="server">Address</label><input class="ui-input" id="server" value="https://shed.example.org/maple-street" autocomplete="off"></div>
+            <button class="ui-button" type="submit">Save</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<nav class="ui-tabbar" aria-label="Sections">
+      <a href="#mine"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#home"/></svg>My things</a>
+      <a href="#all"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#grid"/></svg>Everyone’s</a>
+      <a href="#loan"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#calendar"/></svg>Loans</a>
+      <a href="#settings"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#settings"/></svg>Settings</a>
+</nav>
+
+<dialog class="ui-dialog" id="take-off" aria-labelledby="take-off-h" data-ui-compact-sheet>
+  <div class="ui-dialog-header"><h2 id="take-off-h">Take it off the list?</h2></div>
+  <div class="ui-dialog-body"><p>Neighbours stop seeing it. One loan is still open and stays under Loans.</p></div>
+  <div class="ui-dialog-footer">
+    <button class="ui-button" type="button" data-ui-close autofocus>Keep it</button>
+    <button class="ui-button" data-variant="danger" type="button" data-ui-close="off">Take it off</button>
+  </div>
+</dialog>
+</body>
+</html>

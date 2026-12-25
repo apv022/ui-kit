@@ -67,6 +67,8 @@ export function open(dialog, opener = dialog.ownerDocument.activeElement) {
   let returnTo = opener;
   const menu = opener?.closest?.('[role="menu"]');
   if (menu?.id) returnTo = doc.querySelector(`[data-ui-menu="${CSS.escape(menu.id)}"]`) ?? opener;
+  // An action folded into a row's More button (fold.js) is hidden: focus goes back to More.
+  if (opener?.dataset?.uiFolded !== undefined) returnTo = opener.parentElement.querySelector('[data-ui-menu]') ?? opener;
   openers.set(dialog, returnTo);
   delete dialog.dataset.uiDirty;
   dialog.showModal();

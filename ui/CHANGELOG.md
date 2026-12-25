@@ -2,7 +2,25 @@
 
 The kit follows semantic versioning. Public contracts are the `ui-` classes and `data-ui-*` attributes, the semantic `--ui-*` tokens, module exports and `ui:*` events, and the Go `ui` package. Primitive tokens (`--ui-p-*`) are internal and can change in any release.
 
-## Unreleased
+## 1.2.0 (2026-12-25)
+
+Compact buttons and icon buttons come first, and the page layouts that worked on Freeman Market's desktop pages are patterns anyone can copy. No class, attribute, module export or event was removed or renamed.
+
+**What changes in an app that updates its copy.** Plain buttons get smaller: 40 px high instead of 44, 14 px type instead of 16, tighter sides, and as wide as their words even inside a grid. Under a finger they stay 44 px, and `sm` grows from 32 to 44 there. Icon toggles and segmented controls follow the button height. Icon buttons get a name on hover and on keyboard focus where `auto.js` is loaded. To keep the 1.1 sizes, put `data-ui-buttons="roomy"` on `<html>`; checked against 1.1 on the Tasks, music and workspace examples, nothing moves with it. Apps vendor the kit, so none changes until it copies this version.
+
+- Button sizes: `sm` (32 px), the default (40), `md` (a field's height, 44) and `lg` (52). `data-block="phone"` is full width on phones only. `data-collapse` with a `.ui-button-label` drops the word on phones and in containers under 30rem, and keeps it as the name.
+- Tokens: `--ui-button-h`, `--ui-button-h-sm`, `--ui-button-pad`, `--ui-button-pad-sm`, `--ui-button-font`, `--ui-button-w`.
+- `tip.js`: tooltips for icon buttons, from their `aria-label`. `data-ui-tip` changes or turns off a tip.
+- Page patterns in `css/page.css`: `.ui-page-head`, `.ui-row-actions` and `.ui-row-thumb` in list rows, `.ui-split` (`data-split="even|about"`, `data-sticky`), `.ui-stepper`, `.ui-steps`, `.ui-fold`, `.ui-container[data-width="wide|narrow"][data-flush]`.
+- `fold.js`: a list whose row actions fold behind one More button when they stop fitting (`data-ui-fold`, or `"always"`), and `stepper.js`.
+- `menu.js` wires menus that were added after it started. `dialog.js` returns focus to More when a folded action opened the dialog.
+- Fixed: icon buttons with `data-size` were ovals; the tab bar's labels were 16 px instead of the 11 px its look sets, and wrapped on small phones; the button in a `.ui-input-group` could wrap.
+- Fields in a `.ui-toolbar` match the height of the buttons beside them.
+- Examples: `examples/compact/` (a tool shed: a list, a long list, a form, one loan, settings) and seven new sections on the patterns page. `tools/qa/compact.mjs` checks them (281 checks).
+
+### Since 1.1.0, from the workspace pass
+
+- Workspace frame, app directory and `inventory.js`; see [WORKSPACE.md](WORKSPACE.md).
 
 ## 1.1.0 (2026-12-21)
 

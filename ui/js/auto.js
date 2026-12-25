@@ -2,7 +2,10 @@
 //   <script type="module" src="/ui/js/auto.js"></script>   (or import {start} and call it with a root)
 // Nothing is loaded for hooks that are not present.
 const MODULES = [
-  ['[data-ui-menu]', () => import('./menu.js')],
+  ['[data-ui-menu], [data-ui-fold]', () => import('./menu.js')],
+  ['[data-ui-fold]', () => import('./fold.js')],
+  ['.ui-icon-button, .ui-toggle, [data-collapse], [data-ui-tip]', () => import('./tip.js')],
+  ['[data-ui-stepper]', () => import('./stepper.js')],
   ['[data-ui-dialog], dialog[data-ui-guard]', () => import('./dialog.js')],
   ['[data-ui-tabs]', () => import('./tabs.js')],
   ['form[data-ui-validate]', () => import('./form.js')],

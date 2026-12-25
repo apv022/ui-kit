@@ -48,5 +48,6 @@
 
     /* Control sizes */
     --ui-p-control-comfortable:44px; --ui-p-control-compact:32px;
+    --ui-p-button:40px; --ui-p-button-sm:32px;
   }
 }

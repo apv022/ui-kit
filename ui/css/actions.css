@@ -1,9 +1,13 @@
 @layer ui.components {
-  /* Button. Default is the neutral secondary action; one primary per task region. */
+  /* Button. Default is the neutral secondary action; one primary per task region.
+     Sizes: default is compact and as wide as its words; "sm" for dense tables; "md" is the height of a field;
+     "lg" for the one step a whole screen is about. --_h is the height, and the width of an icon button. */
   .ui-button {
+    --_h:var(--ui-button-h);
     display:inline-flex; align-items:center; justify-content:center; gap:var(--ui-p-space-2);
-    min-block-size:var(--ui-control); min-inline-size:var(--ui-control);
-    padding:var(--ui-p-space-1) var(--ui-p-space-4);
+    inline-size:var(--ui-button-w); max-inline-size:100%;
+    min-block-size:var(--_h); min-inline-size:var(--_h);
+    padding:var(--ui-p-space-1) var(--ui-button-pad); font-size:var(--ui-button-font);
     border:1px solid transparent; border-radius:var(--ui-radius);
     background:var(--ui-button-bg); color:var(--ui-button-text);
     font-weight:var(--ui-p-weight-medium); line-height:1.25; text-align:center; text-decoration:none;
@@ -28,11 +32,30 @@
     animation:ui-spin .8s linear infinite;
   }
   .ui-button[aria-busy="true"] > .ui-icon { display:none; }
-  .ui-button[data-size="sm"] { min-block-size:max(32px, calc(var(--ui-control) - 12px)); padding-inline:var(--ui-p-space-3); font-size:var(--ui-p-size-sm); }
-  .ui-button[data-block] { inline-size:100%; }
+  .ui-button[data-size="sm"] { --_h:var(--ui-button-h-sm); gap:.375rem; padding-inline:var(--ui-button-pad-sm); font-size:var(--ui-p-size-sm); }
+  .ui-button[data-size="md"] { --_h:var(--ui-control); padding-inline:var(--ui-p-space-5); font-size:var(--ui-p-size-md); }
+  .ui-button[data-size="lg"] { --_h:calc(var(--ui-control) + .5rem); padding-inline:var(--ui-p-space-6); font-size:var(--ui-p-size-lg); }
+  /* Full width is for the last step of a form on a phone or in a side column, and for sign-in. data-block="phone"
+     does it on phones only. Everywhere else a button is as wide as its words. */
+  .ui-button[data-block]:not([data-block="phone"]) { inline-size:100%; }
+  @media (max-width:37.49rem) { .ui-button[data-block="phone"] { inline-size:100%; } }
 
-  .ui-icon-button { padding:0; inline-size:var(--ui-control); min-inline-size:var(--ui-control); }
+  /* Icon button: square to the button height, so it lines up with the buttons beside it. It needs an aria-label;
+     js/tip.js shows that label on hover and on keyboard focus. */
+  .ui-icon-button, .ui-icon-button[data-size] { padding:0; inline-size:var(--_h); min-inline-size:var(--_h); }
   .ui-icon-button > .ui-icon { inline-size:1.25rem; block-size:1.25rem; }
+  .ui-icon-button[data-size="sm"] > .ui-icon { inline-size:1.125rem; block-size:1.125rem; }
+
+  /* data-collapse: an icon and a .ui-button-label that shrinks to the icon alone on phones and in containers under
+     30rem. The label stays in the markup as the accessible name. */
+  @media (max-width:37.49rem) {
+    .ui-button[data-collapse] { padding:0; inline-size:var(--_h); min-inline-size:var(--_h); border-radius:50%; }
+    .ui-button[data-collapse] > .ui-button-label { position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  }
+  @container (max-width:30rem) {
+    .ui-button[data-collapse] { padding:0; inline-size:var(--_h); min-inline-size:var(--_h); border-radius:50%; }
+    .ui-button[data-collapse] > .ui-button-label { position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  }
 
   /* Group: related actions joined; wraps on narrow screens rather than overflowing. */
   .ui-button-group { display:inline-flex; flex-wrap:wrap; gap:1px; border-radius:var(--ui-radius); background:var(--ui-border); }
@@ -42,7 +65,7 @@
 
   .ui-actions { display:flex; flex-wrap:wrap; gap:var(--ui-p-space-2); align-items:center; }
   .ui-actions[data-align="end"] { justify-content:flex-end; }
-  @media (max-width:37.49rem) { .ui-actions[data-stack-compact] { flex-direction:column; align-items:stretch; } }
+  @media (max-width:37.49rem) { .ui-actions[data-stack-compact] { flex-direction:column; align-items:stretch; } .ui-actions[data-stack-compact] > .ui-button:not(.ui-icon-button) { inline-size:auto; } }
 
   @keyframes ui-spin { to { transform:rotate(1turn); } }
   @media (prefers-reduced-motion:reduce) { .ui-button[aria-busy="true"]::before { animation-duration:2.4s; } }

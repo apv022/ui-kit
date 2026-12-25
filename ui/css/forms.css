@@ -25,6 +25,7 @@
   .ui-input[type="file"]::file-selector-button { font:inherit; margin-inline-end:var(--ui-p-space-3); padding:var(--ui-p-space-1) var(--ui-p-space-3); border:0; border-radius:var(--ui-p-radius-sm); background:var(--ui-surface-2); color:var(--ui-text); cursor:pointer; }
   .ui-input-group { display:flex; gap:var(--ui-p-space-2); align-items:stretch; }
   .ui-input-group > .ui-input { flex:1 1 auto; min-inline-size:0; }
+  .ui-input-group > .ui-button { flex:none; max-inline-size:60%; } /* stretches to the field's height */
 
   /* Checkbox and radio: native controls, enlarged, with a full-row hit area. */
   .ui-check { display:flex; gap:var(--ui-p-space-3); align-items:flex-start; min-block-size:var(--ui-control); padding-block:calc((var(--ui-control) - 1.5em) / 2); cursor:pointer; }

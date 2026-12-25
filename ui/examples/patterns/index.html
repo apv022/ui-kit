@@ -17,7 +17,8 @@
     <div class="ui-container">
       <button class="ui-button ui-icon-button ui-compact-only" data-variant="quiet" type="button" data-ui-dialog="nav-sheet" aria-label="Sections"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#menu"/></svg></button>
       <p class="ui-appbar-title"><a href="./">Patterns</a></p>
-      <a class="ui-button" data-variant="quiet" href="../media/">Music</a>
+      <a class="ui-button" data-variant="quiet" href="../compact/">Tool shed</a>
+      <a class="ui-button ui-expanded-only" data-variant="quiet" href="../media/">Music</a>
       <a class="ui-button" data-variant="quiet" href="../">Gallery</a>
     </div>
   </header>
@@ -29,6 +30,12 @@
           <a href="#looks">Looks</a>
           <a href="#type">Type</a>
           <a href="#buttons">Buttons</a>
+          <a href="#icon-buttons">Icon buttons</a>
+          <a href="#page-head">Page heading</a>
+          <a href="#row-actions">Rows with actions</a>
+          <a href="#split">Two columns</a>
+          <a href="#steps">Steps and folds</a>
+          <a href="#expressive-buttons">Expressive buttons</a>
           <a href="#inputs">Inputs</a>
           <a href="#settings">Settings rows</a>
           <a href="#choice">Choice menus</a>
@@ -114,8 +121,158 @@ save(prefs);</code></pre></details>
         <!-- ================= Buttons ================= -->
         <section class="pt-section" id="buttons" aria-labelledby="buttons-h">
           <h2 id="buttons-h">Buttons</h2>
-          <p>Pill buttons that shrink a little when pressed. Use <code>primary</code> for the one main action, <code>tonal</code> beside it, <code>outline</code> or <code>quiet</code> for the rest. <code>.ui-toggle</code> is an icon that lights up when on, like a heart.</p>
+          <p>Compact and as wide as their words. That is the default, so a plain <code>.ui-button</code> needs no size: 40 px with a mouse, 44 px under a finger. One filled button for the next step, outlined or quiet for the rest. <code>data-size="md"</code> is the height of a field, for the one step a card is about. <code>lg</code> and <code>data-block</code> are for the one step a whole screen is about.</p>
           <template data-demo="buttons">
+<div class="ui-actions">
+  <button class="ui-button" data-variant="primary" type="button">Show my code</button>
+  <button class="ui-button" data-variant="outline" type="button">Edit</button>
+  <button class="ui-button" data-variant="outline" type="button"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#copy"/></svg>Copy</button>
+  <button class="ui-button" data-variant="quiet" type="button">Skip</button>
+</div>
+<div class="ui-actions">
+  <button class="ui-button" data-size="sm" type="button">sm, dense tables</button>
+  <button class="ui-button" type="button">default</button>
+  <button class="ui-button" data-size="md" type="button">md, a field’s height</button>
+  <button class="ui-button" data-size="lg" type="button">lg, one per screen</button>
+</div>
+          </template>
+          <div class="pt-demo" data-slot="buttons"></div>
+          <details class="pt-code"><summary>HTML</summary><pre><code data-code="buttons"></code></pre></details>
+        </section>
+
+        <!-- ================= Icon buttons ================= -->
+        <section class="pt-section" id="icon-buttons" aria-labelledby="icon-buttons-h">
+          <h2 id="icon-buttons-h">Icon buttons</h2>
+          <p>Use one where the icon is one everybody knows: close, back, search, more, copy, edit, delete, plus, minus, play, send. Anything else keeps its word. The <code>aria-label</code> is the name, and <code>tip.js</code> shows it on hover and on keyboard focus. A finger never sees a tip, so <code>data-collapse</code>, which drops the word on phones, is only for icons that stand on their own.</p>
+          <template data-demo="icon-buttons">
+<div class="ui-actions">
+  <button class="ui-button ui-icon-button" data-variant="quiet" type="button" aria-label="Copy link"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#copy"/></svg></button>
+  <button class="ui-button ui-icon-button" data-variant="quiet" type="button" aria-label="Edit"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#edit"/></svg></button>
+  <button class="ui-button ui-icon-button" data-variant="outline" type="button" aria-label="Refresh"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#refresh"/></svg></button>
+  <button class="ui-button ui-icon-button" data-variant="primary" type="button" aria-label="Send"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#send"/></svg></button>
+  <button class="ui-toggle" type="button" data-fill-on aria-pressed="true" aria-label="Like"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#heart"/></svg></button>
+  <button class="ui-button" data-variant="outline" data-collapse type="button"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#search"/></svg><span class="ui-button-label">Search</span></button>
+</div>
+          </template>
+          <div class="pt-demo" data-slot="icon-buttons"></div>
+          <details class="pt-code"><summary>HTML</summary><pre><code data-code="icon-buttons"></code></pre></details>
+          <details class="pt-code"><summary>JavaScript</summary><pre><code data-lang="js">import './ui/js/auto.js';   // loads tip.js when the page has icon buttons
+
+// Or by hand, once for the whole page. Buttons added later are covered too:
+import {init as initTips} from './ui/js/tip.js';
+initTips();
+// data-ui-tip="Other words" changes a tip, data-ui-tip="off" removes it.</code></pre></details>
+        </section>
+
+        <!-- ================= Page heading ================= -->
+        <section class="pt-section" id="page-head" aria-labelledby="page-head-h">
+          <h2 id="page-head-h">Page heading</h2>
+          <p>The page’s actions go beside its title, not in a row of wide buttons under it. They drop below the title only when there is no room.</p>
+          <template data-demo="page-head">
+<header class="ui-page-head">
+  <div class="ui-page-head-text"><h3>My listings</h3><p>Three for sale</p></div>
+  <div class="ui-actions">
+    <button class="ui-button" data-variant="outline" type="button">See my shop</button>
+    <button class="ui-button" data-variant="primary" type="button"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#plus"/></svg>Add an item</button>
+  </div>
+</header>
+          </template>
+          <div class="pt-demo" data-slot="page-head"></div>
+          <details class="pt-code"><summary>HTML</summary><pre><code data-code="page-head"></code></pre></details>
+        </section>
+
+        <!-- ================= Rows with actions ================= -->
+        <section class="pt-section" id="row-actions" aria-labelledby="row-actions-h">
+          <h2 id="row-actions-h">Rows with actions</h2>
+          <p>One row for each thing, with what you can do to it at the end. When the row is too tight, the outlined buttons fold behind More in every row at once, and the filled one stays. Write each action once: a menu item clicks the real button. Past six or so rows use <code>data-ui-fold="always"</code>, with a search above the list.</p>
+          <template data-demo="row-actions">
+<ul class="ui-list" data-variant="grouped" data-ui-fold>
+  <li><div class="ui-row">
+    <span class="ui-row-thumb"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#folder"/></svg></span>
+    <div class="ui-row-main"><span class="ui-row-title">Blue stoneware mug</span><span class="ui-row-meta">12 dollars</span></div>
+    <span class="ui-badge">6 left</span>
+    <div class="ui-row-actions">
+      <div class="ui-stepper" role="group" aria-label="How many are left" data-ui-stepper data-min="0">
+        <button class="ui-button ui-icon-button" data-variant="outline" data-size="sm" type="button" data-step="-1" aria-label="One fewer"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#minus"/></svg></button>
+        <output>6</output>
+        <button class="ui-button ui-icon-button" data-variant="outline" data-size="sm" type="button" data-step="1" aria-label="One more"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#plus"/></svg></button>
+      </div>
+      <button class="ui-button" data-variant="primary" type="button">Show code</button>
+      <button class="ui-button" data-variant="outline" type="button">Edit</button>
+      <button class="ui-button" data-variant="outline" type="button">Copy</button>
+      <button class="ui-button" data-variant="outline" data-tone="danger" type="button">Delete</button>
+    </div>
+  </div></li>
+  <li><div class="ui-row">
+    <span class="ui-row-thumb"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#folder"/></svg></span>
+    <div class="ui-row-main"><span class="ui-row-title">Walnut desk lamp</span><span class="ui-row-meta">45 dollars</span></div>
+    <span class="ui-badge">1 left</span>
+    <div class="ui-row-actions">
+      <button class="ui-button" data-variant="primary" type="button">Show code</button>
+      <button class="ui-button" data-variant="outline" type="button">Edit</button>
+      <button class="ui-button" data-variant="outline" type="button">Copy</button>
+      <button class="ui-button" data-variant="outline" data-tone="danger" type="button">Delete</button>
+    </div>
+  </div></li>
+</ul>
+          </template>
+          <div class="pt-demo" data-slot="row-actions"></div>
+          <details class="pt-code"><summary>HTML</summary><pre><code data-code="row-actions"></code></pre></details>
+          <details class="pt-code"><summary>JavaScript</summary><pre><code data-lang="js">import './ui/js/auto.js';   // menu.js, fold.js and stepper.js, when the page uses them
+
+import {refresh} from './ui/js/fold.js';
+refresh(list);              // after changing the buttons inside a row; new rows are noticed
+
+stepper.addEventListener('ui:change', e =&gt; send(e.detail.step));   // the difference, so two people can change it at once</code></pre></details>
+        </section>
+
+        <!-- ================= Two columns ================= -->
+        <section class="pt-section" id="split" aria-labelledby="split-h">
+          <h2 id="split-h">Two columns</h2>
+          <p>The work in the wide column, and what goes with it in the narrow one: where it is published, the button that does it, the messages about it. The columns stack by themselves when they don’t fit. <code>data-split="even"</code> halves them, and <code>data-split="about"</code> puts the words on the left of the settings they are about.</p>
+          <template data-demo="split">
+<form class="ui-split">
+  <div class="ui-card ui-stack">
+    <div class="ui-field"><label class="ui-label" for="pt-what">What is it?</label><input class="ui-input" id="pt-what" placeholder="Black gel pen"></div>
+    <div class="ui-field"><label class="ui-label" for="pt-near">Rough area</label>
+      <div class="ui-input-group"><input class="ui-input" id="pt-near" placeholder="Start typing a town"><button class="ui-button" data-variant="outline" type="button">Near me</button></div></div>
+  </div>
+  <div class="ui-stack">
+    <button class="ui-button" data-variant="primary" data-size="lg" data-block type="button">Put it up for sale</button>
+    <p class="ui-hint">This makes it public. Anyone can see it.</p>
+  </div>
+</form>
+<div class="ui-card ui-split" data-split="about">
+  <div><h3>Move or back up</h3><p class="ui-muted">Everything in one locked file.</p></div>
+  <div class="ui-actions"><button class="ui-button" data-variant="outline" type="button">Back up</button><button class="ui-button" data-variant="outline" type="button">Restore</button></div>
+</div>
+          </template>
+          <div class="pt-demo" data-slot="split"></div>
+          <details class="pt-code"><summary>HTML</summary><pre><code data-code="split"></code></pre></details>
+        </section>
+
+        <!-- ================= Steps and folds ================= -->
+        <section class="pt-section" id="steps" aria-labelledby="steps-h">
+          <h2 id="steps-h">Steps and folds</h2>
+          <p>Where one thing stands, in a word for each step. Under it goes the one thing to do next, and a <code>details.ui-fold</code> holds what most people never need.</p>
+          <template data-demo="steps">
+<ol class="ui-steps" aria-label="Where this order stands">
+  <li data-state="done">Asked<span class="ui-visually-hidden">, done</span></li>
+  <li data-state="done">Yes<span class="ui-visually-hidden">, done</span></li>
+  <li aria-current="step">Paid</li>
+  <li>Handed over</li>
+</ol>
+<details class="ui-fold"><summary>Something wrong?</summary><p>Write to them first. You can still call the order off.</p></details>
+          </template>
+          <div class="pt-demo" data-slot="steps"></div>
+          <details class="pt-code"><summary>HTML</summary><pre><code data-code="steps"></code></pre></details>
+        </section>
+
+        <!-- ================= Expressive buttons ================= -->
+        <section class="pt-section" id="expressive-buttons" aria-labelledby="expressive-buttons-h">
+          <h2 id="expressive-buttons-h">Expressive buttons</h2>
+          <p>For a player or a poster-like page. <code>tonal</code> sits beside <code>primary</code>, <code>contrast</code> goes on a coloured background, <code>.ui-toggle</code> is an icon that lights up, and <code>.ui-fab</code> floats over a feed on a phone.</p>
+          <template data-demo="expressive-buttons">
 <div class="ui-actions">
   <button class="ui-button" data-variant="primary" data-size="lg" type="button"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#play"/></svg>Play</button>
   <button class="ui-button" data-variant="tonal" data-size="lg" type="button"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#shuffle"/></svg>Shuffle</button>
@@ -131,8 +288,8 @@ save(prefs);</code></pre></details>
   <button class="ui-fab pt-fab" type="button" aria-label="New playlist"><svg class="ui-icon" aria-hidden="true"><use href="../../icons/sprite.svg#plus"/></svg></button>
 </div>
           </template>
-          <div class="pt-demo" data-slot="buttons"></div>
-          <details class="pt-code"><summary>HTML</summary><pre><code data-code="buttons"></code></pre></details>
+          <div class="pt-demo" data-slot="expressive-buttons"></div>
+          <details class="pt-code"><summary>HTML</summary><pre><code data-code="expressive-buttons"></code></pre></details>
         </section>
 
         <!-- ================= Inputs ================= -->

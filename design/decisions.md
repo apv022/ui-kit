@@ -70,3 +70,16 @@ The shipped kit needs nothing. Repeatable QA (screenshots, axe scan, keyboard sc
 ## D12. Deferred (specified, not built)
 
 Combobox and multi-select, data grid with cell navigation, tree, timeline, carousel, charts, split-pane resize handle, command palette, native Android and iOS hosts, PWA service worker. Each needs a real app need first (spec §6: the catalog is a roadmap).
+
+## D13. Compact buttons first (1.2)
+
+APV, 2026-12-25, after Freeman Market's desktop pages: "Edit ui kit so that it prioritizes compact buttons like u just made and icon buttons and all the UI UX stuff u learned from freeman".
+
+- The default changed rather than adding a "compact" size, because agents copy the plain `.ui-button`. 40 px high with 14 px type and 15 px sides is what Freeman's rows use. Fields stay at 44 px; `data-size="md"` matches them.
+- Touch keeps 44 px for every size, `sm` too. Under a finger only the type and the sides are compact.
+- `inline-size:fit-content` keeps a button as wide as its words in a grid or a stretched column, where 1.1 buttons grew.
+- `data-ui-buttons="roomy"` restores 1.1. Tokens and not new classes, so one attribute covers an app.
+- Columns wrap by flex basis instead of a window width, so a split works in a side panel. Freeman used a 1100 px media query because its sidebar is fixed; the kit can't know the shell.
+- Rows fold all together, measured by the browser's own wrapping, because rows of different shapes in one list are hard to scan.
+- Actions are written once. The menu clicks the real button, so an app has one listener per action. A hidden second copy of each button drifts.
+- Tips come from `aria-label`, are `aria-hidden`, and never appear on touch. An icon whose meaning isn't obvious must keep its word.

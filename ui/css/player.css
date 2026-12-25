@@ -3,7 +3,7 @@
    only for music: the now bar fits an upload, a call or a timer; the full-screen view fits any one thing. */
 @layer ui.components {
   /* ---------- icon toggles and badges ---------- */
-  .ui-toggle { position:relative; display:inline-grid; place-items:center; flex:none; inline-size:var(--ui-control); block-size:var(--ui-control); padding:0; border:0; border-radius:50%;
+  .ui-toggle { position:relative; display:inline-grid; place-items:center; flex:none; inline-size:var(--ui-button-h); block-size:var(--ui-button-h); padding:0; border:0; border-radius:50%;
     background:none; color:var(--ui-muted); cursor:pointer; transition:color var(--ui-dur-fast) var(--ui-ease), background-color var(--ui-dur-fast) var(--ui-ease), transform var(--ui-dur-fast) var(--ui-spring); }
   .ui-toggle > .ui-icon { inline-size:1.375rem; block-size:1.375rem; }
   @media (hover:hover) { .ui-toggle:hover { background:var(--ui-hover); color:var(--ui-text); } }
@@ -167,5 +167,5 @@
   /* the tab bar inside a media shell: fixed, its own height token */
   .ui-shell ~ .ui-tabbar, .ui-shell .ui-tabbar { position:fixed; inset-inline:0; inset-block-end:0; }
   @media (min-width:48rem) { .ui-shell ~ .ui-tabbar, .ui-shell .ui-tabbar { display:none; } }
-  .ui-tabbar :is(a, button) { min-block-size:var(--ui-tabbar-h); border:0; background:none; font:inherit; cursor:pointer; }
+  .ui-tabbar :is(a, button) { min-block-size:var(--ui-tabbar-h); border:0; background:none; font-family:inherit; cursor:pointer; }
 }

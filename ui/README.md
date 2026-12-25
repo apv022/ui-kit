@@ -2,9 +2,9 @@
 
 See [Apps and settings](WORKSPACE.md) for the shared navigation contract, settings map, pin model, responsive tokens and release rubric. Try the [workspace example](examples/workspace/).
 
-Semantic HTML patterns, layered CSS, small ES modules and local icons for APV's apps (RayChat, RayPass, Raygent, Tasks, Notes, Files, Calendar, Ritbox). No framework, no package manager, no CDN, no third-party runtime code. Version 1.1.0, MIT ([LICENSE](LICENSE)), changes in [CHANGELOG.md](CHANGELOG.md).
+Semantic HTML patterns, layered CSS, small ES modules and local icons for APV's apps (RayChat, RayPass, Raygent, Tasks, Notes, Files, Calendar, Ritbox). No framework, no package manager, no CDN, no third-party runtime code. Version 1.2.0, MIT ([LICENSE](LICENSE)), changes in [CHANGELOG.md](CHANGELOG.md).
 
-- **See it:** `go run ./ui/cmd/uikit-serve` from the repository root, then open http://127.0.0.1:8080/ui/examples/ (gallery), http://127.0.0.1:8080/ui/examples/patterns/ (patterns with copyable code), http://127.0.0.1:8080/ui/examples/media/ (a full music app) and http://127.0.0.1:8080/ui/examples/flow/ (Tasks flow). Any static server works; `file://` does not, because browsers block ES modules and external SVG sprites there.
+- **See it:** `go run ./ui/cmd/uikit-serve` from the repository root, then open http://127.0.0.1:8080/ui/examples/ (gallery), http://127.0.0.1:8080/ui/examples/patterns/ (patterns with copyable code), http://127.0.0.1:8080/ui/examples/compact/ (compact buttons, rows with actions and two-column pages), http://127.0.0.1:8080/ui/examples/media/ (a full music app) and http://127.0.0.1:8080/ui/examples/flow/ (Tasks flow). Any static server works; `file://` does not, because browsers block ES modules and external SVG sprites there.
 - **Server-rendered example:** `go run ./ui/adapters/go/example`, then http://127.0.0.1:8090/. It works with JavaScript off.
 - **Design record:** [design/brief.md](../design/brief.md), [research](../design/research.md), [decisions](../design/decisions.md), [QA evidence](../design/qa.md).
 
@@ -41,6 +41,7 @@ Set on `<html>` (the prefs module and `prefs-boot.js` do this from storage):
 | `data-ui-text` | `default`, `large` (112.5%), `larger` (125%) | In-app text size; browser zoom still works |
 | `data-ui-accent` | `indigo`, `teal`, `plum`, `rust`, `forest`, `graphite` | Vetted presets, 4.5:1 text contrast in both themes |
 | `data-ui-look` | absent or `expressive`, `glass`, `material` | The finish. Default is the Ares look (dark ink, pill controls, colour from artwork); `glass` adds translucent, blurred layers; `material` follows Material You (tonal roles, state layers, a pill indicator). Works on any subtree too |
+| `data-ui-buttons` | absent, `roomy` | Buttons are compact by default since 1.2 (40 px, 44 px on touch). `roomy` brings back the 1.1 sizes |
 | `data-ui-insets` | `host` | Use the host's safe-area values instead of `env()` (WebView hosts that set `--ui-inset-*`) |
 | `dir` | `ltr`, `rtl` | Logical properties throughout; direction icons use `data-ui-flip` |
 
@@ -53,10 +54,11 @@ Tokens added in 1.1: `--ui-hover`, `--ui-press`, `--ui-press-scale`, `--ui-sprin
 | Family | Classes and hooks | Behaviour module |
 | --- | --- | --- |
 | Layout | `.ui-page`, `.ui-container`, `.ui-main`, `.ui-stack[data-gap]`, `.ui-cluster[data-justify]`, `.ui-grid`, `.ui-measure`, `.ui-sidebar-layout > .ui-sidebar`, `.ui-listdetail > .ui-list-pane + .ui-detail` (`data-ui-view="detail"` on compact, `[data-ui-back]` link), `.ui-form` + `.ui-form-row` | — |
-| Actions | `.ui-button` with `data-variant="primary|danger|quiet"`, `data-tone="danger"`, `data-size="sm"`, `data-block`, `aria-pressed`, `aria-busy`, `aria-disabled`; `.ui-icon-button`, `.ui-button-group`, `.ui-actions[data-align][data-stack-compact]` | — |
+| Actions | `.ui-button` with `data-variant="primary|danger|quiet"`, `data-tone="danger"`, `data-size="sm|md|lg"`, `data-block` (or `data-block="phone"`), `data-collapse` + `.ui-button-label`, `aria-pressed`, `aria-busy`, `aria-disabled`; `.ui-icon-button`, `.ui-button-group`, `.ui-actions[data-align][data-stack-compact]` | `tip.js` |
+| Page (1.2) | `.ui-page-head` > `.ui-page-head-text` + `.ui-actions`; `.ui-split` (`data-split="even|about"`, child `data-sticky`); `.ui-row` with `.ui-row-thumb` and `.ui-row-actions` in a `.ui-list[data-ui-fold]` (`"always"`, `data-keep` on an action, `data-ui-fold-label`); `.ui-stepper[data-ui-stepper]`; `.ui-steps` (`data-state="done"`, `aria-current="step"`); `details.ui-fold`; `.ui-container[data-width="wide|narrow"][data-flush]` | `fold.js`, `stepper.js` |
 | Forms | `.ui-field`, `.ui-label`, `.ui-optional`, `.ui-hint`, `.ui-field-error`, `.ui-input`, `.ui-textarea`, `.ui-select`, `.ui-input-group`, `.ui-check`, `.ui-switch` (`role="switch"` checkbox), `.ui-range`, `.ui-fieldset`, `.ui-error-summary` | `form.js` |
 | Navigation | `.ui-skip`, `.ui-appbar`, `.ui-nav` (`aria-current`), `.ui-tablist` (`data-ui-tabs`), `.ui-tablinks`, `.ui-breadcrumb`, `.ui-pagination`, `.ui-tabbar` (bottom, compact only), `.ui-disclosure` | `tabs.js` |
-| Overlays | `dialog.ui-dialog` (`data-ui-sheet`, `data-ui-guard`, `data-ui-light-dismiss`), `.ui-menu[popover][role=menu]` with `data-ui-menu` trigger, `.ui-popover`, `.ui-tooltip` (CSS only) | `dialog.js`, `menu.js`, `dismiss.js` |
+| Overlays | `dialog.ui-dialog` (`data-ui-sheet`, `data-ui-guard`, `data-ui-light-dismiss`), `.ui-menu[popover][role=menu]` with `data-ui-menu` trigger, `.ui-popover`, `.ui-tooltip` (shown by `tip.js`) | `dialog.js`, `menu.js`, `dismiss.js` |
 | Feedback | `.ui-alert[data-tone]`, `.ui-status[data-tone]`, `progress.ui-progress`, `.ui-spinner`, `.ui-skeleton`, `.ui-empty`, toasts | `toast.js`, `live.js` |
 | Content | `.ui-card`, `.ui-section`, `.ui-badge`, `.ui-avatar`, `.ui-divider`, `.ui-kbd`, `.ui-code`, `.ui-meta`, `.ui-dl` | — |
 | Collections | `.ui-list` + `.ui-row` (`.ui-row-link`, `.ui-row-select`, `.ui-row-main`, `.ui-row-title`, `.ui-row-meta`, `.ui-row-end`), `.ui-toolbar`, `.ui-bulkbar`, `.ui-search`, `.ui-table-wrap` + `.ui-table` (`data-ui-sortable`) | `selection.js`, `sort.js` |
@@ -68,6 +70,8 @@ Tokens added in 1.1: `--ui-hover`, `--ui-press`, `--ui-press-scale`, `--ui-sprin
 | App shell (1.1) | `.ui-shell` (`data-aside-open`) > `.ui-rail` (`-brand`, `-foot`), `.ui-topbar`, `.ui-shell-main`, `.ui-aside` (`.ui-aside-head`); `.ui-tabbar` fixed on phones | — |
 
 The [gallery](examples/index.html) shows every component and state and has a state matrix that marks what is not built. The [patterns page](examples/patterns/index.html) shows each 1.1 pattern working with its HTML and JavaScript underneath, and [PATTERNS.md](PATTERNS.md) has the same recipes as text. The [music app](examples/media/index.html) puts them together: home, search, library, artist page, queue and lyrics panel, now bar, full player and a settings sheet.
+
+**Buttons are compact.** A plain `.ui-button` is 40 px high and as wide as its words. Put actions beside what they act on, one filled and the rest outlined, and use icon buttons for icons everybody knows. Full width is for the last step of a form on a phone, in a side column, or a sign-in.
 
 **Settings are rows, not buttons.** A setting is a `.ui-setting` row in a `.ui-settings-group`: its name on the left, its switch, slider or current value on the right. A value opens a `choose()` menu. Do not put one bare button per setting.
 
@@ -86,6 +90,9 @@ Each module exports `init(root = document)` that returns `destroy()`; nothing ru
 | `toast.js` | `init`, `toast(message, {tone, action: {label, onAction}, timeout})` → {element, dismiss} | — |
 | `prefs.js` | `init`, `load`, `apply`, `save`, `reset`, `KEY`, `OPTIONS` | `ui:prefs-change` |
 | `live.js` | `announce(text, {politeness})`, `prepare()` | — |
+| `tip.js` | `init`: one listener for the whole page; names `.ui-icon-button`, `.ui-toggle`, collapsed buttons and `[data-ui-tip]` | — |
+| `fold.js` | `init` (wires `[data-ui-fold]`; needs `menu.js`), `refresh(list)` after changing the actions in a row | — |
+| `stepper.js` | `init` (wires `[data-ui-stepper]`) | `ui:change` {value, step} |
 | `dismiss.js` | `dismissTop()` → boolean: closes the top menu, popover or dialog | — |
 | `icon.js` | `icon(name)` → decorative `<svg>` | — |
 | `choice.js` | `init` (wires `[data-ui-choice]` JSON), `choose(anchor, {title, options: [{value, label, hint, short, disabled}], value})` → Promise<value or null>, `bindChoice(row, {title, options, value, onChange})` → {value, set, destroy} | `ui:choice` {value} |
@@ -103,6 +110,7 @@ Validation messages come from `data-ui-msg-value-missing`, `-type-mismatch`, `-t
 | --- | --- |
 | Choice menu | Opens on the current option; Up/Down move and wrap; Home/End; Enter or Space picks; Escape or Tab closes and returns focus. On phones it is a bottom sheet |
 | Segmented and single chips | Left/Right move and select (RTL-aware) |
+| Tip | Shows on keyboard focus; Escape hides it |
 | Menu button | Enter, Space or Down opens on the first item; Up opens on the last; Up/Down move and wrap; Home/End, Page Up/Down; a letter jumps to a matching item; Enter or Space activates; Escape closes and returns focus; Tab closes |
 | Dialog and sheet | Focus moves in (to `[autofocus]` if present); Tab stays inside; Escape closes (asks first when `data-ui-guard` and edited); focus returns to the opener, or to the menu trigger for items opened from a menu |
 | Confirm | Destructive confirms start on Cancel |
@@ -123,7 +131,7 @@ Baseline 2024: Chromium 123+, Firefox 125+ (popover), Safari 17.5+ (`light-dark(
 | --- | --- |
 | Rebuild `ui/dist/ui.css` after editing CSS | `go run ./ui/cmd/uikit-bundle` (`-check` to verify) |
 | Go tests (embed, handler, bundle current, example server) | `go test ./...` |
-| Browser acceptance checks (development only) | `cd tools/qa && npm ci && node run.mjs --example http://127.0.0.1:8090` |
+| Browser acceptance checks (development only) | `cd tools/qa && npm ci && node run.mjs --example http://127.0.0.1:8090`, then `node v2.mjs` and `node compact.mjs` |
 
 ## Dependency inventory
 
@@ -141,4 +149,4 @@ v0 (`kit/sol-ui.css`, `kit/sol-ui.js`, `playbook/`, `demo/`) is unchanged and st
 
 ## Not built
 
-Combobox, multi-select, data grid, tree, timeline, carousel, charts, split-pane resizing, command palette, JavaScript tooltips, native Android and iOS hosts, and a service worker. See [decisions D12](../design/decisions.md).
+Combobox, multi-select, data grid, tree, timeline, carousel, charts, split-pane resizing, command palette, native Android and iOS hosts, and a service worker. See [decisions D12](../design/decisions.md).

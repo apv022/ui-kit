@@ -14,9 +14,10 @@ export async function checkSelection(page) {
     assert.ok(await focused('[data-bulk="done"]'), 'Select all should focus Mark done');
     assert.ok(await page.evaluate(() => {
       const bar = document.querySelector('[data-ui-bulkbar]');
+      const least = matchMedia('(pointer:coarse)').matches ? 44 : 40; // buttons are compact under a mouse since 1.2
       return bar.scrollWidth <= bar.clientWidth + 1 &&
-        [...bar.querySelectorAll('button')].every(b => b.offsetWidth >= 44 && b.offsetHeight >= 44);
-    }), 'Bulk actions should fit and have 44px targets');
+        [...bar.querySelectorAll('button')].every(b => b.offsetWidth >= least && b.offsetHeight >= least);
+    }), 'Bulk actions should fit and have 44px targets on touch, 40px with a mouse');
     if (key === 'Enter') {
       for (let i = 0; i < 3; i++) await page.keyboard.press('Tab');
       assert.ok(await focused('[data-ui-select-clear]'), 'Tab should reach Cancel');

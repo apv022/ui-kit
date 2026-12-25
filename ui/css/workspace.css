@@ -43,7 +43,7 @@
   }
   .ui-workspace .ui-setting-text { min-inline-size:0; }
   .ui-workspace .ui-setting-text > .ui-button {
-    padding-inline:0; justify-content:start; text-align:start;
+    padding-inline:0; justify-content:start; text-align:start; font-size:inherit;
   }
   @container ui-settings (max-width:15rem) {
     .ui-workspace .ui-setting-text > .ui-button .ui-icon { display:none; }
@@ -108,6 +108,7 @@
     gap:var(--ui-directory-gap);
     line-height:var(--ui-p-leading);
     text-align:start;
+    font-size:inherit;
     font-weight:400;
   }
   [data-ui-directory] .ui-setting:has(.ui-directory-launch) { padding-block:var(--ui-p-space-2); }

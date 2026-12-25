@@ -15,11 +15,9 @@
   .ui-lede { color:var(--ui-muted); font-size:var(--ui-p-size-lg); max-inline-size:60ch; }
 
   /* ---------- buttons: pills, tactile ---------- */
-  .ui-button { border-radius:var(--ui-radius-pill); font-weight:600; padding-inline:var(--ui-p-space-5);
+  .ui-button { border-radius:var(--ui-radius-pill); font-weight:600;
     transition:background-color var(--ui-dur-fast) var(--ui-ease), color var(--ui-dur-fast) var(--ui-ease), transform var(--ui-dur-fast) var(--ui-spring), box-shadow var(--ui-dur-fast) var(--ui-ease); }
   .ui-button:active:not(:disabled, [aria-disabled="true"]) { transform:scale(var(--ui-press-scale)); }
-  .ui-button[data-size="sm"] { padding-inline:var(--ui-p-space-4); }
-  .ui-button[data-size="lg"] { min-block-size:calc(var(--ui-control) + .5rem); padding-inline:var(--ui-p-space-6); font-size:var(--ui-p-size-lg); }
   /* tonal: a quieter accent for the second most important action */
   .ui-button[data-variant="tonal"] { --ui-button-bg:var(--ui-accent-soft); --ui-button-bg-hover:color-mix(in srgb, var(--ui-accent-soft) 80%, var(--ui-accent)); --ui-button-text:var(--ui-text); }
   /* outline: a bordered secondary action (Material's outlined button) */
@@ -93,8 +91,8 @@
 
   /* ---------- segmented control: two to five exclusive options ---------- */
   .ui-segmented { display:inline-flex; gap:2px; padding:3px; border-radius:var(--ui-radius-pill); background:var(--ui-surface-2); max-inline-size:100%; }
-  .ui-segmented > button { flex:1 0 auto; min-inline-size:0; min-block-size:calc(var(--ui-control) - 6px); padding:0 var(--ui-p-space-4); border:0; border-radius:var(--ui-radius-pill);
-    background:none; color:var(--ui-muted); font:inherit; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer;
+  .ui-segmented > button { flex:1 0 auto; min-inline-size:0; min-block-size:calc(var(--ui-button-h) - 6px); padding:0 var(--ui-p-space-4); border:0; border-radius:var(--ui-radius-pill);
+    background:none; color:var(--ui-muted); font:inherit; font-size:var(--ui-button-font); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:pointer;
     transition:background-color var(--ui-dur) var(--ui-ease), color var(--ui-dur) var(--ui-ease); }
   .ui-segmented > button:hover { color:var(--ui-text); }
   .ui-segmented > [aria-pressed="true"], .ui-segmented > [aria-checked="true"], .ui-segmented > [aria-selected="true"] { background:var(--ui-surface); color:var(--ui-text); box-shadow:var(--ui-p-shadow-1); }

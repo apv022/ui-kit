@@ -1,0 +1,84 @@
+/* Page patterns: how a page uses its room. A heading with its actions beside it, a row for each thing with
+   its actions in line, the work in a wide column with what goes with it in a narrow one, and words beside
+   what they are about. Nothing asks how wide the window is: columns wrap when they no longer fit, so the
+   same markup is one column on a phone and in a side panel. From Freeman Market's desktop pages (1.2). */
+@layer ui.layout {
+  /* How wide a page may get. Lists want the room; a single question doesn't. */
+  .ui-container[data-width="wide"] { --ui-container:91rem; }
+  .ui-container[data-width="narrow"] { --ui-container:42rem; }
+  .ui-container[data-flush] { padding-inline:0; } /* inside .ui-shell-main, which has its own */
+  @media (max-width:47.99rem) { .ui-topbar + .ui-container[data-flush] { padding-block-start:var(--ui-p-space-4); } }
+
+  /* The main region takes focus after a page change so a screen reader starts there; it isn't a control, so no ring. */
+  .ui-shell-main:focus-visible { outline:0; }
+
+  /* Title and actions on one line; the actions drop under the title when there is no room. */
+  .ui-page-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--ui-p-space-3) var(--ui-p-space-5); margin-block-end:var(--ui-p-space-5); min-inline-size:0; }
+  .ui-stack > .ui-page-head { margin-block-end:0; }
+  .ui-page-head > * { margin:0; }
+  .ui-page-head-text { flex:1 1 9rem; min-inline-size:0; display:flex; flex-direction:column; gap:var(--ui-p-space-1); }
+  .ui-page-head-text > * { margin:0; }
+  .ui-page-head-text > :is(p, .ui-meta) { color:var(--ui-muted); }
+  .ui-page-head > .ui-actions { flex:0 1 auto; }
+
+  /* Two columns. First child: the work, about two thirds. Second: what goes with it, about one third.
+     data-split="even" halves them; data-split="about" puts the words in the narrow first column. */
+  .ui-split { display:flex; flex-wrap:wrap; align-items:flex-start; gap:var(--ui-p-space-5); min-inline-size:0; }
+  .ui-split > * { flex:1 1 min(100%, 17rem); min-inline-size:0; }
+  .ui-split:not([data-split]) > :first-child { flex:2 1 min(100%, 27rem); }
+  .ui-split[data-split="even"] > * { flex:1 1 min(100%, 20rem); }
+  .ui-split[data-split="about"] { gap:var(--ui-p-space-4) var(--ui-p-space-6); }
+  .ui-split[data-split="about"] > :first-child { flex:1 1 min(100%, 13rem); }
+  .ui-split[data-split="about"] > :last-child { flex:2 1 min(100%, 24rem); }
+  /* A side column that stays in view while the work scrolls. Only for one shorter than the window. */
+  .ui-split > [data-sticky] { position:sticky; inset-block-start:calc(var(--ui-sticky-top, 0px) + var(--ui-p-space-5)); }
+}
+
+@layer ui.components {
+  .ui-split[data-split="about"] > .ui-settings-group { border-radius:0; background:none; }
+  .ui-split[data-split="about"] > .ui-settings-group > .ui-setting { padding-inline:0; }
+  .ui-split[data-split="about"] > .ui-settings-group .ui-setting-text { min-inline-size:0; }
+  .ui-split[data-split="about"] > .ui-settings-group > .ui-setting::before { inset-inline-start:0; }
+
+  /* ---------- a row for each thing, with its actions in line ----------
+     <li><div class="ui-row"> thumb, .ui-row-main, badge, .ui-row-actions. The row wraps when the actions no
+     longer fit beside the words; with data-ui-fold on the list, js/fold.js moves them into a More menu instead. */
+  .ui-row:has(> .ui-row-actions) { flex-wrap:wrap; gap:var(--ui-p-space-2) var(--ui-p-space-3); }
+  .ui-row:has(> .ui-row-actions) > .ui-row-main { flex:1 1 min(14rem, 45%); }
+  .ui-row-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:.375rem; margin-inline-start:auto; max-inline-size:100%; }
+  .ui-row-actions > .ui-button[data-variant="primary"], .ui-row-actions > .ui-stepper { margin-inline-end:.375rem; }
+  .ui-row-thumb { flex:none; display:grid; place-items:center; inline-size:3rem; block-size:3rem; border-radius:var(--ui-radius); background:var(--ui-surface-2); color:var(--ui-muted); overflow:hidden; }
+  .ui-row-thumb > img { inline-size:100%; block-size:100%; object-fit:cover; }
+  .ui-row-thumb > .ui-icon { inline-size:1.375rem; block-size:1.375rem; }
+  .ui-row > .ui-badge { flex:none; }
+  /* In a narrow list the words get the whole first line, and the badge starts the second one. */
+  .ui-list[data-ui-fold] { container:ui-rows / inline-size; }
+  @container ui-rows (max-width:30rem) {
+    .ui-row:has(> .ui-badge + .ui-row-actions) > .ui-row-main { flex-basis:calc(100% - 4rem); }
+  }
+
+  /* ---------- stepper: minus, the number, plus ---------- */
+  .ui-stepper { display:inline-flex; align-items:center; gap:var(--ui-p-space-1); flex:none; }
+  .ui-stepper > output, .ui-stepper > .ui-input { min-inline-size:2.25ch; text-align:center; font-weight:650; font-variant-numeric:tabular-nums; }
+  .ui-stepper > .ui-input { inline-size:4.5rem; min-block-size:var(--ui-button-h); padding-inline:var(--ui-p-space-2); }
+
+  /* ---------- steps: where one thing stands ---------- */
+  .ui-steps { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:.375rem; }
+  .ui-steps > li { padding-block-start:var(--ui-p-space-2); border-block-start:4px solid var(--ui-surface-3); color:var(--ui-muted); font-size:var(--ui-p-size-xs); line-height:1.35; overflow-wrap:anywhere; }
+  .ui-steps > li[data-state="done"] { border-color:var(--ui-success); color:var(--ui-text); }
+  .ui-steps > li[aria-current="step"] { border-color:var(--ui-accent); color:var(--ui-text); font-weight:700; }
+
+  /* ---------- fold: what most people don't need, one tap away ---------- */
+  .ui-fold { border-radius:var(--ui-radius-group); background:var(--ui-surface); }
+  .ui-fold > summary { display:flex; align-items:center; gap:var(--ui-p-space-3); min-block-size:calc(var(--ui-control) + var(--ui-p-space-2)); padding:var(--ui-p-space-2) var(--ui-p-space-5); border-radius:inherit; font-weight:600; list-style:none; cursor:pointer; }
+  .ui-fold > summary::-webkit-details-marker { display:none; }
+  .ui-fold > summary::after { content:""; flex:none; margin-inline-start:auto; inline-size:.5rem; block-size:.5rem; border:solid currentColor; border-width:0 2px 2px 0; rotate:45deg; translate:0 -2px; opacity:.65; transition:rotate var(--ui-dur-fast) var(--ui-ease); }
+  .ui-fold[open] > summary::after { rotate:225deg; translate:0 2px; }
+  .ui-fold > :not(summary) { padding:0 var(--ui-p-space-5) var(--ui-p-space-5); }
+  @media (hover:hover) { .ui-fold > summary:hover { background:var(--ui-hover); } }
+
+  @media (forced-colors:active) {
+    .ui-steps > li[data-state="done"], .ui-steps > li[aria-current="step"] { border-color:Highlight; }
+    .ui-fold { border:1px solid CanvasText; }
+  }
+}

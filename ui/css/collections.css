@@ -24,6 +24,7 @@
   .ui-bulkbar { position:sticky; inset-block-start:var(--ui-sticky-top, 0px); z-index:var(--ui-z-sticky); padding-inline:var(--ui-p-space-3); border-radius:var(--ui-radius); background:var(--ui-accent-soft); }
   .ui-bulkbar > :is(.ui-bulkbar-count, .ui-button) { max-inline-size:100%; overflow-wrap:anywhere; }
   .ui-bulkbar-count { font-weight:var(--ui-p-weight-bold); margin-inline-end:auto; font-variant-numeric:tabular-nums; }
+  .ui-toolbar :is(.ui-input, .ui-select) { min-block-size:var(--ui-button-h); } /* one line with the buttons beside it */
   .ui-search { position:relative; flex:1 1 14rem; min-inline-size:0; }
   .ui-search > .ui-icon { position:absolute; inset-inline-start:var(--ui-p-space-3); inset-block-start:50%; translate:0 -50%; color:var(--ui-muted); pointer-events:none; }
   .ui-search > .ui-input { padding-inline-start:2.5rem; }

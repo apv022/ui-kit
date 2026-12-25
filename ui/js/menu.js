@@ -22,11 +22,14 @@ export function init(root = document) {
   const items = menu => [...menu.querySelectorAll(ITEM)].filter(el => !el.hidden && !el.parentElement.closest('[hidden]:not([role="menu"])'));
   const enabled = menu => items(menu).filter(el => el.getAttribute('aria-disabled') !== 'true' && !el.disabled);
 
+  const wired = new WeakSet();
   for (const trigger of root.querySelectorAll('[data-ui-menu]')) wire(trigger);
 
+  // Menus added after init are wired when they first open.
   function wire(trigger) {
     const menu = menuFor(trigger);
-    if (!menu) return;
+    if (!menu || wired.has(menu)) return;
+    wired.add(menu);
     trigger.setAttribute('aria-haspopup', 'menu');
     trigger.setAttribute('aria-expanded', 'false');
     trigger.setAttribute('aria-controls', menu.id);
@@ -43,6 +46,7 @@ export function init(root = document) {
   function show(trigger, focusLast = false) {
     const menu = menuFor(trigger);
     if (!menu) return;
+    wire(trigger);
     if (open) finish(false);
     if (supportsPopover) menu.showPopover(); else { menu.hidden = false; menu.dataset.uiOpen = 'true'; }
     open = {menu, trigger};

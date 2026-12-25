@@ -5,13 +5,14 @@ import * as tabs from '../js/tabs.js';
 import * as form from '../js/form.js';
 import * as selection from '../js/selection.js';
 import * as sort from '../js/sort.js';
+import * as tip from '../js/tip.js';
 import * as prefs from '../js/prefs.js';
 import {toast, init as initToasts} from '../js/toast.js';
 import {announce} from '../js/live.js';
 import {dismissTop} from '../js/dismiss.js';
 
 const doc = document;
-for (const mod of [menu, dialog, tabs, form, selection, sort, prefs]) mod.init(doc);
+for (const mod of [menu, dialog, tabs, form, selection, sort, tip, prefs]) mod.init(doc);
 initToasts(doc);
 
 // Hosts (Android WebView, iOS) can call this for their back gesture.

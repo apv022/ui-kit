@@ -47,6 +47,10 @@
     --ui-control:var(--ui-p-control-comfortable);
     --ui-row-pad:var(--ui-p-space-3);
     --ui-gap:var(--ui-p-space-4);
+    /* Buttons are compact by default (1.2): shorter than a field, small type, as wide as their words.
+       Touch puts them back to full control height. data-ui-buttons="roomy" brings back the 1.1 sizes. */
+    --ui-button-h:var(--ui-p-button); --ui-button-h-sm:var(--ui-p-button-sm);
+    --ui-button-pad:.9375rem; --ui-button-pad-sm:.75rem; --ui-button-font:var(--ui-p-size-sm); --ui-button-w:fit-content;
     /* Font scale (separate from density); multiplies the user's own browser text size, never replaces it */
     --ui-text-scale:1;
     --ui-font:var(--ui-p-font-sans);
@@ -72,9 +76,14 @@
     --ui-inset-bottom:env(safe-area-inset-bottom,0px); --ui-inset-left:env(safe-area-inset-left,0px);
   }
   [data-ui-insets="host"] { --ui-inset-top:0px; --ui-inset-right:0px; --ui-inset-bottom:0px; --ui-inset-left:0px; }
-  [data-ui-density="compact"] { --ui-control:var(--ui-p-control-compact); --ui-row-pad:var(--ui-p-space-2); --ui-gap:var(--ui-p-space-3); }
+  [data-ui-density="compact"] { --ui-control:var(--ui-p-control-compact); --ui-button-h:var(--ui-p-control-compact); --ui-row-pad:var(--ui-p-space-2); --ui-gap:var(--ui-p-space-3); }
   @media (pointer:coarse) {
+    :root, [data-ui-density="compact"] { --ui-button-h:var(--ui-p-control-comfortable); --ui-button-h-sm:var(--ui-p-control-comfortable); }
     [data-ui-density="compact"] { --ui-control:var(--ui-p-control-comfortable); --ui-row-pad:var(--ui-p-space-3); }
+  }
+  [data-ui-buttons="roomy"] {
+    --ui-button-h:var(--ui-control); --ui-button-h-sm:max(32px, calc(var(--ui-control) - 12px));
+    --ui-button-pad:var(--ui-p-space-5); --ui-button-pad-sm:var(--ui-p-space-4); --ui-button-font:1em; --ui-button-w:auto;
   }
   [data-ui-text="large"] { --ui-text-scale:1.125; }
   [data-ui-text="larger"] { --ui-text-scale:1.25; }

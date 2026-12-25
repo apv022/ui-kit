@@ -1,6 +1,8 @@
 # Tasks
 
 ## v1 (`ui/`), built 2026-12-15 against UI-KIT-SPEC.md
+- 1.2 (2026-12-25): compact buttons and icon buttons first, tips for icon buttons, and Freeman Market's desktop layouts as patterns: page heading, rows with actions that fold, two columns, words beside settings, stepper, steps, folds. New example `ui/examples/compact/`. `data-ui-buttons="roomy"` keeps the 1.1 sizes. Headless Chromium only: results in design/qa.md. Not checked: Firefox, Safari, real phones, screen readers.
+- Who has a copy of v1 (2026-12-25, from a code search of APV's repositories): Noise Machine vendors `web/vendor/ui-kit/` (1.1 or older), Freeman Market borrowed a few classes into its own stylesheet, RayTube is being rebuilt on it. None follows this repository by itself, so none changes until it copies 1.2.
 - 1.1 (2026-12-21): default look retuned to Ares; Glass and Material You looks; settings rows and choice menus; media, player, lyrics and app-shell patterns; patterns page and music app examples; PATTERNS.md. Headless Chromium: 147/147 v1 checks and 138/138 v2 checks. Not checked: Firefox, Safari, real phones, screen readers.
 - Host Back now closes the active picker before its editor. The isolated host fixture covers draft retention and focus return.
 - Selection focus now follows the visible toolbar. Chromium passed 147/147 plus the standalone reading list fixture. Focused Firefox and WebKit checks passed (design/qa.md).
@@ -9,6 +11,7 @@
 Done: design brief, research and decisions; tokens (light, dark, two densities, three text sizes, six accents); layered CSS bundled to `ui/dist/ui.css`; 13 ES modules; 38 icons; gallery with a state matrix; Tasks example flow (URL state, search, filters, bulk actions with confirm and undo, validation, server errors, edit conflicts, unsaved-changes guard, offline and stale states); Go package, bundler, static server and a server-rendered example that works without JavaScript; README, CHANGELOG, MIT licence, dependency inventory. Checks: 147 of 147 browser checks in headless Chromium, `go test ./...`, v0 suite 316 of 316. Evidence and gaps in `design/qa.md`.
 
 Open:
+0. Try 1.2's buttons, folding rows and tips on a real phone and in Firefox and Safari.
 0. Look over the 1.1 default look and the Glass and Material looks on a real phone; pilot them in Ares or Raygent.
 1. Verify in Firefox, Safari and WebKit, and Android WebView on a phone (touch, on-screen keyboard, safe areas, rotation, system back through `dismissTop()`).
 2. Manual screen-reader pass (TalkBack, Orca or NVDA; VoiceOver when a Mac or iPhone is available).
@@ -16,7 +19,7 @@ Open:
 4. APV to decide: licence for `ui/` (MIT drafted with "Copyright (c) 2026 APV").
 5. Pilot v1 in one real app (Tasks or Raygent), then write a v1 Sol adapter mapping Sol appearance onto the semantic tokens.
 6. Remove v0 (`kit/`, `playbook/`, `demo/`, `tests/`) once no app uses it; APV's call.
-7. Not built yet (decisions D12): combobox, multi-select, data grid, tree, timeline, carousel, charts, resizable panes, command palette, scripted tooltips, native Android and iOS hosts, service worker.
+7. Not built yet (decisions D12): combobox, multi-select, data grid, tree, timeline, carousel, charts, resizable panes, command palette, native Android and iOS hosts, service worker.
 
 # v0
 

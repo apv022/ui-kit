@@ -1,5 +1,16 @@
 # QA record: UI kit v1
 
+## Dec 25: 1.2, compact buttons and page patterns
+
+Buttons are compact by default, icon buttons get tips, and Freeman Market's desktop layouts are patterns with an example (`ui/examples/compact/`).
+
+- Headless Chromium 158: `run.mjs` 147/147, `v2.mjs` 138/138, new `compact.mjs` 281/281, `workspace.mjs` at 320, 390, 768 and 1440. `go test ./...` passed.
+- `compact.mjs` covers button sizes under a mouse and simulated touch, `roomy`, density, the tool shed's five views at 320, 390, 768, 1024, 1440 and 1920 in light and dark, Glass and Material at 390 and 1440, 200% text at 320, right to left, axe at 390 and 1440, folding rows by keyboard with focus kept through menus and dialogs, tips, the stepper, and the page without JavaScript.
+- One expectation changed on purpose: the bulk bar's buttons are checked at 40 px with a mouse and 44 px on touch, where 1.1 asked for 44 everywhere.
+- `data-ui-buttons="roomy"` was compared with 1.1 by measuring every button, toggle, segment, row, heading, setting and field in the Tasks, music and workspace examples at 1440 and 390: nothing moved. The tab bar's labels are the one difference (11 px, fixed).
+- `workspace-visual.mjs` fails on this machine for 1.1 as well, because its fonts draw differently from the ones the baselines came from. The 1.1 and 1.2 renders made here are identical in 16 of 20 pictures. In the four of Connections, the back link is smaller. The baselines were left alone; run `--update` on the machine they came from.
+- **Not checked:** a real phone or touch screen, Firefox, Safari, screen readers.
+
 ## Workspace visual comparison
 
 [Contact sheet, original captures, reference images and inspection notes](workspace/README.md). Reviewed the 683e159 baseline and revised settings, app list, pins, menu and network states. A second pass moved the app mark inside its clickable label. The gallery and visual suites exercised the built CSS in Chromium 158.
