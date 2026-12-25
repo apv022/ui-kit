@@ -1,5 +1,7 @@
 # Patterns (1.1)
 
+See [Apps and settings](WORKSPACE.md) for the shared navigation contract, settings map, pin model, responsive tokens and release rubric. Try the [workspace example](examples/workspace/).
+
 Copyable recipes for the expressive, media, player and settings patterns. Each one also runs, with its source underneath, at `examples/patterns/` (`go run ./ui/cmd/uikit-serve`, then http://127.0.0.1:8080/ui/examples/patterns/). The music app at `examples/media/` uses all of them together; its `index.html` and `media.js` are the best starting point for a new app.
 
 Paths below assume the kit is served at `/ui/`. Everything works under `default-src 'self'`: set custom properties from JavaScript (`el.style.setProperty`), never with `style=""`.

@@ -1,5 +1,7 @@
 # UI kit v1
 
+See [Apps and settings](WORKSPACE.md) for the shared navigation contract, settings map, pin model, responsive tokens and release rubric. Try the [workspace example](examples/workspace/).
+
 Semantic HTML patterns, layered CSS, small ES modules and local icons for APV's apps (RayChat, RayPass, Raygent, Tasks, Notes, Files, Calendar, Ritbox). No framework, no package manager, no CDN, no third-party runtime code. Version 1.1.0, MIT ([LICENSE](LICENSE)), changes in [CHANGELOG.md](CHANGELOG.md).
 
 - **See it:** `go run ./ui/cmd/uikit-serve` from the repository root, then open http://127.0.0.1:8080/ui/examples/ (gallery), http://127.0.0.1:8080/ui/examples/patterns/ (patterns with copyable code), http://127.0.0.1:8080/ui/examples/media/ (a full music app) and http://127.0.0.1:8080/ui/examples/flow/ (Tasks flow). Any static server works; `file://` does not, because browsers block ES modules and external SVG sprites there.

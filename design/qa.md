@@ -1,5 +1,13 @@
 # QA record: UI kit v1
 
+## Apps and settings workspace
+
+- The main Chromium suite with the Go example passed [147/147](qa-results.json) on rerun with `--no-shots`. The first complete run under concurrent screenshot load took 510 ms for the 2,000-row check against a 500 ms budget. The threshold is unchanged.
+- Rebuilt the distribution with Go 1.25.5. Bundle freshness and `go test ./...` passed. The existing media and patterns suite passed 138/138 in headless Chromium. Reviewed sample screenshots including the phone settings screen.
+- `node tools/qa/workspace.mjs http://127.0.0.1:8091` passed through the Go-served gallery link at 320, 390, 768 and 1440 CSS px. It loads the shipped bundle. Coverage includes pin/reload/unpin, duplicate and scoped permissions, keyboard selection, remove/cancel/focus recovery, larger text and horizontal overflow. At 320 it also checks axe, 48px hit areas, and 200% root type with a scrollable confirmation. The compact layout now releases icon space for labels at large type.
+- Additional Chromium checks with 200% root type at 320×640, 640×320 and 1280×800 exposed a cramped confirmation body. The message and actions now share one scroll area. No horizontal overflow detected in the five tested views on repeat.
+- These are synthetic fixtures. No app launch, real permissions, endpoint mutation, device safe-area, soft keyboard, browser zoom, screen reader, native Back, Firefox or Safari validation was performed on the new example.
+
 ## Dec 21: 1.1, Ares look, Glass and Material You, media and player patterns
 
 The default look follows Ares; Glass and Material You looks, settings rows, choice menus and the media, player, lyrics and shell patterns are new, with a patterns page and a music app example.

@@ -22,7 +22,7 @@
   .ui-setting-icon { --ui-tile:var(--ui-accent); flex:none; display:grid; place-items:center; inline-size:1.75rem; block-size:1.75rem; border-radius:8px; background:var(--ui-tile); color:#fff; }
   .ui-setting-icon > .ui-icon { inline-size:1.125rem; block-size:1.125rem; }
   /* the current value with a chevron: a row that opens a choice */
-  .ui-setting-value { flex:0 1 auto; min-inline-size:0; max-inline-size:45%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--ui-muted); }
+  .ui-setting-value { flex:0 1 auto; min-inline-size:0; max-inline-size:45%; overflow-wrap:anywhere; color:var(--ui-muted); }
   .ui-setting[data-chevron]::after { content:""; flex:none; inline-size:.5rem; block-size:.5rem; margin-inline-start:-.25rem; border:solid var(--ui-boundary); border-width:2px 2px 0 0; rotate:45deg; }
   .ui-setting[data-chevron]:dir(rtl)::after { rotate:-135deg; }
   .ui-setting > .ui-switch, .ui-setting > .ui-select { flex:none; }

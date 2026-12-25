@@ -8,5 +8,8 @@
     --ui-field-border:var(--ui-boundary);
     --ui-row-hover:var(--ui-surface-2);
     --ui-appbar-bg:var(--ui-surface);
+    --ui-workspace-rail:15rem;
+    --ui-workspace-content:44rem;
+    --ui-workspace-target:max(2.5rem, var(--ui-control));
   }
 }

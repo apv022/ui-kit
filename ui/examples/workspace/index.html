@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" class="ui" data-ui-theme="dark" data-ui-icons="../../icons/sprite.svg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Apps and settings · UI kit</title>
+<script src="../../js/prefs-boot.js"></script>
+<link rel="stylesheet" href="../../dist/ui.css">
+<script type="module" src="workspace.js"></script>
+</head>
+<body>
+<a class="ui-skip" href="#main">Skip to content</a>
+<div class="ui-workspace">
+  <nav class="ui-launcher" aria-label="Workspace">
+    <a href="#home">Home</a>
+    <a href="#apps">Apps</a>
+    <a href="#settings">Settings</a>
+  </nav>
+  <main class="ui-stack" id="main" tabindex="-1">
+    <header class="ui-cluster" data-justify="between">
+      <a class="ui-button" data-variant="quiet" href="../">UI kit gallery</a>
+      <span class="ui-setting-desc">Demo workspace</span>
+    </header>
+    <div class="ui-stack" id="view"></div>
+    <p role="status"></p>
+  </main>
+  <dialog class="ui-dialog" aria-labelledby="question" aria-describedby="impact">
+    <form method="dialog">
+      <div class="ui-dialog-body">
+        <h2 id="question" tabindex="-1">Remove connection?</h2>
+        <p id="impact"></p>
+        <footer class="ui-cluster" data-justify="end">
+          <button class="ui-button" value="cancel" autofocus>Cancel</button>
+          <button class="ui-button" data-variant="danger" value="remove">Remove</button>
+        </footer>
+      </div>
+    </form>
+  </dialog>
+</div>
+</body>
+</html>
